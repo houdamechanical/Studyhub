@@ -102,29 +102,36 @@ export async function sendMessage(communityId: string, body: string): Promise<Me
 // Your class group (the one "Klasse 11a" … group you were put into)
 // ---------------------------------------------------------------------------
 export type ClassGroup = { id: string; classKey: string };
-let classGroup: ClassGroup | null | undefined;
-let classGroupLoading: Promise<void> | null = null;
+const classGroups = new Map<string, Promise<ClassGroup | null>>();
 
-/** Your class group, or null (no class chosen yet / not set up). Loaded once per session. */
-export function useMyClassGroup() {
-  const [group, setGroup] = useState<ClassGroup | null>(classGroup ?? null);
+async function findClassGroup(schoolClass: string): Promise<ClassGroup | null> {
+  const supabase = createClient();
+  const { data } = await supabase.from("communities").select("id, class_key").eq("class_key", schoolClass).maybeSingle();
+  const row = data as { id: string; class_key: string } | null;
+  if (row) return { id: row.id, classKey: row.class_key };
+  // Not in your class group yet (e.g. you picked the class before groups existed): join it now.
+  const { data: joined, error } = await supabase.rpc("set_my_class", { p_class: schoolClass });
+  const id = (joined as { id?: string } | null)?.id;
+  return error || !id ? null : { id, classKey: schoolClass };
+}
+
+/** Your class group, or null (no class chosen yet). Looked up once per class per session. */
+export function useMyClassGroup(schoolClass: string | null) {
+  const [group, setGroup] = useState<ClassGroup | null>(null);
   useEffect(() => {
-    if (classGroup !== undefined) return setGroup(classGroup);
-    classGroupLoading ??= (async () => {
-      const { data, error } = await createClient()
-        .from("communities")
-        .select("id, class_key")
-        .not("class_key", "is", null)
-        .limit(1)
-        .maybeSingle();
-      const row = data as { id: string; class_key: string } | null;
-      classGroup = error || !row ? null : { id: row.id, classKey: row.class_key };
-    })();
+    if (!schoolClass) return setGroup(null);
+    let p = classGroups.get(schoolClass);
+    if (!p) {
+      p = findClassGroup(schoolClass).catch(() => null);
+      classGroups.set(schoolClass, p);
+      // A failed lookup is tried again next time instead of hiding the tab for good.
+      p.then((g) => g || classGroups.delete(schoolClass));
+    }
     let alive = true;
-    classGroupLoading.then(() => alive && setGroup(classGroup ?? null));
+    p.then((g) => alive && setGroup(g));
     return () => {
       alive = false;
     };
-  }, []);
+  }, [schoolClass]);
   return group;
 }
