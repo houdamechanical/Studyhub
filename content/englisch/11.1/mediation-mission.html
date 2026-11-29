@@ -47,28 +47,6 @@
   .mail[data-mode="formal"] [data-reg="informal"], .mail[data-mode="informal"] [data-reg="formal"] { display: none; }
   @media (max-width: 560px) { .mail .row { grid-template-columns: 1fr; gap: 2px; } }
 
-  /* Sorting game */
-  .sorter { display: grid; gap: 8px; margin: 12px 0; }
-  .sort { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; background: var(--card); border: 1.5px solid var(--border); border-radius: 14px; padding: 10px 12px 10px 16px; }
-  .sort .ph { font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; font-size: 1.05rem; }
-  .sort .bt { display: flex; gap: 6px; }
-  .sort .bt button { font: 600 .85rem/1 Inter, sans-serif; padding: 9px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--raised); color: var(--text); cursor: pointer; }
-  .sort.right { border-color: var(--green); background: var(--okbg); }
-  .sort.wrong { border-color: var(--accent); background: var(--warnbg); }
-  .sort .why { flex-basis: 100%; display: none; color: var(--text2); font-size: .88rem; }
-  .sort.right .why, .sort.wrong .why { display: block; }
-  .sort.done .bt button { opacity: .55; cursor: default; }
-  .sort .bt button.pick { opacity: 1; border-color: currentColor; }
-
-  /* Score */
-  .score { position: sticky; top: 8px; z-index: 4; display: flex; align-items: center; gap: 12px; background: color-mix(in srgb, var(--card) 92%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid var(--border); border-radius: 14px; padding: 10px 14px; margin: 12px 0; box-shadow: var(--shadow); }
-  .score .bar { flex: 1; height: 10px; border-radius: 99px; background: var(--raised); overflow: hidden; }
-  .score .bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--math2), var(--math)); border-radius: inherit; transition: width .35s ease; }
-  .score b { font-variant-numeric: tabular-nums; white-space: nowrap; }
-  .score .msg { display: none; flex-basis: 100%; }
-  .score.full { flex-wrap: wrap; }
-  .score.full .msg { display: block; font-weight: 600; color: var(--math); }
-
   /* Inverted pyramid */
   .pyr { display: grid; gap: 6px; margin: 14px auto; max-width: 520px; }
   .pyr div { margin: 0 auto; text-align: center; padding: 10px 12px; border-radius: 10px; color: #fff; font-weight: 600; font-size: .92rem; }
@@ -116,9 +94,8 @@
     <a href="#para"><b>5</b> Unknown words</a>
     <a href="#write"><b>6</b> Write it</a>
     <a href="#email"><b>7</b> Email and letter</a>
-    <a href="#sort"><b>8</b> Game: formal or informal?</a>
-    <a href="#article"><b>9</b> Article</a>
-    <a href="#foul"><b>10</b> Game: spot the foul</a>
+    <a href="#article"><b>8</b> Article</a>
+    <a href="#foul"><b>9</b> Not allowed</a>
   </nav>
 </header>
 
@@ -130,6 +107,13 @@
     <div class="card"><span class="big">🔁</span><b>Not translation</b><small>You don't go sentence by sentence. You use your own words.</small></div>
     <div class="card"><span class="big">📄</span><b>Not a summary</b><small>You don't cover the whole text, only what the task asks for.</small></div>
     <div class="card"><span class="big">🌉</span><b>Mediation</b><small>The right information, for the right person, for the right purpose.</small></div>
+  </div>
+  <p><b>Quick check:</b> your friend only asks about school uniforms. What do you do?</p>
+  <div class="check">
+    <button>Translate the whole article</button>
+    <button>Summarise the whole article</button>
+    <button data-ok="1">Pass on only what the article says about school uniforms</button>
+    <p class="why">That's mediation: only the information your reader needs.</p>
   </div>
   <div class="rule"><b>In one sentence</b>Mediation = choosing the information a specific English reader needs from a German text and passing it on in a suitable text type (email, letter or article).</div>
 </section>
@@ -156,7 +140,13 @@
   <div class="task">
     <b>Example (A-level exam 2021)</b>
     <p>Your US exchange partner has to give a presentation about a German tradition: travelling journeymen. He/She asks you for help. Write an email presenting the tradition and the situation now.</p>
-    <p><small><b>Who?</b> your exchange partner → informal email. <b>Situation?</b> they have a presentation. <b>Why?</b> to help them, so only the tradition and the situation now go in.</small></p>
+  </div>
+  <p><b>Quick check:</b> who are you writing to in this example?</p>
+  <div class="check">
+    <button>Your English teacher</button>
+    <button data-ok="1">Your US exchange partner</button>
+    <button>The author of the article</button>
+    <p class="why">Your exchange partner asked for help, so you write an informal email to them.</p>
   </div>
 </section>
 
@@ -230,26 +220,18 @@
       <p data-reg="formal">More formal words, long forms (I am), complex sentences.</p>
     </div></div>
   </div>
+  <p><b>Quick check:</b> you started with "Dear Sir or Madam,". How do you sign off?</p>
+  <div class="check">
+    <button data-ok="1">Yours faithfully,</button>
+    <button>Yours sincerely,</button>
+    <button>All the best,</button>
+    <p class="why">No name → Yours faithfully. With a name → Yours sincerely.</p>
+  </div>
   <div class="rule"><b>Letter</b>Exactly like an email, just <b>without the subject line</b>.</div>
 </section>
 
-<section class="block" id="sort" data-kompakt="off">
-  <h2><span class="num">8</span>Game: formal or informal? 🎮</h2>
-  <div class="score" id="sortScore"><b><span class="n">0</span> / <span class="t">8</span></b><span class="bar"><i></i></span><span class="msg"></span></div>
-  <div class="sorter">
-    <div class="sort" data-a="i"><span class="ph">Hey Tom,</span><span class="bt"><button>Formal</button><button>Informal</button></span><span class="why">Hey / Hi are for friends.</span></div>
-    <div class="sort" data-a="f"><span class="ph">Yours faithfully,</span><span class="bt"><button>Formal</button><button>Informal</button></span><span class="why">Formal, after "Dear Sir or Madam".</span></div>
-    <div class="sort" data-a="i"><span class="ph">Lots of love,</span><span class="bt"><button>Formal</button><button>Informal</button></span><span class="why">Only for close friends.</span></div>
-    <div class="sort" data-a="f"><span class="ph">I look forward to hearing from you.</span><span class="bt"><button>Formal</button><button>Informal</button></span><span class="why">The classic formal ending.</span></div>
-    <div class="sort" data-a="i"><span class="ph">Let me know how it went!</span><span class="bt"><button>Formal</button><button>Informal</button></span><span class="why">Friendly ending.</span></div>
-    <div class="sort" data-a="f"><span class="ph">Dear Sir or Madam,</span><span class="bt"><button>Formal</button><button>Informal</button></span><span class="why">Formal, when you don't know the name.</span></div>
-    <div class="sort" data-a="i"><span class="ph">All the best,</span><span class="bt"><button>Formal</button><button>Informal</button></span><span class="why">Informal sign-off.</span></div>
-    <div class="sort" data-a="f"><span class="ph">Yours sincerely,</span><span class="bt"><button>Formal</button><button>Informal</button></span><span class="why">Formal, after "Dear Ms …".</span></div>
-  </div>
-</section>
-
 <section class="block" id="article">
-  <h2><span class="num">9</span>Article 📰</h2>
+  <h2><span class="num">8</span>Article 📰</h2>
   <p class="kurz">An article is written for many readers, for example on a website or in a school magazine. There's no greeting or sign-off. Instead it has a headline and a lead.</p>
   <ul class="steps">
     <li><b>Headline</b>Catch attention with a bold statement or a question: <i>Does travelling really help a teacher understand his students?</i></li>
@@ -265,21 +247,14 @@
   <p><b>Style:</b> neutral or formal, depending on who reads it.</p>
 </section>
 
-<section class="block" id="foul" data-kompakt="off">
-  <h2><span class="num">10</span>Game: spot the foul 🟥</h2>
+<section class="block" id="foul">
+  <h2><span class="num">9</span>Not allowed 🟥</h2>
   <p class="kurz">You're the bridge, not the author. Your job is to pass on what the text says, so in every text type these are <b>not allowed</b>:</p>
   <div class="chips">
     <span class="chip hot">Translating</span><span class="chip hot">Quoting</span><span class="chip hot">Too many details</span><span class="chip hot">Your own ideas</span><span class="chip hot">Your opinion</span><span class="chip hot">Interpreting</span>
   </div>
-  <p>OK or foul?</p>
-  <div class="score" id="foulScore"><b><span class="n">0</span> / <span class="t">4</span></b><span class="bar"><i></i></span><span class="msg"></span></div>
-  <div class="sorter">
-    <div class="sort" data-a="f"><span class="ph">In my opinion, this tradition is wonderful.</span><span class="bt"><button>OK</button><button>Foul</button></span><span class="why">Foul: your opinion.</span></div>
-    <div class="sort" data-a="f"><span class="ph">The article says: „Die Walz ist eine alte Tradition.“</span><span class="bt"><button>OK</button><button>Foul</button></span><span class="why">Foul: a quote, still in German.</span></div>
-    <div class="sort" data-a="o"><span class="ph">Oktoberfest, a festival held in Munich every year, attracts millions of visitors.</span><span class="bt"><button>OK</button><button>Foul</button></span><span class="why">OK: it explains something German.</span></div>
-    <div class="sort" data-a="f"><span class="ph">I also think the government should pay journeymen more.</span><span class="bt"><button>OK</button><button>Foul</button></span><span class="why">Foul: your own idea, not from the text.</span></div>
-  </div>
-  <div class="tip"><b>Ready to test yourself?</b>Take the <b>Mini-Test: Mediation</b> on the English page.</div>
+  <p>The one thing you <b>should</b> add is a short explanation of anything specifically German (like Oktoberfest), because that helps your reader.</p>
+  <div class="tip"><b>Ready to test yourself?</b>On the English page you'll find three mini tests: <b>Mediation</b>, <b>Formal or informal?</b> and <b>Spot the foul</b>.</div>
 </section>
 
 <p class="foot">Based on the handout "Mediation" (form 11a, Dosdall, 19 November 2026).</p>
@@ -297,38 +272,6 @@
     b.addEventListener("click", function () {
       mail.setAttribute("data-mode", b.dataset.mode);
       document.querySelectorAll(".switch button").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
-    });
-  });
-  // Score boxes
-  var cheers = ["Keep going!", "Nice!", "Perfect score! 🏆"];
-  function scorer(box) {
-    var n = 0, done = 0, total = +box.querySelector(".t").textContent;
-    return function (right) {
-      done++; if (right) n++;
-      box.querySelector(".n").textContent = n;
-      box.querySelector(".bar i").style.width = (n / total * 100) + "%";
-      if (done === total) {
-        box.classList.add("full");
-        box.querySelector(".msg").textContent = n === total ? cheers[2] : n >= total * 0.6 ? cheers[1] + " " + n + " of " + total + " right." : cheers[0] + " Read the explanations and try again later.";
-      }
-    };
-  }
-  // Sorting games (formal/informal, OK/foul): first button = "f"/"o"… mapped below
-  [["#sort", "f", "i"], ["#foul", "o", "f"]].forEach(function (g) {
-    var sec = document.querySelector(g[0]);
-    var add = scorer(sec.querySelector(".score"));
-    sec.querySelectorAll(".sort").forEach(function (row) {
-      var btns = row.querySelectorAll(".bt button");
-      btns.forEach(function (b, i) {
-        b.addEventListener("click", function () {
-          if (row.classList.contains("done")) return;
-          var picked = i === 0 ? g[1] : g[2];
-          var ok = picked === row.dataset.a;
-          row.classList.add("done", ok ? "right" : "wrong");
-          b.classList.add("pick");
-          add(ok);
-        });
-      });
     });
   });
 })();

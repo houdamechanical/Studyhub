@@ -100,8 +100,8 @@ Go to **Admin → Import JSON → Choose file**, pick
 updates the existing items instead of creating duplicates.
 
 The English mediation mini test works the same way: import
-`content/imports/englisch-11.1-mediation.json` (24 questions, one mini test
-that draws 10 per attempt).
+`content/imports/englisch-11.1-mediation.json` (42 questions and three mini
+tests: Mediation, Formal or informal?, Spot the foul).
 
 ## Publish on GitHub Pages
 

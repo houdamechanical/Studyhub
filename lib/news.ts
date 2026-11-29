@@ -23,11 +23,11 @@ export const NEWS: NewsItem[] = [
     id: "2026-12-mediation-quiz",
     date: "2026-12-10",
     art: "englisch",
-    title: { de: "Mini-Test: Mediation", en: "Mini test: Mediation", ar: "اختبار قصير: الوساطة" },
+    title: { de: "3 Mini-Tests zur Mediation", en: "3 mediation mini tests", ar: "3 اختبارات قصيرة عن الوساطة" },
     text: {
-      de: "Teste dich in Englisch: 10 zufällige Fragen zur Mediation, bei jedem Versuch neu gemischt. Die Lernseite erklärt jetzt auch, was Mediation überhaupt ist.",
-      en: "Test yourself in English: 10 random mediation questions, a new mix every time. The study page now also explains what mediation actually is.",
-      ar: "اختبر نفسك في الإنجليزية: 10 أسئلة عشوائية عن الوساطة، بترتيب جديد في كل مرة. وصفحة الدراسة تشرح الآن أيضاً ما هي الوساطة.",
+      de: "Neu in Englisch: Mini-Tests zu Mediation, „Formal or informal?“ und „Spot the foul“. Die Lernseite erklärt jetzt auch, was Mediation überhaupt ist.",
+      en: "New in English: mini tests on mediation, “Formal or informal?” and “Spot the foul”. The study page now also explains what mediation actually is.",
+      ar: "جديد في الإنجليزية: اختبارات قصيرة عن الوساطة و«رسمي أم غير رسمي؟» و«اكتشف الخطأ». وصفحة الدراسة تشرح الآن أيضاً ما هي الوساطة.",
     },
   },
   {

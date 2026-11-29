@@ -407,6 +407,276 @@
       "explanation": [
         "Third person -s, no “to” after can, capital I and English."
       ]
+    },
+    {
+      "key": "englisch111-fi-q01",
+      "subject": "englisch",
+      "topic": "Mediation: formal or informal",
+      "type": "single",
+      "prompt": "Formal or informal?\n\n“Hey Tom,”",
+      "options": [
+        "Formal",
+        "Informal"
+      ],
+      "answer": 1,
+      "explanation": [
+        "Hey / Hi are for friends."
+      ]
+    },
+    {
+      "key": "englisch111-fi-q02",
+      "subject": "englisch",
+      "topic": "Mediation: formal or informal",
+      "type": "single",
+      "prompt": "Formal or informal?\n\n“Yours faithfully,”",
+      "options": [
+        "Formal",
+        "Informal"
+      ],
+      "answer": 0,
+      "explanation": [
+        "Formal sign-off after “Dear Sir or Madam”."
+      ]
+    },
+    {
+      "key": "englisch111-fi-q03",
+      "subject": "englisch",
+      "topic": "Mediation: formal or informal",
+      "type": "single",
+      "prompt": "Formal or informal?\n\n“Lots of love,”",
+      "options": [
+        "Formal",
+        "Informal"
+      ],
+      "answer": 1,
+      "explanation": [
+        "Only for close friends."
+      ]
+    },
+    {
+      "key": "englisch111-fi-q04",
+      "subject": "englisch",
+      "topic": "Mediation: formal or informal",
+      "type": "single",
+      "prompt": "Formal or informal?\n\n“I look forward to hearing from you.”",
+      "options": [
+        "Formal",
+        "Informal"
+      ],
+      "answer": 0,
+      "explanation": [
+        "The classic formal ending."
+      ]
+    },
+    {
+      "key": "englisch111-fi-q05",
+      "subject": "englisch",
+      "topic": "Mediation: formal or informal",
+      "type": "single",
+      "prompt": "Formal or informal?\n\n“Let me know how it went!”",
+      "options": [
+        "Formal",
+        "Informal"
+      ],
+      "answer": 1,
+      "explanation": [
+        "A friendly ending for a friend."
+      ]
+    },
+    {
+      "key": "englisch111-fi-q06",
+      "subject": "englisch",
+      "topic": "Mediation: formal or informal",
+      "type": "single",
+      "prompt": "Formal or informal?\n\n“Dear Sir or Madam,”",
+      "options": [
+        "Formal",
+        "Informal"
+      ],
+      "answer": 0,
+      "explanation": [
+        "Formal greeting when you don't know the name."
+      ]
+    },
+    {
+      "key": "englisch111-fi-q07",
+      "subject": "englisch",
+      "topic": "Mediation: formal or informal",
+      "type": "single",
+      "prompt": "Formal or informal?\n\n“All the best,”",
+      "options": [
+        "Formal",
+        "Informal"
+      ],
+      "answer": 1,
+      "explanation": [
+        "Informal sign-off."
+      ]
+    },
+    {
+      "key": "englisch111-fi-q08",
+      "subject": "englisch",
+      "topic": "Mediation: formal or informal",
+      "type": "single",
+      "prompt": "Formal or informal?\n\n“Yours sincerely,”",
+      "options": [
+        "Formal",
+        "Informal"
+      ],
+      "answer": 0,
+      "explanation": [
+        "Formal sign-off after “Dear Mr / Ms …”."
+      ]
+    },
+    {
+      "key": "englisch111-fi-q09",
+      "subject": "englisch",
+      "topic": "Mediation: formal or informal",
+      "type": "single",
+      "prompt": "Formal or informal?\n\n“Talk to you soon.”",
+      "options": [
+        "Formal",
+        "Informal"
+      ],
+      "answer": 1,
+      "explanation": [
+        "Informal ending."
+      ]
+    },
+    {
+      "key": "englisch111-fi-q10",
+      "subject": "englisch",
+      "topic": "Mediation: formal or informal",
+      "type": "single",
+      "prompt": "Formal or informal?\n\n“Dear Ms Miller,”",
+      "options": [
+        "Formal",
+        "Informal"
+      ],
+      "answer": 0,
+      "explanation": [
+        "Formal greeting with a known name."
+      ]
+    },
+    {
+      "key": "englisch111-foul-q01",
+      "subject": "englisch",
+      "topic": "Mediation: spot the foul",
+      "type": "single",
+      "prompt": "OK or foul in a mediation text?\n\nIn my opinion, this tradition is wonderful.",
+      "options": [
+        "OK",
+        "Foul"
+      ],
+      "answer": 1,
+      "explanation": [
+        "Foul: personal opinion."
+      ]
+    },
+    {
+      "key": "englisch111-foul-q02",
+      "subject": "englisch",
+      "topic": "Mediation: spot the foul",
+      "type": "single",
+      "prompt": "OK or foul in a mediation text?\n\nThe article says: „Die Walz ist eine alte Tradition.“",
+      "options": [
+        "OK",
+        "Foul"
+      ],
+      "answer": 1,
+      "explanation": [
+        "Foul: a quote, and still in German."
+      ]
+    },
+    {
+      "key": "englisch111-foul-q03",
+      "subject": "englisch",
+      "topic": "Mediation: spot the foul",
+      "type": "single",
+      "prompt": "OK or foul in a mediation text?\n\nOktoberfest, a festival held in Munich every year, attracts millions of visitors.",
+      "options": [
+        "OK",
+        "Foul"
+      ],
+      "answer": 0,
+      "explanation": [
+        "OK: it explains something specifically German for an English reader."
+      ]
+    },
+    {
+      "key": "englisch111-foul-q04",
+      "subject": "englisch",
+      "topic": "Mediation: spot the foul",
+      "type": "single",
+      "prompt": "OK or foul in a mediation text?\n\nI also think the government should pay journeymen more.",
+      "options": [
+        "OK",
+        "Foul"
+      ],
+      "answer": 1,
+      "explanation": [
+        "Foul: your own idea, not from the text."
+      ]
+    },
+    {
+      "key": "englisch111-foul-q05",
+      "subject": "englisch",
+      "topic": "Mediation: spot the foul",
+      "type": "single",
+      "prompt": "OK or foul in a mediation text?\n\nFirst of all, journeymen have to be unmarried, which means that they can travel freely.",
+      "options": [
+        "OK",
+        "Foul"
+      ],
+      "answer": 0,
+      "explanation": [
+        "OK: passes on information in your own words, with a connector."
+      ]
+    },
+    {
+      "key": "englisch111-foul-q06",
+      "subject": "englisch",
+      "topic": "Mediation: spot the foul",
+      "type": "single",
+      "prompt": "OK or foul in a mediation text?\n\nThe author probably wrote this because he was once a journeyman himself.",
+      "options": [
+        "OK",
+        "Foul"
+      ],
+      "answer": 1,
+      "explanation": [
+        "Foul: interpreting. Only pass on what the text says."
+      ]
+    },
+    {
+      "key": "englisch111-foul-q07",
+      "subject": "englisch",
+      "topic": "Mediation: spot the foul",
+      "type": "single",
+      "prompt": "OK or foul in a mediation text?\n\nAs a result, fewer young people take part in the tradition today.",
+      "options": [
+        "OK",
+        "Foul"
+      ],
+      "answer": 0,
+      "explanation": [
+        "OK: information from the text, in your own words, with a connector."
+      ]
+    },
+    {
+      "key": "englisch111-foul-q08",
+      "subject": "englisch",
+      "topic": "Mediation: spot the foul",
+      "type": "single",
+      "prompt": "OK or foul in a mediation text?\n\nDer Artikel heißt „Auf der Walz“ and was published in the FAZ.",
+      "options": [
+        "OK",
+        "Foul"
+      ],
+      "answer": 1,
+      "explanation": [
+        "Foul: you write in English. Translate the title instead."
+      ]
     }
   ],
   "quizzes": [
@@ -444,6 +714,46 @@
         "englisch111-med-q22",
         "englisch111-med-q23",
         "englisch111-med-q24"
+      ]
+    },
+    {
+      "key": "englisch111-mini-formal-informal",
+      "kind": "mini",
+      "subject": "englisch",
+      "topic": "Mediation: formal or informal",
+      "title": "Mini-Test: Formal or informal?",
+      "description": "Sort 10 greetings, endings and sign-offs: formal or informal?",
+      "duration_minutes": 5,
+      "questions": [
+        "englisch111-fi-q01",
+        "englisch111-fi-q02",
+        "englisch111-fi-q03",
+        "englisch111-fi-q04",
+        "englisch111-fi-q05",
+        "englisch111-fi-q06",
+        "englisch111-fi-q07",
+        "englisch111-fi-q08",
+        "englisch111-fi-q09",
+        "englisch111-fi-q10"
+      ]
+    },
+    {
+      "key": "englisch111-mini-spot-the-foul",
+      "kind": "mini",
+      "subject": "englisch",
+      "topic": "Mediation: spot the foul",
+      "title": "Mini-Test: Spot the foul",
+      "description": "8 sentences from mediation texts – which are OK and which break the rules?",
+      "duration_minutes": 5,
+      "questions": [
+        "englisch111-foul-q01",
+        "englisch111-foul-q02",
+        "englisch111-foul-q03",
+        "englisch111-foul-q04",
+        "englisch111-foul-q05",
+        "englisch111-foul-q06",
+        "englisch111-foul-q07",
+        "englisch111-foul-q08"
       ]
     }
   ],
