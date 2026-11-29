@@ -18,6 +18,10 @@ export const ART_TEACHERS = ["kng", "mcm"] as const;
 export type ArtTeacher = (typeof ART_TEACHERS)[number];
 export const ART_TEACHER_NAMES: Record<ArtTeacher, string> = { kng: "Kangas", mcm: "McCombie" };
 export const isArtTeacher = (v: unknown): v is ArtTeacher => (ART_TEACHERS as readonly unknown[]).includes(v);
+/** Classes whose Art course always has the same teacher (no need to ask). */
+const CLASS_ART_TEACHER: Record<string, ArtTeacher> = { "11d": "mcm" };
+export const fixedArtTeacher = (schoolClass: string | null | undefined): ArtTeacher | null =>
+  (schoolClass && CLASS_ART_TEACHER[schoolClass.toLowerCase()]) || null;
 
 /** The signed-in student's Art teacher (set by AuthGate; null = none / not Art). */
 let myArtTeacher: ArtTeacher | null = null;

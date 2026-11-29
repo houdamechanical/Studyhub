@@ -6,7 +6,7 @@ import { createContext, useContext, useEffect, useState } from "react";
 import { ElectivesOnboarding } from "@/components/electives";
 import { AUTO_NICKNAME, NameOnboarding } from "@/components/name-onboarding";
 import { ClassStep, FriendsStep, PictureStep } from "@/components/onboarding-steps";
-import { isArtTeacher, setMyArtTeacher, setMyClass, type ArtTeacher } from "@/lib/exams";
+import { fixedArtTeacher, isArtTeacher, setMyArtTeacher, setMyClass, type ArtTeacher } from "@/lib/exams";
 import { isValidElectives, mySubjects, type SubjectId } from "@/lib/subjects";
 import { createClient } from "@/lib/supabase/client";
 import { hasEnvVars } from "@/lib/utils";
@@ -27,8 +27,10 @@ type Auth = {
   setElectives: (list: SubjectId[], artTeacher: ArtTeacher | null) => void;
   /** The subjects this student takes (all of them until they choose). */
   subjects: SubjectId[];
+  /** Class 11a–11d (null = not chosen yet). */
+  schoolClass: string | null;
 };
-type AuthState = Omit<Auth, "setNickname" | "setElectives" | "subjects" | "setAvatar"> & {
+type AuthState = Omit<Auth, "setNickname" | "setElectives" | "subjects" | "setAvatar" | "schoolClass"> & {
   /** The profiles table has the electives column (migration applied). */
   canChoose: boolean;
   /** The profiles table has the art_teacher column (migration applied). */
@@ -50,6 +52,7 @@ const AuthContext = createContext<Auth>({
   setAvatar: noop,
   setElectives: noop,
   subjects: [],
+  schoolClass: null,
 });
 
 /** Signed-in user (inside <AuthGate>). */
@@ -149,7 +152,9 @@ export function AuthGate({ children }: { children: React.ReactNode }) {
   }
   // Then, once: which subjects do you take?
   // Art students also say who their teacher is (only that teacher's Art exams count).
-  const needsTeacher = auth.canPickTeacher && auth.electives?.includes("kunst") && !auth.artTeacher;
+  // Some classes always have the same Art teacher (11d → McCombie): no question for them.
+  const classTeacher = fixedArtTeacher(auth.schoolClass);
+  const needsTeacher = auth.canPickTeacher && auth.electives?.includes("kunst") && !auth.artTeacher && !classTeacher;
   const setAvatar = (value: string | null) => setAuth((a) => (a ? { ...a, avatar: value } : a));
   // Everyone picks their class once (new accounts right after the name, existing
   // ones the next time they open the app) – it puts them into their class group.
@@ -164,14 +169,15 @@ export function AuthGate({ children }: { children: React.ReactNode }) {
     return <FriendsStep userId={auth.userId} schoolClass={auth.schoolClass} onDone={() => setFirstRun("subjects")} />;
   }
   if (hasEnvVars && auth.canChoose && (!auth.electives || needsTeacher)) {
-    return <ElectivesOnboarding initial={auth.electives} initialTeacher={auth.artTeacher} onDone={setElectives} step={!auth.electives ? 5 : undefined} />;
+    return <ElectivesOnboarding initial={auth.electives} initialTeacher={auth.artTeacher} onDone={setElectives} step={!auth.electives ? 5 : undefined} fixedTeacher={classTeacher} />;
   }
-  const { userId, isAdmin, nickname, electives, artTeacher, avatar } = auth;
+  const { userId, isAdmin, nickname, electives, avatar, schoolClass } = auth;
+  const artTeacher = electives?.includes("kunst") ? (classTeacher ?? auth.artTeacher) : auth.artTeacher;
   setMyArtTeacher(artTeacher);
   setMyClass(auth.schoolClass);
   return (
     <AuthContext.Provider
-      value={{ userId, isAdmin, nickname, electives, artTeacher, avatar, setAvatar, setNickname, setElectives, subjects: mySubjects(electives) }}
+      value={{ userId, isAdmin, nickname, electives, artTeacher, avatar, setAvatar, setNickname, setElectives, subjects: mySubjects(electives), schoolClass }}
     >
       {children}
     </AuthContext.Provider>

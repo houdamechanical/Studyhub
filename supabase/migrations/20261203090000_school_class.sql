@@ -89,3 +89,7 @@ end;
 $$;
 revoke execute on function public.set_my_class(text) from public, anon;
 grant execute on function public.set_my_class(text) to authenticated;
+
+-- 11d's Art course is always McCombie's: label the 11d Art exam accordingly.
+update public.school_exams set title = 'mcm'
+where subject = 'kunst' and classes = '11d' and coalesce(title, '') = '';

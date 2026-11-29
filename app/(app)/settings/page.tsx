@@ -7,7 +7,7 @@ import { useTheme } from "next-themes";
 import { useEffect, useState } from "react";
 import { useAuth } from "@/components/auth-gate";
 import { ProfileCard } from "@/components/compare/profile-card";
-import type { ArtTeacher } from "@/lib/exams";
+import { fixedArtTeacher, type ArtTeacher } from "@/lib/exams";
 import { ElectivesPicker, useSaveElectives } from "@/components/electives";
 import { PageHero } from "@/components/page-hero";
 import { Button } from "@/components/ui/button";
@@ -101,9 +101,11 @@ export default function SettingsPage() {
 
 function SubjectsChoice() {
   const { dict } = useI18n();
-  const { electives, artTeacher, setElectives } = useAuth();
+  const { electives, artTeacher, setElectives, schoolClass } = useAuth();
+  const fixed = fixedArtTeacher(schoolClass);
   const [value, setValue] = useState<SubjectId[]>(electives ?? []);
-  const [teacher, setTeacher] = useState<ArtTeacher | null>(artTeacher);
+  const [chosen, setTeacher] = useState<ArtTeacher | null>(artTeacher);
+  const teacher = fixed ?? chosen;
   const { save, saving, error } = useSaveElectives(setElectives);
   const art = value.includes("kunst");
   const changed =
@@ -111,7 +113,7 @@ function SubjectsChoice() {
   const valid = isValidElectives(value) && (!art || teacher !== null);
   return (
     <div className="flex flex-col gap-4">
-      <ElectivesPicker value={value} onChange={setValue} teacher={teacher} onTeacher={setTeacher} />
+      <ElectivesPicker value={value} onChange={setValue} teacher={teacher} onTeacher={setTeacher} fixedTeacher={fixed} />
       {error && <p className="text-sm text-destructive">{error}</p>}
       <Button onClick={() => save(value, teacher)} disabled={!changed || !valid || saving} className="self-start">
         {dict.common.save}
