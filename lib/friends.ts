@@ -108,11 +108,14 @@ export async function searchPlayers(text: string, me: string): Promise<Player[]>
     .slice(0, 10);
 }
 
+/** Accounts that are never suggested (the app's test account). */
+export const HIDDEN_FROM_SUGGESTIONS = new Set(["2e2dbf4b-9486-417c-ab7b-0eda9ff7deb4"]);
+
 /** Ten random students to get to know (not you, not people you already know) – reshuffled every call. */
 export async function suggestPlayers(me: string, known: Set<string>): Promise<Player[]> {
   const { data, error } = await createClient().from("profiles").select("user_id, nickname").neq("user_id", me).limit(400);
   if (error) throw error;
-  const list = ((data as Player[]) ?? []).filter((p) => !known.has(p.user_id) && !AUTO_NAME.test(p.nickname));
+  const list = ((data as Player[]) ?? []).filter((p) => !known.has(p.user_id) && !HIDDEN_FROM_SUGGESTIONS.has(p.user_id) && !AUTO_NAME.test(p.nickname));
   for (let i = list.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
     [list[i], list[j]] = [list[j], list[i]];

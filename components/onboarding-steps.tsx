@@ -4,7 +4,7 @@ import { ArrowRight, Check, ImageUp, Loader2, UserPlus } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { toast } from "@/components/toast";
 import { AnimatedAvatar, AVATAR_NAMES, UserAvatar } from "@/components/user-avatar";
-import { addFriend } from "@/lib/friends";
+import { addFriend, HIDDEN_FROM_SUGGESTIONS } from "@/lib/friends";
 import { useI18n } from "@/lib/i18n/client";
 import { fill } from "@/lib/i18n/dictionaries";
 import { AVATAR_PRESETS, setAvatarValue, uploadAvatar } from "@/lib/people";
@@ -151,7 +151,7 @@ async function loadSuggestions(me: string, schoolClass: string | null): Promise<
   ]);
   const sameClass = new Set(((classmates.data as { user_id: string }[] | null) ?? []).map((r) => r.user_id));
   const adminSet = new Set(((admins.data as string[] | null) ?? []).filter(Boolean));
-  const list = ((rows.data as Omit<Person, "admin">[] | null) ?? []).filter((p) => p.nickname && !AUTO_NICKNAME.test(p.nickname));
+  const list = ((rows.data as Omit<Person, "admin">[] | null) ?? []).filter((p) => p.nickname && !AUTO_NICKNAME.test(p.nickname) && !HIDDEN_FROM_SUGGESTIONS.has(p.user_id));
   const first = list.filter((p) => adminSet.has(p.user_id)).map((p) => ({ ...p, admin: true }));
   const others = list.filter((p) => !adminSet.has(p.user_id));
   for (let i = others.length - 1; i > 0; i--) {
