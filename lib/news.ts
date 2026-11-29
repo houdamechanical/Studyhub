@@ -20,6 +20,18 @@ export type NewsItem = {
 
 export const NEWS: NewsItem[] = [
   {
+    id: "2026-12-mediation-mission",
+    date: "2026-12-09",
+    art: "englisch",
+    href: "/library/englisch/englisch-mediation-mission",
+    title: { de: "Mediation Mission", en: "Mediation Mission", ar: "مهمة الوساطة اللغوية" },
+    text: {
+      de: "Neu in Englisch: Mediation Schritt für Schritt – E-Mail, Brief und Artikel, mit Formell/Informell-Schalter, Mini-Spielen und einem Abschlussquiz.",
+      en: "New in English: mediation step by step – email, letter and article, with a formal/informal switch, mini games and a final quiz.",
+      ar: "جديد في الإنجليزية: الوساطة خطوة بخطوة – البريد الإلكتروني والرسالة والمقال، مع مفتاح رسمي/غير رسمي وألعاب صغيرة واختبار نهائي.",
+    },
+  },
+  {
     id: "2026-12-klasse-tab",
     date: "2026-12-08",
     art: "friends",

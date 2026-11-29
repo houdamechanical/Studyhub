@@ -418,5 +418,25 @@
       "Musterlösung"
     ],
     "file": "deutsch/11.1/lyrik-klausur-2025.html"
+  },
+  {
+    "id": "englisch-mediation-mission",
+    "title": "Mediation Mission – strategies and text types",
+    "subject": "englisch",
+    "semester": "11.1",
+    "topic": "Mediation",
+    "kind": "interactive",
+    "tags": [
+      "Mediation",
+      "Email",
+      "Letter",
+      "Article",
+      "formal",
+      "informal",
+      "Paraphrasing",
+      "Inverted pyramid",
+      "Abitur"
+    ],
+    "file": "englisch/11.1/mediation-mission.html"
   }
 ]
