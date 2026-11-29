@@ -99,6 +99,10 @@ Go to **Admin → Import JSON → Choose file**, pick
 107 questions, 2 mock exams, 13 mini tests and 43 flashcards. Importing again
 updates the existing items instead of creating duplicates.
 
+The English mediation mini test works the same way: import
+`content/imports/englisch-11.1-mediation.json` (24 questions, one mini test
+that draws 10 per attempt).
+
 ## Publish on GitHub Pages
 
 The workflow `.github/workflows/deploy-pages.yml` builds the site and publishes
