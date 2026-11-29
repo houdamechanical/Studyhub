@@ -187,6 +187,9 @@ body.deutsch { --math: #b8360f; --math2: #e0573f; --mathbg: #fbe9e3; --g1: #d034
 /* Physics pages: the physics book blue */
 body.physik { --math: #1864ab; --math2: #4c8fd1; --mathbg: #e3eef9; --g1: #1c68b8; --g2: #0f4c8a; }
 :root[data-theme="dark"] body.physik { --math: #74b0ff; --math2: #a9cdff; --mathbg: #16263a; }
+/* English pages: the English book violet */
+body.englisch { --math: #6d3fd6; --math2: #9b7bf0; --mathbg: #efe9fd; --g1: #8b5cf6; --g2: #5b2bc4; }
+:root[data-theme="dark"] body.englisch { --math: #b9a0ff; --math2: #d6c8ff; --mathbg: #261f3d; }
 mark { background: #ffe58f; color: #1f1b16; padding: 0 2px; border-radius: 3px; }
 :root[data-theme="dark"] mark { background: #6b5a14; color: #fff7d6; }
 

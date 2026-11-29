@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mediation Mission – strategies and text types</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../_shared/math.css">
+<script defer src="../../_shared/math.js"></script>
+<style>
+  /* ---- page-only pieces ---- */
+  .lvl { display: inline-block; font: 700 .7rem/1 Inter, sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--math); background: var(--mathbg); padding: 5px 9px; border-radius: 999px; margin-bottom: 8px; }
+  .trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 14px 0; }
+  .trio .card { margin: 0; }
+  .trio .big { font-size: 1.8rem; line-height: 1; display: block; margin-bottom: 6px; }
+  .trio b { display: block; font-family: "Bricolage Grotesque", Inter, sans-serif; font-size: 1.1rem; }
+  .trio small { color: var(--text2); }
+
+  /* Paraphrase cards: tap to flip */
+  .flips { display: grid; grid-template-columns: repeat(auto-fill, minmax(158px, 1fr)); gap: 10px; margin: 14px 0; }
+  .flip { font: inherit; color: var(--text); text-align: start; cursor: pointer; border: 1.5px solid var(--border); background: var(--card); border-radius: 16px; padding: 14px; min-height: 116px; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; box-shadow: var(--shadow); transition: transform .2s, border-color .2s, background .2s; }
+  .flip:hover { border-color: var(--math2); }
+  .flip:active { transform: scale(.98); }
+  .flip .de { font: 800 clamp(1.1rem, 5vw, 1.3rem)/1.1 "Bricolage Grotesque", Inter, sans-serif; overflow-wrap: anywhere; }
+  .flip .hint { color: var(--text2); font-size: .82rem; }
+  .flip .en { display: none; }
+  .flip .pw { display: none; align-self: flex-start; }
+  .flip.on { background: var(--mathbg); border-color: transparent; }
+  .flip.on .hint { display: none; }
+  .flip.on .en { display: block; font-weight: 500; }
+  .flip.on .pw { display: inline-block; }
+
+  /* Register switch */
+  .switch { display: inline-flex; padding: 4px; border-radius: 999px; background: var(--raised); gap: 4px; margin: 6px 0 12px; }
+  .switch button { font: 600 .92rem/1 Inter, sans-serif; border: 0; background: transparent; color: var(--text2); padding: 10px 18px; border-radius: 999px; cursor: pointer; }
+  .switch button[aria-pressed="true"] { background: var(--card); color: var(--math); box-shadow: var(--shadow); }
+  .mail { background: var(--card); border: 1px solid var(--border); border-radius: 16px; box-shadow: var(--shadow); overflow: hidden; }
+  .mail .row { display: grid; grid-template-columns: 9.5em 1fr; gap: 12px; padding: 12px 16px; border-top: 1px solid var(--border); }
+  .mail .row:first-child { border-top: 0; }
+  .mail .k { font: 700 .72rem/1.6 Inter, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--text2); padding-top: 3px; }
+  .mail .v { min-width: 0; }
+  .mail .v p { margin: 0 0 6px; }
+  .mail .v p:last-child { margin-bottom: 0; }
+  .mail .ex { font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; font-size: 1.04rem; }
+  .mail [data-reg] { animation: open .25s ease-out both; }
+  .mail[data-mode="formal"] [data-reg="informal"], .mail[data-mode="informal"] [data-reg="formal"] { display: none; }
+  @media (max-width: 560px) { .mail .row { grid-template-columns: 1fr; gap: 2px; } }
+
+  /* Sorting game */
+  .sorter { display: grid; gap: 8px; margin: 12px 0; }
+  .sort { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; background: var(--card); border: 1.5px solid var(--border); border-radius: 14px; padding: 10px 12px 10px 16px; }
+  .sort .ph { font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; font-size: 1.05rem; }
+  .sort .bt { display: flex; gap: 6px; }
+  .sort .bt button { font: 600 .85rem/1 Inter, sans-serif; padding: 9px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--raised); color: var(--text); cursor: pointer; }
+  .sort.right { border-color: var(--green); background: var(--okbg); }
+  .sort.wrong { border-color: var(--accent); background: var(--warnbg); }
+  .sort .why { flex-basis: 100%; display: none; color: var(--text2); font-size: .88rem; }
+  .sort.right .why, .sort.wrong .why { display: block; }
+  .sort.done .bt button { opacity: .55; cursor: default; }
+  .sort .bt button.pick { opacity: 1; border-color: currentColor; }
+
+  /* Score */
+  .score { position: sticky; top: 8px; z-index: 4; display: flex; align-items: center; gap: 12px; background: color-mix(in srgb, var(--card) 92%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid var(--border); border-radius: 14px; padding: 10px 14px; margin: 12px 0; box-shadow: var(--shadow); }
+  .score .bar { flex: 1; height: 10px; border-radius: 99px; background: var(--raised); overflow: hidden; }
+  .score .bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--math2), var(--math)); border-radius: inherit; transition: width .35s ease; }
+  .score b { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .score .msg { display: none; flex-basis: 100%; }
+  .score.full { flex-wrap: wrap; }
+  .score.full .msg { display: block; font-weight: 600; color: var(--math); }
+
+  /* Inverted pyramid */
+  .pyr { display: grid; gap: 6px; margin: 14px auto; max-width: 520px; }
+  .pyr div { margin: 0 auto; text-align: center; padding: 10px 12px; border-radius: 10px; color: #fff; font-weight: 600; font-size: .92rem; }
+  .pyr div:nth-child(1) { width: 100%; background: var(--math); }
+  .pyr div:nth-child(2) { width: 78%; background: color-mix(in srgb, var(--math) 75%, var(--bg)); }
+  .pyr div:nth-child(3) { width: 56%; background: color-mix(in srgb, var(--math) 52%, var(--bg)); }
+  .pyr div:nth-child(4) { width: 36%; background: color-mix(in srgb, var(--math) 32%, var(--bg)); color: var(--text); }
+  :root[data-theme="dark"] .pyr div { color: #140d26; }
+  :root[data-theme="dark"] .pyr div:nth-child(4) { color: var(--text); }
+
+  .task { background: var(--card); border: 1px solid var(--border); border-inline-start: 4px solid var(--math); border-radius: 14px; padding: 14px 16px; margin: 14px 0; box-shadow: var(--shadow); }
+  .task > b:first-child { display: block; font-family: "Bricolage Grotesque", Inter, sans-serif; margin-bottom: 4px; }
+  .task p { margin: 6px 0; }
+  .task small { color: var(--text2); }
+  .blank { display: inline-block; min-width: 3em; border-bottom: 2px dashed var(--math2); color: var(--text2); }
+  .say.en::before { content: "“"; }
+  .say.en::after { content: "”"; }
+  @media (max-width: 680px) { .trio { grid-template-columns: 1fr; } .trio .card { display: grid; grid-template-columns: auto 1fr; gap: 0 12px; align-items: center; } .trio .big { grid-row: span 2; margin: 0; } }
+</style>
+</head>
+<body class="englisch">
+<div class="wrap">
+
+<header class="hero">
+  <span class="eyebrow"><span class="dot"></span>English · 11.1 · Mediation</span>
+  <h1>Mediation <em>Mission</em></h1>
+  <p class="lead">A German article goes in, an English email, letter or article comes out. Mediation is one of the three parts of the A-level exam. This page gives you the strategy step by step, the three text types, and some mini games along the way.</p>
+  <nav class="toc" aria-label="Contents">
+    <a href="#boss"><b>1</b> The boss level</a>
+    <a href="#task"><b>2</b> Read the task</a>
+    <a href="#read"><b>3</b> Read like a detective</a>
+    <a href="#para"><b>4</b> Paraphrase power-ups</a>
+    <a href="#write"><b>5</b> Plan and write</a>
+    <a href="#email"><b>6</b> Email: register switch</a>
+    <a href="#sort"><b>7</b> Game: formal or informal?</a>
+    <a href="#letter"><b>8</b> Letter</a>
+    <a href="#article"><b>9</b> Article</a>
+    <a href="#foul"><b>10</b> Game: spot the foul</a>
+    <a href="#practice"><b>11</b> Practice</a>
+    <a href="#proof"><b>12</b> Proofreading checklist</a>
+    <a href="#quiz"><b>13</b> Final boss quiz</a>
+  </nav>
+</header>
+
+<section class="block" id="boss">
+  <h2><span class="num">1</span>The boss level</h2>
+  <p class="kurz">Mediation means passing on information from a German text in English, for a specific person and a specific purpose. In the exam you usually get a German newspaper article or interview from a quality paper such as the <i>Frankfurter Allgemeine Zeitung</i>, sometimes up to three texts.</p>
+  <div class="readout">
+    <div><small>Share of final mark</small><b>30 %</b></div>
+    <div><small>German input</small><b>600–650 words</b></div>
+    <div><small>Time</small><b>max. 70 min</b></div>
+    <div><small>Your English text</small><b>≈ 220 words</b></div>
+  </div>
+  <div class="rule"><b>Remember</b>It is usually <b>not a summary</b> of the German text. You only pass on what the task asks for. Your text is about <b>one third</b> of the input, but technically there is no word count.</div>
+  <div class="warn"><b>Heads-up</b>The German text does not have to be about one of our semester topics, so it can be about anything.</div>
+</section>
+
+<section class="block" id="task">
+  <h2><span class="num">2</span>Read the task first</h2>
+  <p class="kurz">This step matters more than anything else. Before reading the German text, answer three questions.</p>
+  <div class="trio">
+    <div class="card"><span class="big">👤</span><b>Addressee</b><small>Who am I writing to?</small></div>
+    <div class="card"><span class="big">📍</span><b>Situation</b><small>What is going on?</small></div>
+    <div class="card"><span class="big">🎯</span><b>Intention</b><small>What should my text achieve?</small></div>
+  </div>
+  <div class="task">
+    <b>Example task (GAN A-level exam 2021)</b>
+    <p>Your US exchange partner has to give a presentation in class about a German tradition and decides to talk about travelling journeymen, as he/she saw one in your hometown last summer. He/She asks you for some help.</p>
+    <p>Using the information in the text, write an email in which you present the tradition of travelling journeymen and the situation now.</p>
+  </div>
+  <p><b>Try it:</b> who is the addressee here?</p>
+  <div class="check">
+    <button>The author of the German article</button>
+    <button data-ok="1">Your US exchange partner</button>
+    <button>Your English teacher</button>
+    <p class="why">Your exchange partner asked for help. The teacher marks it, but you write <i>to</i> your partner, so an informal email.</p>
+  </div>
+  <p>And what is the intention?</p>
+  <div class="check">
+    <button>Give your opinion on travelling journeymen</button>
+    <button>Summarise the whole German article</button>
+    <button data-ok="1">Help with the presentation by presenting the tradition and the situation now</button>
+    <p class="why">The task names two things: the tradition and the situation now. Everything else in the article can stay out.</p>
+  </div>
+</section>
+
+<section class="block" id="read">
+  <h2><span class="num">3</span>Read like a detective 🔍</h2>
+  <p class="kurz">While reading the German text, look only for the information that is relevant for the task.</p>
+  <ul class="steps">
+    <li><b>Skimming</b>Read quickly to get the gist: what is the text about?</li>
+    <li><b>Scanning</b>Search for the specific points the task asks for.</li>
+    <li><b>Read between the lines</b>Check the quality of the information. Is the author being ironic or sarcastic?</li>
+  </ul>
+  <p><b>Quick check:</b> the task only asks for "the situation now". Which technique finds it fastest?</p>
+  <div class="check">
+    <button>Skimming</button>
+    <button data-ok="1">Scanning</button>
+    <button>Translating every sentence</button>
+    <p class="why">Scanning means searching for specific points. Translating everything wastes time you don't have.</p>
+  </div>
+</section>
+
+<section class="block" id="para">
+  <h2><span class="num">4</span>Paraphrase power-ups ⚡</h2>
+  <p class="kurz">Don't know a German word? <b>Guess</b> what it means and <b>paraphrase</b> it. Keep the dictionary closed and have the courage to leave gaps. Only look words up if you have time left at the end.</p>
+  <h3>Basic paraphrasing</h3>
+  <div class="say en">It's somebody / a person who / that …</div>
+  <div class="say en">It's something / a thing / … which / that …</div>
+  <h3>Power-ups for sophisticated paraphrasing</h3>
+  <div class="chips"><span class="chip hot">Antonym</span><span class="chip hot">Example</span><span class="chip hot">Word family</span><span class="chip hot">Description / comparison</span></div>
+  <p>Tap a card to see how the word gets explained:</p>
+  <div class="flips" data-kompakt="off">
+    <button class="flip"><span class="de">nahe</span><span class="hint">Tap to reveal</span><span class="en">not far away</span><span class="chip hot pw">Antonym</span></button>
+    <button class="flip"><span class="de">Schauspieler</span><span class="hint">Tap to reveal</span><span class="en">Actors are people like Emma Watson or Josh Dylan.</span><span class="chip hot pw">Example</span></button>
+    <button class="flip"><span class="de">Hass</span><span class="hint">Tap to reveal</span><span class="en">It is when you hate someone.</span><span class="chip hot pw">Word family</span></button>
+    <button class="flip"><span class="de">Esel</span><span class="hint">Tap to reveal</span><span class="en">This animal is like a horse but grey.</span><span class="chip hot pw">Description / comparison</span></button>
+    <button class="flip"><span class="de">ungesund</span><span class="hint">Tap to reveal</span><span class="en">not healthy</span><span class="chip hot pw">Antonym</span></button>
+    <button class="flip"><span class="de">Bäcker</span><span class="hint">Tap to reveal</span><span class="en">It's a person who bakes bread.</span><span class="chip hot pw">Word family</span></button>
+  </div>
+  <p><b>Your turn:</b> "It's a person who repairs cars." Which kind of paraphrase is that?</p>
+  <div class="check">
+    <button data-ok="1">Basic paraphrasing (a person who …)</button>
+    <button>Antonym</button>
+    <button>Example</button>
+    <p class="why">It uses the basic frame "It's somebody / a person who …".</p>
+  </div>
+</section>
+
+<section class="block" id="write">
+  <h2><span class="num">5</span>Plan and write ✍️</h2>
+  <ul class="steps">
+    <li><b>Make notes</b>Collect the relevant points, then put them in a structure.</li>
+    <li><b>Introduction</b>Mention the situation and the addressee. Rephrase the task in <b>your own words</b> instead of copying it.</li>
+    <li><b>Main part</b>One clear paragraph for each aspect.</li>
+    <li><b>Final part</b>Stress the main idea of your text again.</li>
+  </ul>
+  <div class="tip"><b>Explain German things</b>If the text mentions something specifically German, your English reader might not know it. Explain it briefly. Example: <i>Oktoberfest</i> is a Bavarian festival held every year in Munich in October. It attracts many people, who usually wear traditional Bavarian costumes and drink beer.</div>
+  <div class="rule"><b>Collect language XP</b>Language is marked too, so use <b>gerunds</b>, <b>participle constructions</b>, <b>connectors</b> and <b>adverbs</b>. Also good: relative clauses, appositions and passive sentences.</div>
+  <div class="chips"><span class="chip">First of all, …</span><span class="chip">As a result, …</span><span class="chip">While …</span><span class="chip">On the other hand, …</span><span class="chip">…, which means that …</span><span class="chip">The issue to be considered is …</span></div>
+</section>
+
+<section class="block" id="email" data-kompakt="off">
+  <h2><span class="num">6</span>Email: the register switch 🎚️</h2>
+  <p>Flip the switch to see how the same email changes between <b>informal</b> (friend, exchange partner) and <b>formal</b> (company, organisation, someone you don't know).</p>
+  <div class="switch" role="group" aria-label="Register">
+    <button type="button" data-mode="informal" aria-pressed="true">Informal</button>
+    <button type="button" data-mode="formal" aria-pressed="false">Formal</button>
+  </div>
+  <div class="mail" id="mail" data-mode="informal">
+    <div class="row"><span class="k">Subject line</span><div class="v"><p>States the <b>main idea</b> of the email.</p><p class="ex">Doing a gap year in an NGO in Africa</p></div></div>
+    <div class="row"><span class="k">Salutation</span><div class="v">
+      <p class="ex" data-reg="informal">Dear / Hey / Hi / Hello Sam,</p>
+      <p class="ex" data-reg="formal">Dear Sir or Madam, <small class="muted">(name unknown)</small><br>Dear Mr / Ms Miller, <small class="muted">(name known; use Ms if you don't know if she's married)</small></p>
+    </div></div>
+    <div class="row"><span class="k">Beginning</span><div class="v">
+      <p>The first word of the main part starts with a <b>capital letter</b>. State the main purpose: the <b>source</b> of information and the <b>situation</b>.</p>
+      <p class="ex">When I recently read an online article entitled ‘<span class="blank">English title</span>’, written by <span class="blank">author</span> and published in the German daily newspaper <i>FAZ</i> on <span class="blank">date</span>, it immediately reminded me of the presentation you have to give soon about <span class="blank">topic</span>. In the following, I am going to give you the main aspects of your topic in the hope that they will help you.</p>
+      <p class="small muted">Translate the title of the article into English.</p>
+    </div></div>
+    <div class="row"><span class="k">Main part</span><div class="v"><p>Clear paragraphs, <b>one per aspect</b>. Present all the information the task asks for, clearly.</p></div></div>
+    <div class="row"><span class="k">Final part</span><div class="v">
+      <p class="ex">I hope this information will help you with your presentation. If you have any further questions, please feel free to contact me.</p>
+      <p class="ex" data-reg="informal">Please let me know how it went. Talk to you soon.</p>
+      <p class="ex" data-reg="formal">I am looking forward to hearing from you soon.</p>
+    </div></div>
+    <div class="row"><span class="k">Close</span><div class="v">
+      <p class="ex" data-reg="informal">All the best / Best / As always / As ever, <small class="muted">(less close friend)</small><br>Love / Lots of love / Affectionately, <small class="muted">(close friend)</small><br>Alex <small class="muted">(first name)</small></p>
+      <p class="ex" data-reg="formal">Yours faithfully, <small class="muted">(after "Dear Sir or Madam")</small><br>Yours sincerely, <small class="muted">(after "Dear Mr / Ms …")</small><br>Alex Weber <small class="muted">(first and last name)</small></p>
+    </div></div>
+    <div class="row"><span class="k">Language</span><div class="v">
+      <p data-reg="informal">A bit less formal, but still <b>neutral</b>. Short forms (I'm, it'll) are fine. <b>No slang</b>, nothing vulgar, no "wanna". It's still an exam, and you want to impress the examiner, so keep your sentences complex.</p>
+      <p data-reg="formal"><b>More formal</b> vocabulary. Short forms are allowed, but long forms (I am, it will) are more usual. Use complex sentences: relative clauses, appositions, gerunds, participle constructions, passive.</p>
+    </div></div>
+  </div>
+</section>
+
+<section class="block" id="sort" data-kompakt="off">
+  <h2><span class="num">7</span>Game: formal or informal? 🎮</h2>
+  <p>Sort each phrase. One try per phrase!</p>
+  <div class="score" id="sortScore"><b><span class="n">0</span> / <span class="t">10</span></b><span class="bar"><i></i></span><span class="msg"></span></div>
+  <div class="sorter">
+    <div class="sort" data-a="i"><span class="ph">Hey Tom,</span><span class="bt"><button>Formal</button><button>Informal</button></span><span class="why">Hey / Hi / Hello are for friends.</span></div>
+    <div class="sort" data-a="f"><span class="ph">Yours faithfully,</span><span class="bt"><button>Formal</button><button>Informal</button></span><span class="why">Formal close after "Dear Sir or Madam".</span></div>
+    <div class="sort" data-a="i"><span class="ph">Lots of love,</span><span class="bt"><button>Formal</button><button>Informal</button></span><span class="why">Only for a close friend.</span></div>
+    <div class="sort" data-a="f"><span class="ph">I am looking forward to hearing from you soon.</span><span class="bt"><button>Formal</button><button>Informal</button></span><span class="why">The classic formal last line.</span></div>
+    <div class="sort" data-a="i"><span class="ph">Please let me know how it went.</span><span class="bt"><button>Formal</button><button>Informal</button></span><span class="why">A friendly last line for a friend.</span></div>
+    <div class="sort" data-a="f"><span class="ph">Dear Sir or Madam,</span><span class="bt"><button>Formal</button><button>Informal</button></span><span class="why">Formal, when you don't know the name.</span></div>
+    <div class="sort" data-a="i"><span class="ph">All the best,</span><span class="bt"><button>Formal</button><button>Informal</button></span><span class="why">Informal close for a less close friend.</span></div>
+    <div class="sort" data-a="f"><span class="ph">Yours sincerely,</span><span class="bt"><button>Formal</button><button>Informal</button></span><span class="why">Formal close after "Dear Mr / Ms …".</span></div>
+    <div class="sort" data-a="i"><span class="ph">Talk to you soon.</span><span class="bt"><button>Formal</button><button>Informal</button></span><span class="why">Informal last line.</span></div>
+    <div class="sort" data-a="f"><span class="ph">Dear Ms Miller,</span><span class="bt"><button>Formal</button><button>Informal</button></span><span class="why">Formal with a known name. Close with "Yours sincerely".</span></div>
+  </div>
+</section>
+
+<section class="block" id="letter">
+  <h2><span class="num">8</span>Letter</h2>
+  <p class="kurz">A letter is basically the same as an email. The <b>only difference</b>: a letter has <b>no subject line</b> (and so no email address).</p>
+  <div class="rule"><b>Remember</b>Letter = email − subject line.</div>
+  <p>A real formal letter would also have your address, the addressee's address and the date. But the KMK exams have never given you that information, so you don't need it.</p>
+</section>
+
+<section class="block" id="article">
+  <h2><span class="num">9</span>Article 📰</h2>
+  <div class="task">
+    <b>Example task (EAN A-level exam 2020)</b>
+    <p>To celebrate this year's "World Day for Cultural Diversity", UNESCO has asked students to contribute articles for its website on forms of intercultural encounters.</p>
+    <p>As a member of your school's UNESCO club, write an article in which you present Jan Kammann's approach to exploring different cultures. Consider his motivation to travel to different countries, the preparations for his journey, and the insights he gained.</p>
+  </div>
+  <h3>Headline</h3>
+  <p>Grab attention with a <b>provocative statement</b> or a <b>rhetorical question</b>:</p>
+  <div class="say en">How a German teacher has revolutionised the way to get to know the culture of his international students</div>
+  <div class="say en">Does the way a German teacher explores the culture of his international students really make a difference?</div>
+  <h3>Lead</h3>
+  <p>The first sentence or paragraph contains the <b>most important or interesting point</b>:</p>
+  <div class="say en">By travelling to the original country of his students, a German teacher has adopted a brand new approach to getting to know his students better.</div>
+  <div class="warn"><b>Sounds odd, but do it</b>In the article you still name the German source: text type, title, author, newspaper or magazine, and date of publication.</div>
+  <h3>Main part: the inverted pyramid</h3>
+  <p>One paragraph per aspect. The most important information comes first, then details in order of importance.</p>
+  <div class="pyr" aria-label="Inverted pyramid">
+    <div>Most important point</div>
+    <div>Important details</div>
+    <div>Other details</div>
+    <div>Background</div>
+  </div>
+  <p><b>Register:</b> neutral or formal, depending on who reads the website. Short forms are OK, but long forms are more usual in formal writing.</p>
+</section>
+
+<section class="block" id="foul" data-kompakt="off">
+  <h2><span class="num">10</span>Game: spot the foul 🟥</h2>
+  <p class="kurz">In the main part of every text type, these are <b>forbidden</b>:</p>
+  <div class="chips">
+    <span class="chip hot">Translating</span><span class="chip hot">Quoting</span><span class="chip hot">Too many details or examples</span><span class="chip hot">Adding your own ideas</span><span class="chip hot">Your opinion</span><span class="chip hot">Interpreting</span>
+  </div>
+  <p>Is the sentence OK or a foul?</p>
+  <div class="score" id="foulScore"><b><span class="n">0</span> / <span class="t">5</span></b><span class="bar"><i></i></span><span class="msg"></span></div>
+  <div class="sorter">
+    <div class="sort" data-a="f"><span class="ph">In my opinion, this tradition is absolutely wonderful.</span><span class="bt"><button>OK</button><button>Foul</button></span><span class="why">Foul: personal opinion.</span></div>
+    <div class="sort" data-a="f"><span class="ph">The article says: „Die Walz ist eine jahrhundertealte Tradition.“</span><span class="bt"><button>OK</button><button>Foul</button></span><span class="why">Foul: a quote, and still in German.</span></div>
+    <div class="sort" data-a="o"><span class="ph">Oktoberfest, a Bavarian festival held in Munich every year, attracts millions of visitors.</span><span class="bt"><button>OK</button><button>Foul</button></span><span class="why">OK: it explains something specifically German for an English reader.</span></div>
+    <div class="sort" data-a="f"><span class="ph">I also think the government should give journeymen more money.</span><span class="bt"><button>OK</button><button>Foul</button></span><span class="why">Foul: your own idea and opinion, not from the text.</span></div>
+    <div class="sort" data-a="o"><span class="ph">First of all, journeymen have to be unmarried, which means that they can travel freely.</span><span class="bt"><button>OK</button><button>Foul</button></span><span class="why">OK: passes on information in your own words, with a connector and a "which means that" structure.</span></div>
+  </div>
+  <p class="small muted">The journeymen facts here are only examples to practise with. In the exam, everything comes from the German text.</p>
+</section>
+
+<section class="block" id="practice">
+  <h2><span class="num">11</span>Practice: the opening</h2>
+  <div class="aufgabe" id="ue-opening">
+    <h3>Write the beginning of the email to your US exchange partner</h3>
+    <p>Use the journeymen task from section 2. Write the salutation and the first paragraph. Name the source (with placeholders for title, author and date), the situation and the purpose. Use your own words, not the words of the task.</p>
+    <details class="sol"><summary>Show model</summary><div class="inner">
+      <div class="muster">
+        <p class="first">Hi Jamie,</p>
+        <p class="gap">You told me you are going to talk about a German tradition in your class and that you have chosen travelling journeymen, after seeing one in my hometown last summer. When I came across an article entitled ‘…’ by … in the German daily newspaper <i>FAZ</i> (…), I immediately thought of your presentation. In the following, I'm going to explain what this old tradition is about and what the situation looks like today, in the hope that it'll help you.</p>
+      </div>
+      <p class="small muted">Look for: informal salutation, source and situation in the first sentences, task rephrased in own words, a participle construction ("after seeing").</p>
+    </div></details>
+  </div>
+</section>
+
+<section class="block" id="proof">
+  <h2><span class="num">12</span>Proofreading checklist ✅</h2>
+  <p class="kurz">Keep a list of your most common mistakes in mind and check them at the end.</p>
+  <ul class="checklist">
+    <li><label><input type="checkbox"><span>Third person singular <b>-s</b> in the simple present (he <b>travels</b>)</span></label></li>
+    <li><label><input type="checkbox"><span><b>Infinitive</b> after modal auxiliaries (I can <b>swim</b>, not "I can to swim")</span></label></li>
+    <li><label><input type="checkbox"><span>Capital letters for <b>I</b> and nationalities (<b>English</b>, <b>German</b>)</span></label></li>
+    <li><label><input type="checkbox"><span>Addressee and situation in the introduction</span></label></li>
+    <li><label><input type="checkbox"><span>No quotes, no opinion, no extra ideas</span></label></li>
+    <li><label><input type="checkbox"><span>German-specific things explained</span></label></li>
+    <li><label><input type="checkbox"><span>About 220 words, max. 70 minutes</span></label></li>
+  </ul>
+</section>
+
+<section class="block" id="quiz" data-kompakt="off">
+  <h2><span class="num">13</span>Final boss quiz 👾</h2>
+  <div class="score" id="quizScore"><b><span class="n">0</span> / <span class="t">6</span></b><span class="bar"><i></i></span><span class="msg"></span></div>
+  <div class="quiz">
+    <p><b>1.</b> How much of your final mark is the mediation part?</p>
+    <div class="check"><button>10 %</button><button data-ok="1">30 %</button><button>50 %</button><p class="why">30 % of your final mark.</p></div>
+    <p><b>2.</b> What is the only difference between an email and a letter?</p>
+    <div class="check"><button>A letter is always formal</button><button data-ok="1">A letter has no subject line</button><button>A letter has no complimentary close</button><p class="why">No subject line (and no email address). Everything else is the same.</p></div>
+    <p><b>3.</b> You start with "Dear Sir or Madam,". How do you close?</p>
+    <div class="check"><button data-ok="1">Yours faithfully,</button><button>Yours sincerely,</button><button>Lots of love,</button><p class="why">Name unknown → Yours faithfully. Name known → Yours sincerely.</p></div>
+    <p><b>4.</b> In an article, where does the most important information go?</p>
+    <div class="check"><button>At the end, as a surprise</button><button data-ok="1">First – inverted pyramid</button><button>In the headline only</button><p class="why">Inverted pyramid: most important first, then details in order of importance.</p></div>
+    <p><b>5.</b> About how long should your English text be?</p>
+    <div class="check"><button>650 words, like the input</button><button data-ok="1">About 220 words, roughly a third of the input</button><button>Exactly 100 words</button><p class="why">About 220 words, but technically there is no word count.</p></div>
+    <p><b>6.</b> You don't know a German word. What do you do first?</p>
+    <div class="check"><button>Look it up in the dictionary straight away</button><button>Leave the whole paragraph out</button><button data-ok="1">Guess and paraphrase it</button><p class="why">Guess, paraphrase, dare to leave gaps. The dictionary comes last, if there is time.</p></div>
+  </div>
+</section>
+
+<p class="foot">Based on the handout "Mediation" (form 11a, Dosdall, 19 November 2026).</p>
+</div>
+
+<script>
+(function () {
+  // Paraphrase cards
+  document.querySelectorAll(".flip").forEach(function (b) {
+    b.addEventListener("click", function () { b.classList.toggle("on"); });
+  });
+  // Register switch
+  var mail = document.getElementById("mail");
+  document.querySelectorAll(".switch button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      mail.setAttribute("data-mode", b.dataset.mode);
+      document.querySelectorAll(".switch button").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+    });
+  });
+  // Score boxes
+  var cheers = ["Keep going!", "Nice!", "Perfect score! 🏆"];
+  function scorer(box) {
+    var n = 0, done = 0, total = +box.querySelector(".t").textContent;
+    return function (right) {
+      done++; if (right) n++;
+      box.querySelector(".n").textContent = n;
+      box.querySelector(".bar i").style.width = (n / total * 100) + "%";
+      if (done === total) {
+        box.classList.add("full");
+        box.querySelector(".msg").textContent = n === total ? cheers[2] : n >= total * 0.6 ? cheers[1] + " " + n + " of " + total + " right." : cheers[0] + " Read the explanations and try again later.";
+      }
+    };
+  }
+  // Sorting games (formal/informal, OK/foul): first button = "f"/"o"… mapped below
+  [["#sort", "f", "i"], ["#foul", "o", "f"]].forEach(function (g) {
+    var sec = document.querySelector(g[0]);
+    var add = scorer(sec.querySelector(".score"));
+    sec.querySelectorAll(".sort").forEach(function (row) {
+      var btns = row.querySelectorAll(".bt button");
+      btns.forEach(function (b, i) {
+        b.addEventListener("click", function () {
+          if (row.classList.contains("done")) return;
+          var picked = i === 0 ? g[1] : g[2];
+          var ok = picked === row.dataset.a;
+          row.classList.add("done", ok ? "right" : "wrong");
+          b.classList.add("pick");
+          add(ok);
+        });
+      });
+    });
+  });
+  // Final quiz score (math.js marks the answers; we just count)
+  var qadd = scorer(document.getElementById("quizScore"));
+  document.querySelectorAll("#quiz .check").forEach(function (c) {
+    c.querySelectorAll("button").forEach(function (b) {
+      b.addEventListener("click", function () {
+        if (c.dataset.counted) return;
+        c.dataset.counted = "1";
+        qadd(!!b.dataset.ok);
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>
