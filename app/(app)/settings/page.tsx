@@ -10,6 +10,7 @@ import { ProfileCard } from "@/components/compare/profile-card";
 import { fixedArtTeacher, type ArtTeacher } from "@/lib/exams";
 import { ElectivesPicker, useSaveElectives } from "@/components/electives";
 import { PageHero } from "@/components/page-hero";
+import { toast } from "@/components/toast";
 import { Button } from "@/components/ui/button";
 import { useI18n, useTitle } from "@/lib/i18n/client";
 import { isLocale, LOCALE_NAMES, LOCALES } from "@/lib/i18n/config";
@@ -50,6 +51,10 @@ export default function SettingsPage() {
 
         <Section title={dict.electives.yourSubjects}>
           <SubjectsChoice />
+        </Section>
+
+        <Section title={t.privacy}>
+          <GroupSharing />
         </Section>
 
         <Section title={t.appearance}>
@@ -119,6 +124,54 @@ function SubjectsChoice() {
         {dict.common.save}
       </Button>
     </div>
+  );
+}
+
+/** "NC in Gruppen teilen" – off by default; friends are shared with separately. */
+function GroupSharing() {
+  const { dict } = useI18n();
+  const t = dict.settings;
+  const { userId } = useAuth();
+  const [on, setOn] = useState<boolean | null>(null);
+  const [saving, setSaving] = useState(false);
+  useEffect(() => {
+    let alive = true;
+    createClient()
+      .from("profiles")
+      .select("share_in_groups")
+      .eq("user_id", userId)
+      .maybeSingle()
+      .then(({ data, error }) => {
+        if (alive) setOn(error ? null : Boolean((data as { share_in_groups: boolean } | null)?.share_in_groups));
+      });
+    return () => {
+      alive = false;
+    };
+  }, [userId]);
+  async function toggle() {
+    if (on === null) return;
+    const next = !on;
+    setOn(next);
+    setSaving(true);
+    const { error } = await createClient().from("profiles").update({ share_in_groups: next }).eq("user_id", userId);
+    setSaving(false);
+    if (error) {
+      setOn(!next);
+      toast(dict.common.error.failed, "error");
+    } else toast(t.shareGroupsSaved);
+  }
+  return (
+    <label className={cn("flex cursor-pointer items-start gap-4", on === null && "cursor-default opacity-60")}>
+      <span className="min-w-0 flex-1">
+        <span className="block font-medium">{t.shareGroups}</span>
+        <span className="mt-1 block text-sm text-muted-foreground">{t.shareGroupsHint}</span>
+      </span>
+      <input type="checkbox" className="peer sr-only" checked={Boolean(on)} disabled={on === null || saving} onChange={toggle} />
+      <span
+        aria-hidden
+        className="relative mt-0.5 h-7 w-12 shrink-0 rounded-full bg-[var(--c-border-strong)] transition-colors peer-checked:bg-primary peer-focus-visible:ring-2 peer-focus-visible:ring-primary/50 after:absolute after:start-1 after:top-1 after:size-5 after:rounded-full after:bg-white after:shadow after:transition-transform peer-checked:after:translate-x-5 rtl:peer-checked:after:-translate-x-5"
+      />
+    </label>
   );
 }
 
