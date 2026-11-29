@@ -166,7 +166,7 @@ export function ElectivesOnboarding({
         }}
         className="enter w-full max-w-md rounded-xl border bg-card shadow-card p-7 sm:p-9"
       >
-        {step && <p className="label-mono mb-4">{fill(dict.onboarding.stepOf, { n: step, total: 4 })}</p>}
+        {step && <p className="label-mono mb-4">{fill(dict.onboarding.stepOf, { n: step, total: 5 })}</p>}
         <h1 className="font-display text-3xl font-semibold leading-tight sm:text-4xl">{t.title}</h1>
         <p className="mt-2 text-muted-foreground">{t.subtitle}</p>
         <div className="mt-6">

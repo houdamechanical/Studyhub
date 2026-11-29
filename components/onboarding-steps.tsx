@@ -12,23 +12,25 @@ import { createClient } from "@/lib/supabase/client";
 import { cn } from "@/lib/utils";
 import { AUTO_NICKNAME } from "@/components/name-onboarding";
 
-/** First run after signing up: 1 name · 2 picture · 3 friends · 4 subjects. */
-export const ONBOARDING_STEPS = 4;
+/** First run after signing up: 1 name · 2 class · 3 picture · 4 friends · 5 subjects. */
+export const ONBOARDING_STEPS = 5;
 
-function Shell({ step, title, subtitle, children, footer }: { step: number; title: string; subtitle: string; children: React.ReactNode; footer: React.ReactNode }) {
+function Shell({ step, title, subtitle, children, footer }: { step?: number; title: string; subtitle: string; children: React.ReactNode; footer: React.ReactNode }) {
   const { dict } = useI18n();
   return (
     <div className="flex min-h-dvh items-center justify-center px-4 py-10">
       <div className="enter w-full max-w-md rounded-xl border bg-card p-6 shadow-card sm:p-8">
-        <div className="flex items-center gap-3">
-          <span className="flex flex-1 gap-1.5" aria-hidden>
-            {Array.from({ length: ONBOARDING_STEPS }, (_, i) => (
-              <span key={i} className={cn("h-1 flex-1 rounded-full", i < step ? "bg-[var(--c-amber)]" : "bg-[var(--c-border)]")} />
-            ))}
-          </span>
-          <span className="label-mono">{fill(dict.onboarding.stepOf, { n: step, total: ONBOARDING_STEPS })}</span>
-        </div>
-        <h1 className="mt-5 font-display text-3xl font-semibold leading-tight">{title}</h1>
+        {step !== undefined && (
+          <div className="mb-5 flex items-center gap-3">
+            <span className="flex flex-1 gap-1.5" aria-hidden>
+              {Array.from({ length: ONBOARDING_STEPS }, (_, i) => (
+                <span key={i} className={cn("h-1 flex-1 rounded-full", i < step ? "bg-[var(--c-amber)]" : "bg-[var(--c-border)]")} />
+              ))}
+            </span>
+            <span className="label-mono">{fill(dict.onboarding.stepOf, { n: step, total: ONBOARDING_STEPS })}</span>
+          </div>
+        )}
+        <h1 className=" font-display text-3xl font-semibold leading-tight">{title}</h1>
         <p className="mt-2 text-muted-foreground">{subtitle}</p>
         <div className="mt-6">{children}</div>
         <div className="mt-6 flex items-center gap-3">{footer}</div>
@@ -37,12 +39,12 @@ function Shell({ step, title, subtitle, children, footer }: { step: number; titl
   );
 }
 
-function NextButton({ onClick, label, busy }: { onClick: () => void; label: string; busy?: boolean }) {
+function NextButton({ onClick, label, busy, disabled }: { onClick: () => void; label: string; busy?: boolean; disabled?: boolean }) {
   return (
     <button
       type="button"
       onClick={onClick}
-      disabled={busy}
+      disabled={busy || disabled}
       className="press group flex h-12 flex-1 items-center justify-center gap-2 rounded-xl bg-primary font-semibold text-primary-foreground hover:bg-primary/90 disabled:opacity-60"
     >
       {busy ? <Loader2 className="animate-spin" size={18} /> : label}
@@ -68,7 +70,7 @@ export function PictureStep({ userId, nickname, avatar, onAvatar, onDone }: { us
 
   return (
     <Shell
-      step={2}
+      step={3}
       title={t.picTitle}
       subtitle={t.picSubtitle}
       footer={
@@ -138,12 +140,16 @@ export function PictureStep({ userId, nickname, avatar, onAvatar, onDone }: { us
 type Person = { user_id: string; nickname: string; avatar: string | null; admin: boolean };
 
 /** Five people to add: the admin always first, then four at random. */
-async function loadSuggestions(me: string): Promise<Person[]> {
+async function loadSuggestions(me: string, schoolClass: string | null): Promise<Person[]> {
   const supabase = createClient();
-  const [admins, rows] = await Promise.all([
+  const [admins, rows, classmates] = await Promise.all([
     supabase.rpc("admin_ids"),
     supabase.from("profiles").select("user_id, nickname, avatar").neq("user_id", me).limit(300),
+    schoolClass
+      ? supabase.from("profiles").select("user_id").eq("school_class", schoolClass).neq("user_id", me).limit(300)
+      : Promise.resolve({ data: [] as { user_id: string }[] }),
   ]);
+  const sameClass = new Set(((classmates.data as { user_id: string }[] | null) ?? []).map((r) => r.user_id));
   const adminSet = new Set(((admins.data as string[] | null) ?? []).filter(Boolean));
   const list = ((rows.data as Omit<Person, "admin">[] | null) ?? []).filter((p) => p.nickname && !AUTO_NICKNAME.test(p.nickname));
   const first = list.filter((p) => adminSet.has(p.user_id)).map((p) => ({ ...p, admin: true }));
@@ -152,11 +158,13 @@ async function loadSuggestions(me: string): Promise<Person[]> {
     const j = Math.floor(Math.random() * (i + 1));
     [others[i], others[j]] = [others[j], others[i]];
   }
+  // Classmates first (still in random order), then everyone else.
+  others.sort((a, b) => Number(sameClass.has(b.user_id)) - Number(sameClass.has(a.user_id)));
   return [...first, ...others.map((p) => ({ ...p, admin: false }))].slice(0, 5);
 }
 
 /** Step 3: suggested friends. */
-export function FriendsStep({ userId, onDone }: { userId: string; onDone: () => void }) {
+export function FriendsStep({ userId, schoolClass, onDone }: { userId: string; schoolClass: string | null; onDone: () => void }) {
   const { dict } = useI18n();
   const t = dict.onboarding;
   const [people, setPeople] = useState<Person[] | null>(null);
@@ -164,14 +172,14 @@ export function FriendsStep({ userId, onDone }: { userId: string; onDone: () => 
 
   useEffect(() => {
     let alive = true;
-    loadSuggestions(userId).then(
+    loadSuggestions(userId, schoolClass).then(
       (list) => alive && setPeople(list),
       () => alive && setPeople([]),
     );
     return () => {
       alive = false;
     };
-  }, [userId]);
+  }, [userId, schoolClass]);
 
   async function add(id: string) {
     setSent((s) => ({ ...s, [id]: "busy" }));
@@ -186,7 +194,7 @@ export function FriendsStep({ userId, onDone }: { userId: string; onDone: () => 
   }
 
   return (
-    <Shell step={3} title={t.friendsTitle} subtitle={t.friendsSubtitle} footer={<NextButton onClick={onDone} label={t.next} />}>
+    <Shell step={4} title={t.friendsTitle} subtitle={t.friendsSubtitle} footer={<NextButton onClick={onDone} label={t.next} />}>
       {!people ? (
         <div className="flex h-48 items-center justify-center text-muted-foreground">
           <Loader2 className="animate-spin" />
@@ -223,6 +231,48 @@ export function FriendsStep({ userId, onDone }: { userId: string; onDone: () => 
           })}
         </ul>
       )}
+    </Shell>
+  );
+}
+
+const CLASSES = ["11a", "11b", "11c", "11d"] as const;
+
+/** Step 2 (or on its own for existing accounts): your class → your class group. */
+export function ClassStep({ step, onDone }: { step?: number; onDone: (schoolClass: string) => void }) {
+  const { dict } = useI18n();
+  const t = dict.onboarding;
+  const [busy, setBusy] = useState<string | null>(null);
+  const [picked, setPicked] = useState<string | null>(null);
+
+  async function save() {
+    if (!picked) return;
+    setBusy(picked);
+    const { error } = await createClient().rpc("set_my_class", { p_class: picked });
+    setBusy(null);
+    if (error) return toast(dict.common.error.failed, "error");
+    toast(fill(t.classJoined, { c: picked }));
+    onDone(picked);
+  }
+
+  return (
+    <Shell step={step} title={t.classTitle} subtitle={t.classSubtitle} footer={<NextButton onClick={save} label={t.next} busy={busy !== null} disabled={!picked} />}>
+      <div className="grid grid-cols-2 gap-3" role="radiogroup" aria-label={t.classTitle}>
+        {CLASSES.map((c) => (
+          <button
+            key={c}
+            type="button"
+            role="radio"
+            aria-checked={picked === c}
+            onClick={() => setPicked(c)}
+            className={cn(
+              "press flex h-24 flex-col items-center justify-center rounded-2xl border-2 font-display text-3xl font-semibold transition-colors",
+              picked === c ? "border-[var(--c-amber)] bg-[color-mix(in_srgb,var(--c-amber)_10%,transparent)] text-[var(--c-amber)]" : "tile border-transparent",
+            )}
+          >
+            {c}
+          </button>
+        ))}
+      </div>
     </Shell>
   );
 }

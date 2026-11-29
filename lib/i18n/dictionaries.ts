@@ -520,6 +520,9 @@ const en = {
     artTeacher: "Who teaches your Art class?",
   },
   onboarding: {
+    classTitle: "Which class are you in?",
+    classSubtitle: "You'll automatically join your class's group with all your classmates.",
+    classJoined: "You're now in the group Klasse {c}.",
     stepOf: "Step {n} of {total}",
     next: "Next",
     later: "Later",
@@ -1146,6 +1149,9 @@ const de: Dictionary = {
     artTeacher: "Wer unterrichtet dich in Kunst?",
   },
   onboarding: {
+    classTitle: "In welche Klasse gehst du?",
+    classSubtitle: "Du kommst automatisch in die Gruppe deiner Klasse – zusammen mit deinen Mitschülern.",
+    classJoined: "Du bist jetzt in der Gruppe Klasse {c}.",
     stepOf: "Schritt {n} von {total}",
     next: "Weiter",
     later: "Später",
@@ -1770,6 +1776,9 @@ const ar: Dictionary = {
     artTeacher: "من يدرّسك الفن؟",
   },
   onboarding: {
+    classTitle: "في أي صف أنت؟",
+    classSubtitle: "ستنضم تلقائياً إلى مجموعة صفك مع زملائك.",
+    classJoined: "أنت الآن في مجموعة الصف {c}.",
     stepOf: "الخطوة {n} من {total}",
     next: "التالي",
     later: "لاحقاً",

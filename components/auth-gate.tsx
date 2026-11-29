@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { createContext, useContext, useEffect, useState } from "react";
 import { ElectivesOnboarding } from "@/components/electives";
 import { AUTO_NICKNAME, NameOnboarding } from "@/components/name-onboarding";
-import { FriendsStep, PictureStep } from "@/components/onboarding-steps";
+import { ClassStep, FriendsStep, PictureStep } from "@/components/onboarding-steps";
 import { isArtTeacher, setMyArtTeacher, type ArtTeacher } from "@/lib/exams";
 import { isValidElectives, mySubjects, type SubjectId } from "@/lib/subjects";
 import { createClient } from "@/lib/supabase/client";
@@ -33,6 +33,10 @@ type AuthState = Omit<Auth, "setNickname" | "setElectives" | "subjects" | "setAv
   canChoose: boolean;
   /** The profiles table has the art_teacher column (migration applied). */
   canPickTeacher: boolean;
+  /** Class 11a–11d; null = not chosen yet. */
+  schoolClass: string | null;
+  /** The profiles table has the school_class column (migration applied). */
+  canClass: boolean;
 };
 const noop = () => {};
 const AuthContext = createContext<Auth>({
@@ -59,7 +63,7 @@ export const useAuth = () => useContext(AuthContext);
 export function AuthGate({ children }: { children: React.ReactNode }) {
   const router = useRouter();
   const [auth, setAuth] = useState<AuthState | null>(
-    hasEnvVars ? null : { userId: "", isAdmin: false, nickname: "", electives: null, artTeacher: null, avatar: null, canChoose: false, canPickTeacher: false },
+    hasEnvVars ? null : { userId: "", isAdmin: false, nickname: "", electives: null, artTeacher: null, avatar: null, canChoose: false, canPickTeacher: false, schoolClass: null, canClass: false },
   );
 
   // First run (no subjects chosen yet): picture → friends → subjects.
@@ -86,6 +90,9 @@ export function AuthGate({ children }: { children: React.ReactNode }) {
       // Profile picture (fails harmlessly before the avatars migration).
       const avatarRow = await supabase.from("profiles").select("avatar").eq("user_id", userId).maybeSingle();
       const avatar = avatarRow.error ? null : ((avatarRow.data as { avatar: string | null } | null)?.avatar ?? null);
+      // Class (fails harmlessly before the class migration: then nobody is asked).
+      const classRow = await supabase.from("profiles").select("school_class").eq("user_id", userId).maybeSingle();
+      const schoolClass = classRow.error ? null : ((classRow.data as { school_class: string | null } | null)?.school_class ?? null);
       // Before the art teacher migration this select fails: no teacher question then.
       const canPickTeacher = !teacherRow.error;
       const rawTeacher = (teacherRow.data as { art_teacher: string | null } | null)?.art_teacher;
@@ -109,6 +116,8 @@ export function AuthGate({ children }: { children: React.ReactNode }) {
           artTeacher,
           avatar,
           canChoose: canChoose && Boolean(row),
+          schoolClass,
+          canClass: !classRow.error && Boolean(classRow.data),
           canPickTeacher,
         });
     }
@@ -142,15 +151,20 @@ export function AuthGate({ children }: { children: React.ReactNode }) {
   // Art students also say who their teacher is (only that teacher's Art exams count).
   const needsTeacher = auth.canPickTeacher && auth.electives?.includes("kunst") && !auth.artTeacher;
   const setAvatar = (value: string | null) => setAuth((a) => (a ? { ...a, avatar: value } : a));
-  // A brand-new account (no subjects yet) first picks a picture and finds friends.
+  // Everyone picks their class once (new accounts right after the name, existing
+  // ones the next time they open the app) – it puts them into their class group.
+  if (hasEnvVars && auth.canClass && !auth.schoolClass) {
+    return <ClassStep step={!auth.electives ? 2 : undefined} onDone={(c) => setAuth((a) => (a ? { ...a, schoolClass: c } : a))} />;
+  }
+  // A brand-new account (no subjects yet) then picks a picture and finds friends.
   if (hasEnvVars && auth.canChoose && !auth.electives && firstRun === "picture") {
     return <PictureStep userId={auth.userId} nickname={auth.nickname} avatar={auth.avatar} onAvatar={setAvatar} onDone={() => setFirstRun("friends")} />;
   }
   if (hasEnvVars && auth.canChoose && !auth.electives && firstRun === "friends") {
-    return <FriendsStep userId={auth.userId} onDone={() => setFirstRun("subjects")} />;
+    return <FriendsStep userId={auth.userId} schoolClass={auth.schoolClass} onDone={() => setFirstRun("subjects")} />;
   }
   if (hasEnvVars && auth.canChoose && (!auth.electives || needsTeacher)) {
-    return <ElectivesOnboarding initial={auth.electives} initialTeacher={auth.artTeacher} onDone={setElectives} step={!auth.electives ? 4 : undefined} />;
+    return <ElectivesOnboarding initial={auth.electives} initialTeacher={auth.artTeacher} onDone={setElectives} step={!auth.electives ? 5 : undefined} />;
   }
   const { userId, isAdmin, nickname, electives, artTeacher, avatar } = auth;
   setMyArtTeacher(artTeacher);
