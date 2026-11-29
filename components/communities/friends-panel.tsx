@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, ChevronRight, Clock, Lock, Search, UserPlus, X } from "lucide-react";
+import { Check, ChevronRight, Clock, Lock, Search, Shuffle, UserPlus, X } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useAuth } from "@/components/auth-gate";
@@ -20,6 +20,7 @@ import {
   loadFriends,
   removeFriend,
   searchPlayers,
+  suggestPlayers,
   type Friend,
   type Player,
 } from "@/lib/friends";
@@ -68,6 +69,9 @@ export function FriendsView() {
         </span>
         <ChevronRight size={16} className="text-muted-foreground rtl:rotate-180" />
       </Link>
+
+      {/* No friends yet: finding people comes first. */}
+      {rows.data !== null && friends.length === 0 && outgoing.length === 0 && <PlayerSearch known={all} />}
 
       {incoming.length > 0 && (
         <section>
@@ -152,7 +156,7 @@ export function FriendsView() {
         )}
       </section>
 
-      <PlayerSearch known={all} />
+      {!(rows.data !== null && friends.length === 0 && outgoing.length === 0) && <PlayerSearch known={all} />}
     </div>
   );
 }
@@ -197,44 +201,75 @@ function RequestButtons({ id, name }: { id: string; name: string }) {
   );
 }
 
-/** Find classmates by name and add them. */
+/** "Leute finden": 10 shuffled suggestions, or live search from the first letter. */
 function PlayerSearch({ known }: { known: Friend[] }) {
   const { userId } = useAuth();
   const { dict } = useI18n();
   const t = dict.friends;
   const [text, setText] = useState("");
   const [results, setResults] = useState<Player[] | null>(null);
+  const [suggested, setSuggested] = useState<Player[] | null>(null);
+  const [round, setRound] = useState(0);
   const [busy, setBusy] = useState<string | null>(null);
+  const [sent, setSent] = useState<Set<string>>(new Set());
+  const relation = new Map(known.map((f) => [f.user_id, f.relation]));
+  const knownKey = known.map((f) => f.user_id).sort().join();
+
+  // New random suggestions every time the page opens (and on "Neu mischen").
+  useEffect(() => {
+    let alive = true;
+    suggestPlayers(userId, new Set(knownKey ? knownKey.split(",") : [])).then(
+      (r) => alive && setSuggested(r),
+      () => alive && setSuggested([]),
+    );
+    return () => {
+      alive = false;
+    };
+  }, [userId, knownKey, round]);
 
   useEffect(() => {
-    if (text.trim().length < 2) return setResults(null);
+    if (text.trim().length < 1) return setResults(null);
     let alive = true;
     const timer = setTimeout(() => {
       searchPlayers(text, userId).then(
         (r) => alive && setResults(r),
         () => alive && setResults([]),
       );
-    }, 250);
+    }, 150);
     return () => {
       alive = false;
       clearTimeout(timer);
     };
   }, [text, userId]);
 
-  const relation = new Map(known.map((f) => [f.user_id, f.relation]));
-
   async function add(p: Player) {
     setBusy(p.user_id);
     const r = await addFriend(p.user_id);
     setBusy(null);
+    if (r.ok) setSent((s) => new Set(s).add(p.user_id));
     toast(r.ok ? fill(t.added, { name: p.nickname }) : dict.common.error.failed, r.ok ? "success" : "error");
   }
 
+  const searching = text.trim().length > 0;
+  const list = searching ? results : suggested;
+
   return (
     <section>
-      <label htmlFor="player-search" className="mb-3 block font-display text-xl font-semibold">
-        {t.searchLabel}
-      </label>
+      <div className="mb-3 flex items-center justify-between gap-3">
+        <label htmlFor="player-search" className="font-display text-xl font-semibold">
+          {t.findPeople}
+        </label>
+        {!searching && (
+          <button
+            type="button"
+            onClick={() => setRound((n) => n + 1)}
+            className="press flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-sm font-medium text-muted-foreground hover:bg-secondary hover:text-foreground"
+          >
+            <Shuffle size={15} aria-hidden />
+            {t.shuffle}
+          </button>
+        )}
+      </div>
       <div className="relative">
         <Search size={17} className="pointer-events-none absolute start-3 top-1/2 -translate-y-1/2 text-muted-foreground" aria-hidden />
         <input
@@ -248,11 +283,14 @@ function PlayerSearch({ known }: { known: Friend[] }) {
           dir="auto"
         />
       </div>
-      {results && (
+      <p className="mt-2 text-xs text-muted-foreground">{searching ? t.searchHint : t.suggestHint}</p>
+      {list === null ? (
+        <div className="mt-2 h-40 animate-pulse rounded-xl bg-secondary" aria-busy />
+      ) : (
         <ul className="mt-2 divide-y overflow-hidden rounded-xl border bg-card shadow-card" aria-live="polite">
-          {results.length === 0 && <li className="px-4 py-3 text-sm text-muted-foreground">{t.noResults}</li>}
-          {results.map((p) => {
-            const rel = relation.get(p.user_id);
+          {list.length === 0 && <li className="px-4 py-3 text-sm text-muted-foreground">{searching ? t.noResults : t.noSuggestions}</li>}
+          {list.map((p) => {
+            const rel = sent.has(p.user_id) ? "outgoing" : relation.get(p.user_id);
             return (
               <li key={p.user_id} className="flex items-center gap-3 px-4 py-2.5">
                 <PersonLink f={p} />
@@ -266,7 +304,7 @@ function PlayerSearch({ known }: { known: Friend[] }) {
                 ) : (
                   <Button size="sm" variant={rel === "incoming" ? "default" : "outline"} onClick={() => add(p)} disabled={busy === p.user_id}>
                     {rel === "incoming" ? <Check /> : <UserPlus />}
-                    {rel === "incoming" ? t.accept : t.add}
+                    {rel === "incoming" ? t.accept : dict.onboarding.add}
                   </Button>
                 )}
               </li>

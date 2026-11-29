@@ -86,19 +86,38 @@ export async function loadFriends(me: string): Promise<{ missing: boolean; list:
   return { missing: false, list };
 }
 
-/** Students whose name contains the text (not you). */
+/** Names the database gives new accounts until they pick their own. */
+const AUTO_NAME = /^Student-[0-9a-f]{5}$/;
+
+/**
+ * Students matching what you typed (not you), from the first letter on:
+ * names that START with the text first, then names that contain it.
+ */
 export async function searchPlayers(text: string, me: string): Promise<Player[]> {
   const q = text.trim().replace(/[%_,()\\]/g, "");
-  if (q.length < 2) return [];
-  const { data, error } = await createClient()
-    .from("profiles")
-    .select("user_id, nickname")
-    .ilike("nickname", `%${q}%`)
-    .neq("user_id", me)
-    .order("nickname")
-    .limit(8);
+  if (q.length < 1) return [];
+  const supabase = createClient();
+  const [starts, contains] = await Promise.all([
+    supabase.from("profiles").select("user_id, nickname").ilike("nickname", `${q}%`).neq("user_id", me).order("nickname").limit(10),
+    supabase.from("profiles").select("user_id, nickname").ilike("nickname", `%${q}%`).neq("user_id", me).order("nickname").limit(20),
+  ]);
+  if (starts.error) throw starts.error;
+  const seen = new Set<string>();
+  return [...((starts.data as Player[]) ?? []), ...((contains.data as Player[]) ?? [])]
+    .filter((p) => !AUTO_NAME.test(p.nickname) && !seen.has(p.user_id) && seen.add(p.user_id))
+    .slice(0, 10);
+}
+
+/** Ten random students to get to know (not you, not people you already know) – reshuffled every call. */
+export async function suggestPlayers(me: string, known: Set<string>): Promise<Player[]> {
+  const { data, error } = await createClient().from("profiles").select("user_id, nickname").neq("user_id", me).limit(400);
   if (error) throw error;
-  return data as Player[];
+  const list = ((data as Player[]) ?? []).filter((p) => !known.has(p.user_id) && !AUTO_NAME.test(p.nickname));
+  for (let i = list.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [list[i], list[j]] = [list[j], list[i]];
+  }
+  return list.slice(0, 10);
 }
 
 type Result = { ok: true } | { ok: false };
