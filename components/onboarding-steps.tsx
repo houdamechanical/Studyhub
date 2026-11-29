@@ -212,7 +212,7 @@ export function FriendsStep({ userId, schoolClass, onDone }: { userId: string; s
                   <span className="block truncate font-semibold" dir="auto">
                     {p.nickname}
                   </span>
-                  {p.admin && <span className="block text-xs font-medium text-[var(--c-amber)]">Admin</span>}
+                  {p.admin && <span className="block text-xs font-medium text-[var(--c-amber)]">Creator</span>}
                 </span>
                 <button
                   type="button"
