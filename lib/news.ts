@@ -20,6 +20,17 @@ export type NewsItem = {
 
 export const NEWS: NewsItem[] = [
   {
+    id: "2026-12-klasse-tab",
+    date: "2026-12-08",
+    art: "friends",
+    title: { de: "Deine Klasse in der Leiste", en: "Your class in the tab bar", ar: "صفّك في الشريط" },
+    text: {
+      de: "Auf dem Handy öffnet „Klasse“ unten direkt deine Klassengruppe. Deine anderen Gruppen findest du jetzt unter „Mehr“.",
+      en: "On your phone, “Class” in the bottom bar opens your class group. Your other groups are now under “More”.",
+      ar: "على الهاتف، يفتح «صفي» في الشريط السفلي مجموعة صفك مباشرة. مجموعاتك الأخرى أصبحت الآن في «المزيد».",
+    },
+  },
+  {
     id: "2026-12-leute-finden",
     date: "2026-12-07",
     art: "friends",

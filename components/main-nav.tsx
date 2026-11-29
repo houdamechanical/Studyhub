@@ -8,6 +8,7 @@ import { SearchButton } from "@/components/app-chrome";
 import { useAuth } from "@/components/auth-gate";
 import { Eyebrow, GoToGrid } from "@/components/go-to";
 import { NextExamCard } from "@/components/next-exam-card";
+import { useMyClassGroup } from "@/lib/communities";
 import { UserAvatar } from "@/components/user-avatar";
 import { useNewsUnseen } from "@/lib/news";
 import { useI18n } from "@/lib/i18n/client";
@@ -71,15 +72,47 @@ const PHONE_TABS: NavItem[] = [
   { href: "/friends", label: "friends", icon: HeartHandshake, match: ["/friends", "/profile"] },
 ];
 
+/** Your class as a nav icon: its letter in a small rounded square (11b → B). */
+function classIcon(classKey: string) {
+  function ClassLetter({ className, size }: { className?: string; size?: number }) {
+    return (
+      <span
+        className={cn("flex items-center justify-center rounded-md border-[1.8px] border-current font-display font-bold leading-none", className)}
+        style={size ? { width: size, height: size, fontSize: size * 0.62 } : { fontSize: 13 }}
+        aria-hidden
+      >
+        {classKey.slice(-1).toUpperCase()}
+      </span>
+    );
+  }
+  return ClassLetter as unknown as LucideIcon;
+}
+
+/** The nav item for your class group (null until you're in one). */
+function useClassItem(): { item: NavItem | null; isClassPage: boolean } {
+  const group = useMyClassGroup();
+  const pathname = usePathname();
+  const [search, setSearch] = useState("");
+  useEffect(() => setSearch(window.location.search), [pathname]);
+  if (!group) return { item: null, isClassPage: false };
+  return {
+    item: { href: `/communities/view?id=${group.id}`, label: "myClass", icon: classIcon(group.classKey), match: [] },
+    isClassPage: pathname.replace(/\/$/, "").endsWith("/communities/view") && new URLSearchParams(search).get("id") === group.id,
+  };
+}
+
 export function BottomNav() {
   const { dict } = useI18n();
   const isActive = useActiveNav();
   const [more, setMore] = useState(false);
   const pathname = usePathname();
   useEffect(() => setMore(false), [pathname]);
+  const { item: classItem, isClassPage } = useClassItem();
+  // Your class takes the place of "Gruppen" (Gruppen moves into "Mehr").
+  const tabs = classItem ? PHONE_TABS.map((t) => (t.label === "communities" ? classItem : t)) : PHONE_TABS;
   const tab = (item: NavItem) => {
     const Icon = item.icon;
-    const active = isActive(item);
+    const active = item.label === "myClass" ? isClassPage : isActive(item) && !(item.label === "communities" && isClassPage);
     return (
       <li key={item.label} className="min-w-0 flex-1 basis-0">
         <Link
@@ -100,7 +133,7 @@ export function BottomNav() {
     <>
       <nav className="no-print fixed inset-x-0 bottom-0 z-40 border-t bg-background/90 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl md:hidden">
         <ul className="mx-auto flex max-w-lg items-end px-1">
-          {PHONE_TABS.slice(0, 2).map(tab)}
+          {tabs.slice(0, 2).map(tab)}
           <li className="min-w-0 flex-1 basis-0">
             <button
               type="button"
@@ -115,7 +148,7 @@ export function BottomNav() {
               {dict.home2.more}
             </button>
           </li>
-          {PHONE_TABS.slice(2).map(tab)}
+          {tabs.slice(2).map(tab)}
         </ul>
       </nav>
       {more && <MoreSheet onClose={() => setMore(false)} />}
@@ -166,7 +199,7 @@ function MoreSheet({ onClose }: { onClose: () => void }) {
           </Link>
         </div>
         <Eyebrow className="mt-6">{t.goTo}</Eyebrow>
-        <GoToGrid only={["league", "grades", "news"]} onPick={onClose} />
+        <GoToGrid only={["league", "groups", "grades"]} onPick={onClose} />
       </div>
     </div>
   );
@@ -182,7 +215,8 @@ export function TopNav() {
   const { userId, nickname, avatar } = useAuth();
   const unseen = useNewsUnseen();
   const settings = NAV_ITEMS.find((i) => i.label === "settings")!;
-  const links = NAV_ITEMS.filter((i) => i.label !== "settings");
+  const { item: classItem, isClassPage } = useClassItem();
+  const links = NAV_ITEMS.filter((i) => i.label !== "settings").flatMap((i) => (i.label === "communities" && classItem ? [classItem, i] : [i]));
   const pathname = usePathname().replace(/\/$/, "");
   return (
     <div className="no-print sticky top-0 z-40 hidden px-4 pt-3 md:block lg:px-6">
@@ -197,7 +231,7 @@ export function TopNav() {
         <ul className="mx-auto flex items-center gap-0.5">
           {links.map((item) => {
             const Icon = item.icon;
-            const active = isActive(item);
+            const active = item.label === "myClass" ? isClassPage : isActive(item) && !(item.label === "communities" && isClassPage);
             return (
               <li key={item.label}>
                 <Link

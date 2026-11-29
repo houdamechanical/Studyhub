@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { isMissingTable } from "@/components/setup-notice";
 import { normaliseBoard, type Board } from "@/lib/compare";
 import { dataChanged, must } from "@/lib/data";
@@ -95,4 +96,35 @@ export async function sendMessage(communityId: string, body: string): Promise<Me
     .select(MESSAGE_SELECT)
     .single();
   return error ? null : toMessage(data as unknown as MessageRow);
+}
+
+// ---------------------------------------------------------------------------
+// Your class group (the one "Klasse 11a" … group you were put into)
+// ---------------------------------------------------------------------------
+export type ClassGroup = { id: string; classKey: string };
+let classGroup: ClassGroup | null | undefined;
+let classGroupLoading: Promise<void> | null = null;
+
+/** Your class group, or null (no class chosen yet / not set up). Loaded once per session. */
+export function useMyClassGroup() {
+  const [group, setGroup] = useState<ClassGroup | null>(classGroup ?? null);
+  useEffect(() => {
+    if (classGroup !== undefined) return setGroup(classGroup);
+    classGroupLoading ??= (async () => {
+      const { data, error } = await createClient()
+        .from("communities")
+        .select("id, class_key")
+        .not("class_key", "is", null)
+        .limit(1)
+        .maybeSingle();
+      const row = data as { id: string; class_key: string } | null;
+      classGroup = error || !row ? null : { id: row.id, classKey: row.class_key };
+    })();
+    let alive = true;
+    classGroupLoading.then(() => alive && setGroup(classGroup ?? null));
+    return () => {
+      alive = false;
+    };
+  }, []);
+  return group;
 }

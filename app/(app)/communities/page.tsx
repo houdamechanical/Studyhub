@@ -27,7 +27,7 @@ export default function CommunitiesPage() {
       <PageHero back={{ href: "/home", label: dict.school.backHome }} title={t.title} subtitle={t.subtitle} />
       <div className="mt-6">
         <Loaded state={state}>
-          {({ list, missing }) => (missing ? <SetupNotice problem="no-table" /> : <CommunitiesView list={list} />)}
+          {({ list, missing }) => (missing ? <SetupNotice problem="no-table" /> : <CommunitiesView list={list.filter((c) => !c.class_key)} />)}
         </Loaded>
       </div>
     </div>
