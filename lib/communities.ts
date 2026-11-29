@@ -6,17 +6,18 @@ import { dataChanged, must } from "@/lib/data";
 import { createClient } from "@/lib/supabase/client";
 import type { SubjectId } from "@/lib/subjects";
 
-export type Community = { id: string; name: string; code: string; created_by: string; members: number };
+/** class_key: "11a"–"11d" for the automatic class groups, null for normal groups. */
+export type Community = { id: string; name: string; code: string; created_by: string; class_key: string | null; members: number };
 export type Member = { user_id: string; nickname: string; joined_at: string };
 export type Message = { id: string; user_id: string; nickname: string; body: string; created_at: string };
 
-type Row = { id: string; name: string; code: string; created_by: string; community_members: { count: number }[] };
+type Row = { id: string; name: string; code: string; created_by: string; class_key: string | null; community_members: { count: number }[] };
 
 /** The communities you're in (empty until the communities migration is applied). */
 export async function loadMyCommunities(): Promise<{ list: Community[]; missing: boolean }> {
   const { data, error } = await createClient()
     .from("communities")
-    .select("id, name, code, created_by, community_members(count)")
+    .select("id, name, code, created_by, class_key, community_members(count)")
     .order("created_at");
   if (error) {
     if (isMissingTable(error)) return { list: [], missing: true };
@@ -41,7 +42,7 @@ export const MESSAGE_SELECT = "id, user_id, body, created_at, profiles(nickname)
 export async function loadCommunity(id: string) {
   const supabase = createClient();
   const [community, members, messages] = await Promise.all([
-    supabase.from("communities").select("id, name, code, created_by").eq("id", id).maybeSingle(),
+    supabase.from("communities").select("id, name, code, created_by, class_key").eq("id", id).maybeSingle(),
     supabase.from("community_members").select("user_id, joined_at, profiles(nickname)").eq("community_id", id).order("joined_at"),
     supabase.from("community_messages").select(MESSAGE_SELECT).eq("community_id", id).order("created_at", { ascending: false }).limit(150),
   ]);
