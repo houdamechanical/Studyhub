@@ -119,7 +119,7 @@ function ProfileView({ stats }: { stats: PlayerStats }) {
 
   return (
     <div className="flex flex-col gap-8">
-      <PageHero back={{ href: "/friends", label: dict.friends.title }} title={stats.nickname + (admins.has(stats.user_id) ? " (Admin)" : "")} />
+      <PageHero back={{ href: "/friends", label: dict.friends.title }} title={stats.nickname + (admins.has(stats.user_id) ? " (Creator)" : "")} />
 
       <section className="enter -mt-4 flex flex-wrap items-center gap-x-5 gap-y-4">
         {self ? (

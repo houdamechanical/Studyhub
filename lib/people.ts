@@ -78,7 +78,7 @@ function forget(userId: string) {
 }
 
 // ---------------------------------------------------------------------------
-// Admins (shown as "(Admin)" next to their name)
+// Admins (shown as "(Creator)" next to their name)
 // ---------------------------------------------------------------------------
 let admins: Set<string> | null = null;
 let adminsLoading: Promise<void> | null = null;
