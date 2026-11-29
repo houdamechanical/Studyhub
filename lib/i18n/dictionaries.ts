@@ -6,6 +6,7 @@ const en = {
     tagline: "Your study pages, exams and grades in one place.",
   },
   nav: {
+    myClass: "Class",
     communities: "Groups",
     friends: "Friends",
     settings: "Settings",
@@ -650,6 +651,7 @@ const de: Dictionary = {
     tagline: "Deine Lernseiten, Klausuren und Noten an einem Ort.",
   },
   nav: {
+    myClass: "Klasse",
     communities: "Gruppen",
     friends: "Freunde",
     settings: "Optionen",
@@ -1292,6 +1294,7 @@ const ar: Dictionary = {
     tagline: "صفحات الدراسة والامتحانات والدرجات في مكان واحد.",
   },
   nav: {
+    myClass: "صفي",
     communities: "المجموعات",
     friends: "الأصدقاء",
     settings: "الإعدادات",
