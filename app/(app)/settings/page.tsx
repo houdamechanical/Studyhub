@@ -6,13 +6,16 @@ import { useRouter } from "next/navigation";
 import { useTheme } from "next-themes";
 import { useEffect, useState } from "react";
 import { useAuth } from "@/components/auth-gate";
+import { CommunityAvatar } from "@/components/communities/avatar";
 import { ProfileCard } from "@/components/compare/profile-card";
 import { fixedArtTeacher, type ArtTeacher } from "@/lib/exams";
 import { ElectivesPicker, useSaveElectives } from "@/components/electives";
 import { PageHero } from "@/components/page-hero";
+import { toast } from "@/components/toast";
 import { Button } from "@/components/ui/button";
 import { useI18n, useTitle } from "@/lib/i18n/client";
 import { isLocale, LOCALE_NAMES, LOCALES } from "@/lib/i18n/config";
+import { loadMyCommunities, type Community } from "@/lib/communities";
 import { createClient } from "@/lib/supabase/client";
 import { isValidElectives, type SubjectId } from "@/lib/subjects";
 import { cn } from "@/lib/utils";
@@ -50,6 +53,10 @@ export default function SettingsPage() {
 
         <Section title={dict.electives.yourSubjects}>
           <SubjectsChoice />
+        </Section>
+
+        <Section title={t.privacy}>
+          <GroupSharing />
         </Section>
 
         <Section title={t.appearance}>
@@ -118,6 +125,136 @@ function SubjectsChoice() {
       <Button onClick={() => save(value, teacher)} disabled={!changed || !valid || saving} className="self-start">
         {dict.common.save}
       </Button>
+    </div>
+  );
+}
+
+type ShareMode = "off" | "all" | "some";
+
+/**
+ * "NC in Gruppen teilen": off (default) · in all my groups · only in the groups I pick.
+ * Sharing with single friends is separate (Freunde) and not touched here.
+ */
+function GroupSharing() {
+  const { dict } = useI18n();
+  const t = dict.settings;
+  const { userId } = useAuth();
+  const [mode, setMode] = useState<ShareMode | null>(null);
+  const [groups, setGroups] = useState<Community[]>([]);
+  const [picked, setPicked] = useState<Set<string>>(new Set());
+  const [busy, setBusy] = useState(false);
+
+  useEffect(() => {
+    let alive = true;
+    const supabase = createClient();
+    Promise.all([
+      supabase.from("profiles").select("share_in_groups").eq("user_id", userId).maybeSingle(),
+      supabase.from("community_members").select("community_id, share_nc").eq("user_id", userId),
+      loadMyCommunities(),
+    ]).then(([profile, mine, list]) => {
+      if (!alive) return;
+      if (profile.error || mine.error) return setMode(null);
+      const on = new Set(((mine.data as { community_id: string; share_nc: boolean }[]) ?? []).filter((m) => m.share_nc).map((m) => m.community_id));
+      setGroups(list.list);
+      setPicked(on);
+      setMode((profile.data as { share_in_groups: boolean } | null)?.share_in_groups ? "all" : on.size ? "some" : "off");
+    });
+    return () => {
+      alive = false;
+    };
+  }, [userId]);
+
+  async function run(work: () => Promise<{ error: unknown } | void>, undo: () => void, quiet = false) {
+    setBusy(true);
+    const r = await work();
+    setBusy(false);
+    if (r && r.error) {
+      undo();
+      toast(dict.common.error.failed, "error");
+    } else if (!quiet) toast(t.shareGroupsSaved);
+  }
+
+  function choose(next: ShareMode) {
+    if (!mode || next === mode) return;
+    const before = { mode, picked };
+    setMode(next);
+    const supabase = createClient();
+    run(
+      async () => {
+        const profile = await supabase.from("profiles").update({ share_in_groups: next === "all" }).eq("user_id", userId);
+        if (profile.error) return profile;
+        // "Aus": also switch off every single group.
+        if (next === "off" && picked.size) {
+          for (const id of picked) {
+            const r = await supabase.rpc("set_group_share", { p_community: id, p_on: false });
+            if (r.error) return r;
+          }
+          setPicked(new Set());
+        }
+      },
+      () => {
+        setMode(before.mode);
+        setPicked(before.picked);
+      },
+    );
+  }
+
+  function toggleGroup(id: string) {
+    const on = !picked.has(id);
+    const next = new Set(picked);
+    if (on) next.add(id);
+    else next.delete(id);
+    setPicked(next);
+    run(
+      async () => createClient().rpc("set_group_share", { p_community: id, p_on: on }),
+      () => setPicked(picked),
+      true,
+    );
+  }
+
+  if (mode === null) return <p className="text-sm text-muted-foreground">{t.shareGroupsHint}</p>;
+  return (
+    <div className="flex flex-col gap-4">
+      <div>
+        <p className="font-medium">{t.shareGroups}</p>
+        <p className="mt-1 text-sm text-muted-foreground">{t.shareGroupsHint}</p>
+      </div>
+      <Segmented
+        label={t.shareGroups}
+        value={mode}
+        onChange={(v) => choose(v as ShareMode)}
+        options={[
+          { value: "off", label: t.shareOff },
+          { value: "all", label: t.shareAll },
+          { value: "some", label: t.shareSome },
+        ]}
+      />
+      {mode === "some" && (
+        <div className="enter flex flex-col gap-2">
+          <p className="text-sm text-muted-foreground">{t.shareSomeHint}</p>
+          {groups.length === 0 ? (
+            <p className="rounded-xl border border-dashed px-4 py-6 text-center text-sm text-muted-foreground">{t.shareNoGroups}</p>
+          ) : (
+            <ul className="flex flex-col gap-2">
+              {groups.map((g) => (
+                <li key={g.id}>
+                  <label className="tile flex cursor-pointer items-center gap-3 rounded-xl px-3 py-2.5">
+                    <CommunityAvatar name={g.name} classKey={g.class_key} />
+                    <span className="min-w-0 flex-1 truncate font-medium" dir="auto">
+                      {g.name}
+                    </span>
+                    <input type="checkbox" className="peer sr-only" checked={picked.has(g.id)} disabled={busy} onChange={() => toggleGroup(g.id)} />
+                    <span
+                      aria-hidden
+                      className="relative h-7 w-12 shrink-0 rounded-full bg-[var(--c-border-strong)] transition-colors peer-checked:bg-primary peer-focus-visible:ring-2 peer-focus-visible:ring-primary/50 after:absolute after:start-1 after:top-1 after:size-5 after:rounded-full after:bg-white after:shadow after:transition-transform peer-checked:after:translate-x-5 rtl:peer-checked:after:-translate-x-5"
+                    />
+                  </label>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      )}
     </div>
   );
 }
