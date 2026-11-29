@@ -6,7 +6,7 @@ import { createContext, useContext, useEffect, useState } from "react";
 import { ElectivesOnboarding } from "@/components/electives";
 import { AUTO_NICKNAME, NameOnboarding } from "@/components/name-onboarding";
 import { ClassStep, FriendsStep, PictureStep } from "@/components/onboarding-steps";
-import { isArtTeacher, setMyArtTeacher, type ArtTeacher } from "@/lib/exams";
+import { isArtTeacher, setMyArtTeacher, setMyClass, type ArtTeacher } from "@/lib/exams";
 import { isValidElectives, mySubjects, type SubjectId } from "@/lib/subjects";
 import { createClient } from "@/lib/supabase/client";
 import { hasEnvVars } from "@/lib/utils";
@@ -168,6 +168,7 @@ export function AuthGate({ children }: { children: React.ReactNode }) {
   }
   const { userId, isAdmin, nickname, electives, artTeacher, avatar } = auth;
   setMyArtTeacher(artTeacher);
+  setMyClass(auth.schoolClass);
   return (
     <AuthContext.Provider
       value={{ userId, isAdmin, nickname, electives, artTeacher, avatar, setAvatar, setNickname, setElectives, subjects: mySubjects(electives) }}
