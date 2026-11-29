@@ -20,6 +20,18 @@ export type NewsItem = {
 
 export const NEWS: NewsItem[] = [
   {
+    id: "2026-12-leute-finden",
+    date: "2026-12-07",
+    art: "friends",
+    href: "/friends",
+    title: { de: "Leute finden", en: "Find people", ar: "اعثر على أشخاص" },
+    text: {
+      de: "Unter Freunde siehst du jetzt 10 Vorschläge – jedes Mal neu gemischt. Und die Suche findet Namen schon ab dem ersten Buchstaben.",
+      en: "Friends now shows 10 suggestions, reshuffled every time – and search finds names from the first letter.",
+      ar: "تعرض صفحة الأصدقاء الآن 10 اقتراحات تُخلط في كل مرة – والبحث يجد الأسماء من أول حرف.",
+    },
+  },
+  {
     id: "2026-12-klassen",
     date: "2026-12-06",
     art: "friends",
