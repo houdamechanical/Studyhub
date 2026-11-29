@@ -90,7 +90,8 @@ function classIcon(classKey: string) {
 
 /** The nav item for your class group (null until you're in one). */
 function useClassItem(): { item: NavItem | null; isClassPage: boolean } {
-  const group = useMyClassGroup();
+  const { schoolClass } = useAuth();
+  const group = useMyClassGroup(schoolClass);
   const pathname = usePathname();
   const [search, setSearch] = useState("");
   useEffect(() => setSearch(window.location.search), [pathname]);
