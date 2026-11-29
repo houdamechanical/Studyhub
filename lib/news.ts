@@ -20,6 +20,18 @@ export type NewsItem = {
 
 export const NEWS: NewsItem[] = [
   {
+    id: "2026-12-klassen",
+    date: "2026-12-06",
+    art: "friends",
+    href: "/communities",
+    title: { de: "Klassengruppen", en: "Class groups", ar: "مجموعات الصفوف" },
+    text: {
+      de: "Wähle deine Klasse (11a–11d) – du kommst automatisch in die Gruppe mit all deinen Mitschülern.",
+      en: "Pick your class (11a–11d) and you'll automatically join a group with all your classmates.",
+      ar: "اختر صفك (11a–11d) وستنضم تلقائياً إلى مجموعة مع كل زملائك.",
+    },
+  },
+  {
     id: "2026-12-nathan-bezug",
     date: "2026-12-05",
     art: "deutsch",

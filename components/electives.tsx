@@ -19,11 +19,14 @@ export function ElectivesPicker({
   onChange,
   teacher,
   onTeacher,
+  fixedTeacher = null,
 }: {
   value: SubjectId[];
   onChange: (next: SubjectId[]) => void;
   teacher: ArtTeacher | null;
   onTeacher: (t: ArtTeacher) => void;
+  /** Your class always has this Art teacher (e.g. 11d → McCombie): no question. */
+  fixedTeacher?: ArtTeacher | null;
 }) {
   const { dict } = useI18n();
   const t = dict.electives;
@@ -48,7 +51,12 @@ export function ElectivesPicker({
             <Choice key={id} id={id} on={arts.includes(id)} role="radio" onClick={() => pickArt(id)} />
           ))}
         </div>
-        {arts.includes("kunst") && (
+        {arts.includes("kunst") && fixedTeacher && (
+          <p className="enter mt-3 text-sm text-muted-foreground">
+            {t.artTeacher}: <b className="text-foreground">{ART_TEACHER_NAMES[fixedTeacher]}</b>
+          </p>
+        )}
+        {arts.includes("kunst") && !fixedTeacher && (
           <div role="radiogroup" aria-label={t.artTeacher} className="enter mt-3">
             <p className="mb-2 text-sm text-muted-foreground">{t.artTeacher}</p>
             <div className="grid grid-cols-2 gap-2">
@@ -143,17 +151,21 @@ export function ElectivesOnboarding({
   initialTeacher,
   onDone,
   step,
+  fixedTeacher = null,
 }: {
   initial?: SubjectId[] | null;
   initialTeacher?: ArtTeacher | null;
   onDone: (list: SubjectId[], teacher: ArtTeacher | null) => void;
+  /** Your class always has this Art teacher (no question). */
+  fixedTeacher?: ArtTeacher | null;
   /** First run: "Schritt 4 von 4". */
   step?: number;
 }) {
   const { dict } = useI18n();
   const t = dict.electives;
   const [value, setValue] = useState<SubjectId[]>(initial ?? []);
-  const [teacher, setTeacher] = useState<ArtTeacher | null>(initialTeacher ?? null);
+  const [chosenTeacher, setTeacher] = useState<ArtTeacher | null>(initialTeacher ?? null);
+  const teacher = fixedTeacher ?? chosenTeacher;
   const { save, saving, error } = useSaveElectives(onDone);
   const valid = isValidElectives(value) && (!value.includes("kunst") || teacher !== null);
 
@@ -166,11 +178,11 @@ export function ElectivesOnboarding({
         }}
         className="enter w-full max-w-md rounded-xl border bg-card shadow-card p-7 sm:p-9"
       >
-        {step && <p className="label-mono mb-4">{fill(dict.onboarding.stepOf, { n: step, total: 4 })}</p>}
+        {step && <p className="label-mono mb-4">{fill(dict.onboarding.stepOf, { n: step, total: 5 })}</p>}
         <h1 className="font-display text-3xl font-semibold leading-tight sm:text-4xl">{t.title}</h1>
         <p className="mt-2 text-muted-foreground">{t.subtitle}</p>
         <div className="mt-6">
-          <ElectivesPicker value={value} onChange={setValue} teacher={teacher} onTeacher={setTeacher} />
+          <ElectivesPicker value={value} onChange={setValue} teacher={teacher} onTeacher={setTeacher} fixedTeacher={fixedTeacher} />
         </div>
         <FormError message={error} />
         <Button type="submit" size="lg" disabled={!valid || saving} className="group mt-6 h-14 w-full rounded-xl text-base">
