@@ -83,6 +83,9 @@
   .task > b:first-child { display: block; font-family: "Bricolage Grotesque", Inter, sans-serif; margin-bottom: 4px; }
   .task p { margin: 6px 0; }
   .task small { color: var(--text2); }
+  .howto ol { margin: 6px 0 0; padding-inline-start: 1.3em; }
+  .howto li { margin: 4px 0; }
+  .howto a { font-weight: 600; color: var(--math); }
   .blank { display: inline-block; min-width: 3em; border-bottom: 2px dashed var(--math2); color: var(--text2); }
   .say.en::before { content: "“"; }
   .say.en::after { content: "”"; }
@@ -95,7 +98,16 @@
 <header class="hero">
   <span class="eyebrow"><span class="dot"></span>English · 11.1 · Mediation</span>
   <h1>Mediation <em>Mission</em></h1>
-  <p class="lead">You get a German text and write an English email, letter or article about it, for a certain person and a certain purpose. Here's how, in 10 short steps.</p>
+  <p class="lead">You get a German text and write an English email, letter or article about it, for a certain person and a certain purpose. Here's how it works.</p>
+  <div class="task howto" data-kompakt="off">
+    <b>How to do mediation in 4 steps</b>
+    <ol>
+      <li><a href="#task">Read the task</a>: who is it for, what's the situation, what should your text do?</li>
+      <li><a href="#read">Read the German text</a>: find only what the task asks for.</li>
+      <li><a href="#para">Explain unknown words</a> in other words instead of looking them up.</li>
+      <li><a href="#write">Write it</a>: notes → introduction → one paragraph per point → ending.</li>
+    </ol>
+  </div>
   <nav class="toc" aria-label="Contents">
     <a href="#boss"><b>1</b> The exam</a>
     <a href="#task"><b>2</b> Read the task</a>
