@@ -20,6 +20,17 @@ export type NewsItem = {
 
 export const NEWS: NewsItem[] = [
   {
+    id: "2026-12-mediation-quiz",
+    date: "2026-12-10",
+    art: "englisch",
+    title: { de: "3 Mini-Tests zur Mediation", en: "3 mediation mini tests", ar: "3 اختبارات قصيرة عن الوساطة" },
+    text: {
+      de: "Neu in Englisch: Mini-Tests zu Mediation, „Formal or informal?“ und „Spot the foul“. Die Lernseite erklärt jetzt auch, was Mediation überhaupt ist.",
+      en: "New in English: mini tests on mediation, “Formal or informal?” and “Spot the foul”. The study page now also explains what mediation actually is.",
+      ar: "جديد في الإنجليزية: اختبارات قصيرة عن الوساطة و«رسمي أم غير رسمي؟» و«اكتشف الخطأ». وصفحة الدراسة تشرح الآن أيضاً ما هي الوساطة.",
+    },
+  },
+  {
     id: "2026-12-mediation-mission",
     date: "2026-12-09",
     art: "englisch",

@@ -1,0 +1,763 @@
+{
+  "questions": [
+    {
+      "key": "englisch111-med-q01",
+      "subject": "englisch",
+      "topic": "Mediation",
+      "type": "single",
+      "prompt": "What is mediation?",
+      "options": [
+        "Passing on the information a specific reader needs from a German text, in English",
+        "Translating a German text sentence by sentence",
+        "Summarising the whole German text in English",
+        "Giving your opinion on a German text in English"
+      ],
+      "answer": 0,
+      "explanation": [
+        "Mediation means choosing the information a specific English reader needs and passing it on in your own words."
+      ]
+    },
+    {
+      "key": "englisch111-med-q02",
+      "subject": "englisch",
+      "topic": "Mediation",
+      "type": "single",
+      "prompt": "How is mediation different from a summary?",
+      "options": [
+        "It is always longer than the German text",
+        "You only pass on what the task asks for",
+        "You have to quote the German text",
+        "There is no difference"
+      ],
+      "answer": 1,
+      "explanation": [
+        "A summary covers the whole text. Mediation only covers what the task asks for."
+      ]
+    },
+    {
+      "key": "englisch111-med-q03",
+      "subject": "englisch",
+      "topic": "Mediation",
+      "type": "single",
+      "prompt": "How long is the mediation exam?",
+      "options": [
+        "90 minutes",
+        "120 minutes",
+        "60 minutes",
+        "45 minutes"
+      ],
+      "answer": 0,
+      "explanation": [
+        "You have 90 minutes."
+      ]
+    },
+    {
+      "key": "englisch111-med-q04",
+      "subject": "englisch",
+      "topic": "Mediation",
+      "type": "single",
+      "prompt": "About how long should your English text be?",
+      "options": [
+        "Exactly 100 words",
+        "At least 500 words",
+        "About 220 words",
+        "As long as the German text"
+      ],
+      "answer": 2,
+      "explanation": [
+        "About a third of the German text, so around 220 words. It's a guide, not a strict word count."
+      ]
+    },
+    {
+      "key": "englisch111-med-q05",
+      "subject": "englisch",
+      "topic": "Mediation",
+      "type": "single",
+      "prompt": "What should you read first?",
+      "options": [
+        "The German text",
+        "The title of the article only",
+        "The task",
+        "The dictionary"
+      ],
+      "answer": 2,
+      "explanation": [
+        "The task tells you who you write to and what to look for, so read it before the German text."
+      ]
+    },
+    {
+      "key": "englisch111-med-q06",
+      "subject": "englisch",
+      "topic": "Mediation",
+      "type": "single",
+      "prompt": "Your US exchange partner asks you for help with a presentation. Who is the addressee?",
+      "options": [
+        "The newspaper",
+        "The author of the German article",
+        "Your English teacher",
+        "Your exchange partner"
+      ],
+      "answer": 3,
+      "explanation": [
+        "You write to your exchange partner, so the email is informal."
+      ]
+    },
+    {
+      "key": "englisch111-med-q07",
+      "subject": "englisch",
+      "topic": "Mediation",
+      "type": "single",
+      "prompt": "What decides whether your email is formal or informal?",
+      "options": [
+        "How long the German text is",
+        "Who you are writing to",
+        "The topic of the article",
+        "How much time you have"
+      ],
+      "answer": 1,
+      "explanation": [
+        "A friend gets an informal email, a company or stranger a formal one."
+      ]
+    },
+    {
+      "key": "englisch111-med-q08",
+      "subject": "englisch",
+      "topic": "Mediation",
+      "type": "single",
+      "prompt": "The task only asks for “the situation now”. Which reading technique finds it fastest?",
+      "options": [
+        "Skimming",
+        "Reading it out loud",
+        "Translating every sentence",
+        "Scanning"
+      ],
+      "answer": 3,
+      "explanation": [
+        "Scanning means looking only for specific points."
+      ]
+    },
+    {
+      "key": "englisch111-med-q09",
+      "subject": "englisch",
+      "topic": "Mediation",
+      "type": "single",
+      "prompt": "What is skimming?",
+      "options": [
+        "Looking for one specific detail",
+        "Translating word by word",
+        "Reading the text twice slowly",
+        "Reading quickly to get the gist"
+      ],
+      "answer": 3,
+      "explanation": [
+        "Skimming = reading fast to see what the text is about."
+      ]
+    },
+    {
+      "key": "englisch111-med-q10",
+      "subject": "englisch",
+      "topic": "Mediation",
+      "type": "single",
+      "prompt": "You don't know a German word. What do you do first?",
+      "options": [
+        "Copy the German word",
+        "Guess the meaning and explain it in other words",
+        "Leave out the whole paragraph",
+        "Look it up straight away"
+      ],
+      "answer": 1,
+      "explanation": [
+        "Guess and paraphrase. The dictionary comes last, if there is time."
+      ]
+    },
+    {
+      "key": "englisch111-med-q11",
+      "subject": "englisch",
+      "topic": "Mediation",
+      "type": "single",
+      "prompt": "“Esel: This animal is like a horse but grey.” Which way of explaining is this?",
+      "options": [
+        "Comparison",
+        "Example",
+        "Opposite",
+        "Related word"
+      ],
+      "answer": 0,
+      "explanation": [
+        "It compares the donkey to a horse."
+      ]
+    },
+    {
+      "key": "englisch111-med-q12",
+      "subject": "englisch",
+      "topic": "Mediation",
+      "type": "single",
+      "prompt": "“nahe: not far away” – which way of explaining is this?",
+      "options": [
+        "Related word",
+        "Opposite",
+        "Comparison",
+        "Example"
+      ],
+      "answer": 1,
+      "explanation": [
+        "“Not far away” uses the opposite of “far”."
+      ]
+    },
+    {
+      "key": "englisch111-med-q13",
+      "subject": "englisch",
+      "topic": "Mediation",
+      "type": "single",
+      "prompt": "The German text mentions Oktoberfest. What should you do?",
+      "options": [
+        "Translate it word by word",
+        "Briefly explain what it is",
+        "Leave it out",
+        "Write it in quotation marks"
+      ],
+      "answer": 1,
+      "explanation": [
+        "Your English reader may not know German things, so explain them briefly."
+      ]
+    },
+    {
+      "key": "englisch111-med-q14",
+      "subject": "englisch",
+      "topic": "Mediation",
+      "type": "single",
+      "prompt": "What is the only difference between an email and a letter?",
+      "options": [
+        "A letter has no paragraphs",
+        "A letter has no sign-off",
+        "A letter is always formal",
+        "A letter has no subject line"
+      ],
+      "answer": 3,
+      "explanation": [
+        "Everything else is the same."
+      ]
+    },
+    {
+      "key": "englisch111-med-q15",
+      "subject": "englisch",
+      "topic": "Mediation",
+      "type": "single",
+      "prompt": "You start with “Dear Sir or Madam,”. How do you sign off?",
+      "options": [
+        "Yours sincerely,",
+        "Yours faithfully,",
+        "Lots of love,",
+        "All the best,"
+      ],
+      "answer": 1,
+      "explanation": [
+        "No name → Yours faithfully. With a name → Yours sincerely."
+      ]
+    },
+    {
+      "key": "englisch111-med-q16",
+      "subject": "englisch",
+      "topic": "Mediation",
+      "type": "single",
+      "prompt": "You start with “Dear Ms Miller,”. How do you sign off?",
+      "options": [
+        "Cheers,",
+        "Yours sincerely,",
+        "Yours faithfully,",
+        "Love,"
+      ],
+      "answer": 1,
+      "explanation": [
+        "With a name → Yours sincerely."
+      ]
+    },
+    {
+      "key": "englisch111-med-q17",
+      "subject": "englisch",
+      "topic": "Mediation",
+      "type": "single",
+      "prompt": "Which ending is informal?",
+      "options": [
+        "I look forward to hearing from you.",
+        "Dear Sir or Madam,",
+        "Let me know how it went!",
+        "Yours faithfully,"
+      ],
+      "answer": 2,
+      "explanation": [
+        "“Let me know how it went!” is a friendly ending for a friend."
+      ]
+    },
+    {
+      "key": "englisch111-med-q18",
+      "subject": "englisch",
+      "topic": "Mediation",
+      "type": "single",
+      "prompt": "Can you use “wanna” in an informal email in the exam?",
+      "options": [
+        "Only in the subject line",
+        "Only at the end",
+        "Yes, it's informal",
+        "No, no slang even in informal emails"
+      ],
+      "answer": 3,
+      "explanation": [
+        "Informal is fine, slang is not. It's still an exam."
+      ]
+    },
+    {
+      "key": "englisch111-med-q19",
+      "subject": "englisch",
+      "topic": "Mediation",
+      "type": "single",
+      "prompt": "Which of these is allowed in the main part?",
+      "options": [
+        "Adding your own ideas",
+        "Explaining a German tradition for your reader",
+        "Giving your opinion",
+        "Quoting the German text"
+      ],
+      "answer": 1,
+      "explanation": [
+        "Explaining German things is good. Opinion, quotes and your own ideas are not allowed."
+      ]
+    },
+    {
+      "key": "englisch111-med-q20",
+      "subject": "englisch",
+      "topic": "Mediation",
+      "type": "single",
+      "prompt": "“In my opinion, this tradition is wonderful.” What's wrong?",
+      "options": [
+        "Nothing, it's fine",
+        "It's a quote",
+        "It's too formal",
+        "It gives a personal opinion"
+      ],
+      "answer": 3,
+      "explanation": [
+        "No personal opinion in mediation."
+      ]
+    },
+    {
+      "key": "englisch111-med-q21",
+      "subject": "englisch",
+      "topic": "Mediation",
+      "type": "single",
+      "prompt": "What does the lead of an article do?",
+      "options": [
+        "Gives your opinion",
+        "Lists all the details",
+        "Gives the most important point right at the start",
+        "Says goodbye to the reader"
+      ],
+      "answer": 2,
+      "explanation": [
+        "The lead is the first sentence or paragraph and contains the key point."
+      ]
+    },
+    {
+      "key": "englisch111-med-q22",
+      "subject": "englisch",
+      "topic": "Mediation",
+      "type": "single",
+      "prompt": "What is the “inverted pyramid”?",
+      "options": [
+        "Most important information first, details after",
+        "Equal paragraphs for every detail",
+        "Details first, the main point at the end",
+        "A summary at the end"
+      ],
+      "answer": 0,
+      "explanation": [
+        "If a reader stops early, they still have the key facts."
+      ]
+    },
+    {
+      "key": "englisch111-med-q23",
+      "subject": "englisch",
+      "topic": "Mediation",
+      "type": "single",
+      "prompt": "What does an article have instead of a greeting?",
+      "options": [
+        "A subject line",
+        "“Dear Sir or Madam”",
+        "A headline and a lead",
+        "Nothing"
+      ],
+      "answer": 2,
+      "explanation": [
+        "Articles start with a headline and a lead, not a greeting."
+      ]
+    },
+    {
+      "key": "englisch111-med-q24",
+      "subject": "englisch",
+      "topic": "Mediation",
+      "type": "single",
+      "prompt": "Which sentence is correct?",
+      "options": [
+        "i think it's english.",
+        "He travels to many countries.",
+        "He travel to many countries.",
+        "He can to travel."
+      ],
+      "answer": 1,
+      "explanation": [
+        "Third person -s, no “to” after can, capital I and English."
+      ]
+    },
+    {
+      "key": "englisch111-fi-q01",
+      "subject": "englisch",
+      "topic": "Mediation: formal or informal",
+      "type": "single",
+      "prompt": "Formal or informal?\n\n“Hey Tom,”",
+      "options": [
+        "Formal",
+        "Informal"
+      ],
+      "answer": 1,
+      "explanation": [
+        "Hey / Hi are for friends."
+      ]
+    },
+    {
+      "key": "englisch111-fi-q02",
+      "subject": "englisch",
+      "topic": "Mediation: formal or informal",
+      "type": "single",
+      "prompt": "Formal or informal?\n\n“Yours faithfully,”",
+      "options": [
+        "Formal",
+        "Informal"
+      ],
+      "answer": 0,
+      "explanation": [
+        "Formal sign-off after “Dear Sir or Madam”."
+      ]
+    },
+    {
+      "key": "englisch111-fi-q03",
+      "subject": "englisch",
+      "topic": "Mediation: formal or informal",
+      "type": "single",
+      "prompt": "Formal or informal?\n\n“Lots of love,”",
+      "options": [
+        "Formal",
+        "Informal"
+      ],
+      "answer": 1,
+      "explanation": [
+        "Only for close friends."
+      ]
+    },
+    {
+      "key": "englisch111-fi-q04",
+      "subject": "englisch",
+      "topic": "Mediation: formal or informal",
+      "type": "single",
+      "prompt": "Formal or informal?\n\n“I look forward to hearing from you.”",
+      "options": [
+        "Formal",
+        "Informal"
+      ],
+      "answer": 0,
+      "explanation": [
+        "The classic formal ending."
+      ]
+    },
+    {
+      "key": "englisch111-fi-q05",
+      "subject": "englisch",
+      "topic": "Mediation: formal or informal",
+      "type": "single",
+      "prompt": "Formal or informal?\n\n“Let me know how it went!”",
+      "options": [
+        "Formal",
+        "Informal"
+      ],
+      "answer": 1,
+      "explanation": [
+        "A friendly ending for a friend."
+      ]
+    },
+    {
+      "key": "englisch111-fi-q06",
+      "subject": "englisch",
+      "topic": "Mediation: formal or informal",
+      "type": "single",
+      "prompt": "Formal or informal?\n\n“Dear Sir or Madam,”",
+      "options": [
+        "Formal",
+        "Informal"
+      ],
+      "answer": 0,
+      "explanation": [
+        "Formal greeting when you don't know the name."
+      ]
+    },
+    {
+      "key": "englisch111-fi-q07",
+      "subject": "englisch",
+      "topic": "Mediation: formal or informal",
+      "type": "single",
+      "prompt": "Formal or informal?\n\n“All the best,”",
+      "options": [
+        "Formal",
+        "Informal"
+      ],
+      "answer": 1,
+      "explanation": [
+        "Informal sign-off."
+      ]
+    },
+    {
+      "key": "englisch111-fi-q08",
+      "subject": "englisch",
+      "topic": "Mediation: formal or informal",
+      "type": "single",
+      "prompt": "Formal or informal?\n\n“Yours sincerely,”",
+      "options": [
+        "Formal",
+        "Informal"
+      ],
+      "answer": 0,
+      "explanation": [
+        "Formal sign-off after “Dear Mr / Ms …”."
+      ]
+    },
+    {
+      "key": "englisch111-fi-q09",
+      "subject": "englisch",
+      "topic": "Mediation: formal or informal",
+      "type": "single",
+      "prompt": "Formal or informal?\n\n“Talk to you soon.”",
+      "options": [
+        "Formal",
+        "Informal"
+      ],
+      "answer": 1,
+      "explanation": [
+        "Informal ending."
+      ]
+    },
+    {
+      "key": "englisch111-fi-q10",
+      "subject": "englisch",
+      "topic": "Mediation: formal or informal",
+      "type": "single",
+      "prompt": "Formal or informal?\n\n“Dear Ms Miller,”",
+      "options": [
+        "Formal",
+        "Informal"
+      ],
+      "answer": 0,
+      "explanation": [
+        "Formal greeting with a known name."
+      ]
+    },
+    {
+      "key": "englisch111-foul-q01",
+      "subject": "englisch",
+      "topic": "Mediation: spot the foul",
+      "type": "single",
+      "prompt": "OK or foul in a mediation text?\n\nIn my opinion, this tradition is wonderful.",
+      "options": [
+        "OK",
+        "Foul"
+      ],
+      "answer": 1,
+      "explanation": [
+        "Foul: personal opinion."
+      ]
+    },
+    {
+      "key": "englisch111-foul-q02",
+      "subject": "englisch",
+      "topic": "Mediation: spot the foul",
+      "type": "single",
+      "prompt": "OK or foul in a mediation text?\n\nThe article says: „Die Walz ist eine alte Tradition.“",
+      "options": [
+        "OK",
+        "Foul"
+      ],
+      "answer": 1,
+      "explanation": [
+        "Foul: a quote, and still in German."
+      ]
+    },
+    {
+      "key": "englisch111-foul-q03",
+      "subject": "englisch",
+      "topic": "Mediation: spot the foul",
+      "type": "single",
+      "prompt": "OK or foul in a mediation text?\n\nOktoberfest, a festival held in Munich every year, attracts millions of visitors.",
+      "options": [
+        "OK",
+        "Foul"
+      ],
+      "answer": 0,
+      "explanation": [
+        "OK: it explains something specifically German for an English reader."
+      ]
+    },
+    {
+      "key": "englisch111-foul-q04",
+      "subject": "englisch",
+      "topic": "Mediation: spot the foul",
+      "type": "single",
+      "prompt": "OK or foul in a mediation text?\n\nI also think the government should pay journeymen more.",
+      "options": [
+        "OK",
+        "Foul"
+      ],
+      "answer": 1,
+      "explanation": [
+        "Foul: your own idea, not from the text."
+      ]
+    },
+    {
+      "key": "englisch111-foul-q05",
+      "subject": "englisch",
+      "topic": "Mediation: spot the foul",
+      "type": "single",
+      "prompt": "OK or foul in a mediation text?\n\nFirst of all, journeymen have to be unmarried, which means that they can travel freely.",
+      "options": [
+        "OK",
+        "Foul"
+      ],
+      "answer": 0,
+      "explanation": [
+        "OK: passes on information in your own words, with a connector."
+      ]
+    },
+    {
+      "key": "englisch111-foul-q06",
+      "subject": "englisch",
+      "topic": "Mediation: spot the foul",
+      "type": "single",
+      "prompt": "OK or foul in a mediation text?\n\nThe author probably wrote this because he was once a journeyman himself.",
+      "options": [
+        "OK",
+        "Foul"
+      ],
+      "answer": 1,
+      "explanation": [
+        "Foul: interpreting. Only pass on what the text says."
+      ]
+    },
+    {
+      "key": "englisch111-foul-q07",
+      "subject": "englisch",
+      "topic": "Mediation: spot the foul",
+      "type": "single",
+      "prompt": "OK or foul in a mediation text?\n\nAs a result, fewer young people take part in the tradition today.",
+      "options": [
+        "OK",
+        "Foul"
+      ],
+      "answer": 0,
+      "explanation": [
+        "OK: information from the text, in your own words, with a connector."
+      ]
+    },
+    {
+      "key": "englisch111-foul-q08",
+      "subject": "englisch",
+      "topic": "Mediation: spot the foul",
+      "type": "single",
+      "prompt": "OK or foul in a mediation text?\n\nDer Artikel heißt „Auf der Walz“ and was published in the FAZ.",
+      "options": [
+        "OK",
+        "Foul"
+      ],
+      "answer": 1,
+      "explanation": [
+        "Foul: you write in English. Translate the title instead."
+      ]
+    }
+  ],
+  "quizzes": [
+    {
+      "key": "englisch111-mini-mediation",
+      "kind": "mini",
+      "subject": "englisch",
+      "topic": "Mediation",
+      "title": "Mediation-Quiz",
+      "description": "10 Fragen · jedes Mal neu gemischt",
+      "duration_minutes": 10,
+      "draw_count": 10,
+      "questions": [
+        "englisch111-med-q01",
+        "englisch111-med-q02",
+        "englisch111-med-q03",
+        "englisch111-med-q04",
+        "englisch111-med-q05",
+        "englisch111-med-q06",
+        "englisch111-med-q07",
+        "englisch111-med-q08",
+        "englisch111-med-q09",
+        "englisch111-med-q10",
+        "englisch111-med-q11",
+        "englisch111-med-q12",
+        "englisch111-med-q13",
+        "englisch111-med-q14",
+        "englisch111-med-q15",
+        "englisch111-med-q16",
+        "englisch111-med-q17",
+        "englisch111-med-q18",
+        "englisch111-med-q19",
+        "englisch111-med-q20",
+        "englisch111-med-q21",
+        "englisch111-med-q22",
+        "englisch111-med-q23",
+        "englisch111-med-q24"
+      ]
+    },
+    {
+      "key": "englisch111-mini-formal-informal",
+      "kind": "mini",
+      "subject": "englisch",
+      "topic": "Mediation: formal or informal",
+      "title": "Formal-or-informal-Quiz",
+      "description": "10 Fragen · jedes Mal neu gemischt",
+      "duration_minutes": 5,
+      "questions": [
+        "englisch111-fi-q01",
+        "englisch111-fi-q02",
+        "englisch111-fi-q03",
+        "englisch111-fi-q04",
+        "englisch111-fi-q05",
+        "englisch111-fi-q06",
+        "englisch111-fi-q07",
+        "englisch111-fi-q08",
+        "englisch111-fi-q09",
+        "englisch111-fi-q10"
+      ],
+      "draw_count": 10
+    },
+    {
+      "key": "englisch111-mini-spot-the-foul",
+      "kind": "mini",
+      "subject": "englisch",
+      "topic": "Mediation: spot the foul",
+      "title": "Spot-the-foul-Quiz",
+      "description": "8 Fragen · jedes Mal neu gemischt",
+      "duration_minutes": 5,
+      "questions": [
+        "englisch111-foul-q01",
+        "englisch111-foul-q02",
+        "englisch111-foul-q03",
+        "englisch111-foul-q04",
+        "englisch111-foul-q05",
+        "englisch111-foul-q06",
+        "englisch111-foul-q07",
+        "englisch111-foul-q08"
+      ],
+      "draw_count": 8
+    }
+  ],
+  "decks": []
+}
