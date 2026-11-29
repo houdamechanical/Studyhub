@@ -86,7 +86,7 @@ function CommunityView({
 
   const tabs: { id: Tab; label: string }[] = [
     { id: "chat", label: t.chat },
-    { id: "board", label: t.board },
+    { id: "board", label: community.class_key ? t.classBoard : t.board },
     { id: "members", label: `${t.membersTab} · ${members.length}` },
   ];
 
@@ -94,7 +94,7 @@ function CommunityView({
     <div className="flex flex-1 flex-col">
       <Breadcrumb items={[{ label: t.title, href: "/communities" }, { label: community.name }]} />
       <header className="mt-3 flex flex-wrap items-center gap-3">
-        <CommunityAvatar name={community.name} className="size-11 text-lg" />
+        <CommunityAvatar name={community.name} classKey={community.class_key} className="size-11 text-lg" />
         <div className="min-w-0 flex-1">
           <h1 className="truncate font-display text-2xl font-semibold" dir="auto">
             {community.name}
@@ -103,15 +103,20 @@ function CommunityView({
             {members.length === 1 ? t.oneMember : fill(t.members, { n: members.length })}
           </p>
         </div>
-        <InviteCode code={community.code} />
-        <button
-          type="button"
-          onClick={() => setLeaving(true)}
-          className="press hit flex h-9 items-center gap-1.5 rounded-lg px-2.5 text-sm text-muted-foreground hover:bg-secondary hover:text-foreground"
-        >
-          <LogOut size={15} className="rtl:rotate-180" />
-          {t.leave}
-        </button>
+        {/* Class groups fill themselves (everyone in the class joins automatically): no code, no leaving. */}
+        {!community.class_key && (
+          <>
+            <InviteCode code={community.code} />
+            <button
+              type="button"
+              onClick={() => setLeaving(true)}
+              className="press hit flex h-9 items-center gap-1.5 rounded-lg px-2.5 text-sm text-muted-foreground hover:bg-secondary hover:text-foreground"
+            >
+              <LogOut size={15} className="rtl:rotate-180" />
+              {t.leave}
+            </button>
+          </>
+        )}
       </header>
 
       <div role="tablist" className="mt-5 flex gap-1 border-b">
@@ -122,7 +127,7 @@ function CommunityView({
             aria-selected={tab === x.id}
             onClick={() => setTab(x.id)}
             className={cn(
-              "relative -mb-px border-b-2 px-3 py-2 text-sm font-medium transition-colors",
+              "relative -mb-px whitespace-nowrap border-b-2 px-3 py-2 text-sm font-medium transition-colors",
               tab === x.id ? "border-primary text-foreground" : "border-transparent text-muted-foreground hover:text-foreground",
             )}
           >

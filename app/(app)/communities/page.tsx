@@ -52,7 +52,7 @@ function CommunitiesView({ list }: { list: Community[] }) {
             {list.map((c) => (
               <li key={c.id}>
                 <Link href={`/communities/view?id=${c.id}`} className="flex items-center gap-3 px-4 py-3 transition-colors hover:bg-secondary/60">
-                  <CommunityAvatar name={c.name} />
+                  <CommunityAvatar name={c.name} classKey={c.class_key} />
                   <span className="min-w-0 flex-1">
                     <span className="block truncate font-medium" dir="auto">
                       {c.name}

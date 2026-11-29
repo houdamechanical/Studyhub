@@ -186,7 +186,7 @@ function SearchScreen({ onClose }: { onClose: () => void }) {
         group: t.communities,
         label: c.name,
         keywords: "",
-        icon: <CommunityAvatar name={c.name} className="size-8" />,
+        icon: <CommunityAvatar name={c.name} classKey={c.class_key} className="size-8" />,
         run: go(`/communities/view?id=${c.id}`),
       })),
       resolvedTheme === "dark"
