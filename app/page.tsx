@@ -87,6 +87,7 @@ function HopIn({ nickname }: { nickname: string }) {
             {dict.nav.signOut}
           </button>
         </p>
+        <p className="-mb-2 text-center text-[11px] tracking-[0.08em] text-muted-foreground/45">created by Mahmoud</p>
       </CardContent>
     </Card>
   );
