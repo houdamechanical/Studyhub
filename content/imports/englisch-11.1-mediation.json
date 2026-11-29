@@ -685,8 +685,8 @@
       "kind": "mini",
       "subject": "englisch",
       "topic": "Mediation",
-      "title": "Mini-Test: Mediation",
-      "description": "10 random questions on mediation – new mix every attempt.",
+      "title": "Mediation-Quiz",
+      "description": "10 Fragen · jedes Mal neu gemischt",
       "duration_minutes": 10,
       "draw_count": 10,
       "questions": [
@@ -721,8 +721,8 @@
       "kind": "mini",
       "subject": "englisch",
       "topic": "Mediation: formal or informal",
-      "title": "Mini-Test: Formal or informal?",
-      "description": "Sort 10 greetings, endings and sign-offs: formal or informal?",
+      "title": "Formal-or-informal-Quiz",
+      "description": "10 Fragen · jedes Mal neu gemischt",
       "duration_minutes": 5,
       "questions": [
         "englisch111-fi-q01",
@@ -735,15 +735,16 @@
         "englisch111-fi-q08",
         "englisch111-fi-q09",
         "englisch111-fi-q10"
-      ]
+      ],
+      "draw_count": 10
     },
     {
       "key": "englisch111-mini-spot-the-foul",
       "kind": "mini",
       "subject": "englisch",
       "topic": "Mediation: spot the foul",
-      "title": "Mini-Test: Spot the foul",
-      "description": "8 sentences from mediation texts – which are OK and which break the rules?",
+      "title": "Spot-the-foul-Quiz",
+      "description": "8 Fragen · jedes Mal neu gemischt",
       "duration_minutes": 5,
       "questions": [
         "englisch111-foul-q01",
@@ -754,7 +755,8 @@
         "englisch111-foul-q06",
         "englisch111-foul-q07",
         "englisch111-foul-q08"
-      ]
+      ],
+      "draw_count": 8
     }
   ],
   "decks": []
