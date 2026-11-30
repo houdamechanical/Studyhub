@@ -26,9 +26,9 @@ export const NEWS: NewsItem[] = [
     href: "/library/deutsch/deutsch-lyrik-formulierungshilfen",
     title: { de: "Formulierungshilfen Teil für Teil", en: "Phrase bank, part by part", ar: "عبارات جاهزة لكل جزء" },
     text: {
-      de: "Die Formulierungshilfen für die Gedichtinterpretation folgen jetzt dem Aufbau: jeder Teil mit eigenen Satzbausteinen, Überleitungen zum nächsten Teil und Beispielen aus der Musterlösung.",
-      en: "The phrase bank for poem interpretation now follows the essay structure: each part has its own phrases, a transition to the next part and examples from the model answer.",
-      ar: "العبارات الجاهزة لتحليل القصيدة تتبع الآن ترتيب المقال: لكل جزء عباراته الخاصة، وجملة انتقال إلى الجزء التالي، وأمثلة من الحل النموذجي.",
+      de: "Die Formulierungshilfen für die Gedichtinterpretation folgen jetzt dem Aufbau: jeder Teil mit eigenen Satzbausteinen, Überleitungen zum nächsten Teil und Beispielen aus der Musterlösung. Neu bei der Herwegh-Klausur: der Bewertungsbogen.",
+      en: "The phrase bank for poem interpretation now follows the essay structure: each part has its own phrases, a transition to the next part and examples from the model answer. New on the Herwegh exam page: the grading sheet.",
+      ar: "العبارات الجاهزة لتحليل القصيدة تتبع الآن ترتيب المقال: لكل جزء عباراته الخاصة، وجملة انتقال إلى الجزء التالي، وأمثلة من الحل النموذجي. وجديد في صفحة امتحان هيرفيغ: ورقة التقييم.",
     },
   },
   {
