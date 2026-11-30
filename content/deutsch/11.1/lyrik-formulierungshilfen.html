@@ -8,127 +8,319 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../_shared/math.css">
 <script defer src="../../_shared/math.js"></script>
+<style>
+  /* Weg durch den Aufsatz */
+  .route { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .route li { display: contents; }
+  .route a { display: inline-block; padding: 7px 11px; border-radius: 999px; background: var(--mathbg); color: var(--math); font: 600 .84rem/1 Inter, sans-serif; text-decoration: none; }
+  .route .arr { color: var(--text2); font-size: .85rem; }
+  .route .tag { font: 700 .66rem/1 Inter, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--text2); padding: 0 2px; }
+
+  /* Was gehört hinein */
+  .inhalt { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 12px 16px; margin: 10px 0 14px; box-shadow: var(--shadow); }
+  .inhalt > b { display: block; font: 700 .72rem/1 Inter, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--text2); margin-bottom: 8px; }
+  .inhalt ul { margin: 0; padding-inline-start: 1.2em; }
+  .inhalt li { margin: 3px 0; }
+
+  /* Beispiel aus der Musterlösung */
+  .bsp { border-inline-start: 4px solid var(--math); background: var(--card); border-radius: 0 14px 14px 0; padding: 12px 16px; margin: 14px 0; box-shadow: var(--shadow); font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; font-size: 1.04rem; line-height: 1.7; }
+  .bsp .lbl { display: block; font: 700 .68rem/1 Inter, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--math); margin-bottom: 8px; }
+  .bsp p { margin: 0 0 8px; }
+  .bsp p:last-child { margin-bottom: 0; }
+  .bsp mark { background: var(--mathbg); color: inherit; padding: 0 3px; border-radius: 4px; }
+
+  /* Überleitung zum nächsten Teil */
+  .bridge { position: relative; margin: 18px 0 4px; padding: 12px 16px 12px 48px; border: 1.5px dashed var(--math2); border-radius: 14px; background: color-mix(in srgb, var(--mathbg) 55%, transparent); }
+  .bridge::before { content: "↓"; position: absolute; inset-inline-start: 16px; top: 10px; font: 800 1.3rem/1 Inter, sans-serif; color: var(--math); }
+  .bridge > b { display: block; font: 700 .72rem/1.2 Inter, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--math); margin-bottom: 6px; }
+  .bridge .say { background: var(--card); }
+  [dir="rtl"] .bridge { padding: 12px 48px 12px 16px; }
+</style>
 </head>
 <body class="deutsch" data-kompakt="off">
 <div class="wrap">
 
 <header class="hero">
-  <h1>Formulierungs&shy;hilfen <em>für jeden Teil</em></h1>
-  <p class="lead">Fertige Satzanfänge für Einleitung, Hauptteil und Schluss deiner Gedichtinterpretation, dazu Verben für die Wirkung und Überleitungen zwischen den Absätzen.</p>
-  <nav class="toc" aria-label="Inhalt">
-    <a href="#wirkung"><b>1</b> Wirkungs-Verben</a>
-    <a href="#einl"><b>2</b> Einleitung</a>
-    <a href="#haupt"><b>3</b> Hauptteil</a>
-    <a href="#schluss"><b>4</b> Schluss</a>
-    <a href="#ueber"><b>5</b> Überleitungen</a>
-    <a href="#nathan"><b>6</b> Bezug zu Nathan</a>
-  </nav>
+  <h1>Formulierungs&shy;hilfen <em>Teil für Teil</em></h1>
+  <p class="lead">Satzbausteine für jeden Teil deiner Gedichtinterpretation, in der Reihenfolge, in der du schreibst. Nach jedem Teil steht eine Überleitung zum nächsten, und Beispiele aus der Musterlösung zeigen, wie es fertig aussieht.</p>
+  <ol class="route" aria-label="Aufbau">
+    <li><span class="tag">Einleitung</span></li>
+    <li><a href="#einl">1 Basissatz</a></li><li><span class="arr">→</span></li>
+    <li><a href="#hypo">2 Deutungshypothese</a></li><li><span class="arr">→</span></li>
+    <li><span class="tag">Hauptteil</span></li>
+    <li><a href="#inhalt">3 Inhalt</a></li><li><span class="arr">→</span></li>
+    <li><a href="#form">4 Form</a></li><li><span class="arr">→</span></li>
+    <li><a href="#sprache">5 Sprache</a></li><li><span class="arr">→</span></li>
+    <li><a href="#deutung">6 Deutung belegen</a></li><li><span class="arr">→</span></li>
+    <li><a href="#epoche">7 Epoche</a></li><li><span class="arr">→</span></li>
+    <li><a href="#vergleich">8 Vergleich / Nathan</a></li><li><span class="arr">→</span></li>
+    <li><span class="tag">Schluss</span></li>
+    <li><a href="#schluss">9 Fazit</a></li>
+  </ol>
+  <p class="small muted" style="margin-top:12px">Ganz unten: <a href="#extra">Verknüpfungswörter und was du vermeiden solltest</a>.</p>
 </header>
 
-<section class="block" id="wirkung">
-  <h2><span class="num">1</span>Verben für die Wirkung (statt immer „zeigt“)</h2>
-  <div class="chips">
-    <span class="chip hot">verdeutlicht</span><span class="chip hot">veranschaulicht</span><span class="chip hot">unterstreicht</span><span class="chip hot">hebt hervor</span><span class="chip">betont</span><span class="chip">verstärkt</span><span class="chip">lässt erkennen</span><span class="chip">macht deutlich</span><span class="chip">ruft … hervor</span><span class="chip">erzeugt</span><span class="chip">vermittelt</span><span class="chip">spiegelt</span><span class="chip">kontrastiert</span><span class="chip">steigert</span><span class="chip">weckt die Assoziation</span><span class="chip">evoziert</span><span class="chip">symbolisiert</span><span class="chip">korrespondiert mit</span>
-  </div>
-  <div class="say">Die Antithese „heute“ – „morgen“ (V. 2) unterstreicht, wie schnell sich alles ins Gegenteil verkehrt.</div>
-  <div class="say">Durch die Anapher „Hast du …“ (V. 39, 41) wird der Vorwurf an Zeus eindringlich gesteigert.</div>
-</section>
-
+<!-- ============ EINLEITUNG ============ -->
 <section class="block" id="einl">
-  <h2><span class="num">2</span>Formulierungshilfen: Einleitung</h2>
-  <h3>Basissatz (Autor, Titel, Textsorte, Jahr, Thema)</h3>
-  <div class="say">In dem Sonett „…“ aus dem Jahr … beschreibt der Barockdichter … die Vergänglichkeit …</div>
-  <div class="say">Das Gedicht „…“ von …, das … entstanden ist, thematisiert …</div>
+  <h2><span class="num">1</span>Einleitung: der Basissatz</h2>
+  <div class="inhalt"><b>Das gehört hinein</b><ul>
+    <li><b>Textart</b> (z.&nbsp;B. Sonett, Ballade, Hymne), <b>Titel</b>, <b>Autor/Autorin</b></li>
+    <li><b>Entstehungsjahr</b> bzw. Jahr der Erstveröffentlichung, wenn möglich die <b>Epoche</b></li>
+    <li>Das <b>Thema</b> bzw. die Kernaussage in einem Satz</li>
+  </ul></div>
+  <h3>Satzbausteine</h3>
+  <div class="say">Die Ballade / Das Sonett / Die Ode „…“ von … stammt aus dem Jahr … und beschreibt … / handelt von … / beschäftigt sich mit dem Thema …</div>
+  <div class="say">In Goethes Gedicht „…“ aus dem Jahr … geht es um … / wird … thematisiert.</div>
+  <div class="say">In dem Liebesgedicht „…“ von …, erstmals im Jahre … veröffentlicht, beschreibt das lyrische Ich … / wendet sich das lyrische Ich an ein Du, das …</div>
+  <div class="say">Das Gedicht „…“, von … im Jahre … verfasst, beschreibt die Sehnsucht des lyrischen Ichs nach …</div>
   <div class="say">In seiner Hymne „…“ (…) lässt … das lyrische Ich … und setzt sich mit … auseinander.</div>
-  <h3>Hinführung zum Thema</h3>
+  <h3>Mit Hinführung zur Zeit (wenn sinnvoll)</h3>
   <div class="say">Das Gedicht entstand zur Zeit des Dreißigjährigen Krieges, als Tod und Zerstörung den Alltag der Menschen bestimmten.</div>
   <div class="say">Die Frage, wie frei der Mensch gegenüber höheren Mächten ist, beschäftigt die Dichter des Sturm und Drang besonders.</div>
-  <h3>Deutungshypothese</h3>
-  <div class="say">Es lässt sich vermuten, dass … mit seinem Gedicht zeigen will, dass …</div>
-  <div class="say">Beim ersten Lesen entsteht der Eindruck, dass das Gedicht … Die zentrale Aussage könnte sein, dass …</div>
-  <div class="say">Das Gedicht drückt vermutlich … aus und fordert den Leser auf, …</div>
+  <div class="bsp"><span class="lbl">Aus der Musterlösung</span>
+    <p>Das Gedicht <mark>„Sehnsucht“</mark> von Joseph von Eichendorff <mark>aus dem Jahr 1834</mark> gehört <mark>zur Epoche der Romantik</mark> und <mark>thematisiert</mark> die Sehnsucht eines lyrischen Ichs, das, ausgelöst von einem Posthorn, von einer idyllischen Welt träumt.</p>
+  </div>
+  <p class="small muted">Alles in einem Satz: Titel, Autor, Jahr, Epoche und Thema.</p>
+  <div class="bridge"><b>Überleitung zur Deutungshypothese</b>
+    <div class="say">Beim ersten Lesen entsteht der Eindruck, dass …</div>
+    <div class="say">Es lässt sich vermuten, dass …</div>
+  </div>
 </section>
 
-<section class="block" id="haupt">
-  <h2><span class="num">3</span>Formulierungshilfen: Hauptteil</h2>
-  <h3>Inhalt und Aufbau</h3>
-  <div class="say">Das Gedicht lässt sich inhaltlich in zwei Teile gliedern: …</div>
-  <div class="say">In der ersten Strophe … In der zweiten Strophe greift das lyrische Ich … auf.</div>
-  <div class="say">Die dritte Strophe markiert eine Wende, denn …</div>
-  <div class="say">Mit der letzten Strophe schließt sich der Gedankengang: …</div>
-  <h3>Form</h3>
-  <div class="say">Formal handelt es sich um ein Sonett, das aus zwei Quartetten und zwei Terzetten besteht.</div>
-  <div class="say">Das Gedicht besteht aus … Strophen mit unterschiedlich vielen Versen und ist in freien Rhythmen verfasst.</div>
-  <div class="say">Das Versmaß ist ein Alexandriner, also ein sechshebiger Jambus mit einer Zäsur nach der dritten Hebung.</div>
-  <div class="say">Das Reimschema … (abba abba ccd eed) verbindet …</div>
-  <div class="say">Der Wechsel von weiblichen und männlichen Kadenzen …</div>
-  <div class="say">Die strenge / offene Form unterstützt die inhaltliche Aussage, weil …</div>
-  <h3>Sprache (benennen → belegen → deuten)</h3>
-  <div class="say">Auffällig ist die Metapher „…“ (V. …), die verdeutlicht, dass …</div>
-  <div class="say">Durch den Vergleich „…“ (V. …) wird … mit … gleichgesetzt; dadurch …</div>
-  <div class="say">Die rhetorische Frage „…“ (V. …) unterstreicht …</div>
-  <div class="say">Diese Wirkung wird durch Alliterationen, z.&nbsp;B. „…“ (V. …), unterstützt.</div>
-  <h3>Sprecher und Titel</h3>
-  <div class="say">Das lyrische Ich tritt als … auf und wendet sich direkt an …</div>
-  <div class="say">Bereits der Titel „…“ weist auf … hin.</div>
-  <h3>Deutung und Epoche</h3>
+<section class="block" id="hypo">
+  <h2><span class="num">2</span>Einleitung: die Deutungs&shy;hypothese</h2>
+  <p class="kurz">Deine erste Vermutung, was das Gedicht aussagen will. Nimm deine ersten Leseeindrücke ernst: Welche Stimmung entsteht? Fröhlichkeit, Trauer, Einsamkeit? Es gibt nicht die eine „richtige“ Deutung. Wichtig ist, dass du deine Deutung später <b>am Text begründest und mit Textstellen belegst</b>.</p>
+  <h3>Satzbausteine</h3>
+  <div class="say">Das zentrale Thema des Gedichts ist …</div>
+  <div class="say">Die Ballade / Das Sonett / Die Ode zeigt / verdeutlicht / vergegenwärtigt anschaulich …</div>
+  <div class="say">Die Kernaussage / Das Hauptanliegen des Gedichts scheint mir zu sein, …</div>
+  <div class="say">Das Gedicht kann verstanden werden als …</div>
+  <div class="say">Es lässt sich vermuten, dass … mit seinem Gedicht zeigen will, dass …</div>
+  <div class="say">Sowohl die Grundbotschaft des Gedichts als auch seine formale Gestaltung sind dabei typisch für die Epoche des/der …</div>
+  <div class="say">Inhaltlich und formal spiegeln sich in dem Gedicht Erfahrungen wider, die der Autor / die Autorin im Zusammenhang mit … gemacht hat.</div>
+  <div class="bsp"><span class="lbl">Aus der Musterlösung</span>
+    <p><mark>Es lässt sich vermuten, dass</mark> Eichendorff mithilfe des lyrischen Ichs die Bedeutung von Einsamkeit und Sehnsucht zum Ausdruck bringen möchte.</p>
+  </div>
+  <div class="bridge"><b>Überleitung zum Hauptteil</b>
+    <div class="say">In der folgenden Analyse möchte ich untersuchen / werde ich herausarbeiten, inwiefern …</div>
+    <div class="say">Um diese Hypothese zu überprüfen, wird zunächst der Inhalt des Gedichts wiedergegeben.</div>
+  </div>
+</section>
+
+<!-- ============ HAUPTTEIL ============ -->
+<section class="block" id="inhalt">
+  <h2><span class="num">3</span>Hauptteil: Inhalt wiedergeben</h2>
+  <div class="inhalt"><b>Das gehört hinein</b><ul>
+    <li>Kurz und im <b>Präsens</b>: <b>Strophe für Strophe</b> oder nach <b>Sinnabschnitten</b></li>
+    <li>Die <b>Sprechsituation</b>: Wer spricht (lyrisches Ich)? Welche Haltung hat es? Gibt es einen Adressaten (ein Du)?</li>
+    <li>Gibt es eine <b>Entwicklung</b>, einen Wendepunkt? Wie ist der <b>Titel</b> zu verstehen?</li>
+  </ul></div>
+  <h3>Was beschreibt das Gedicht?</h3>
+  <div class="say">Das Gedicht beschreibt … / schildert … / setzt sich auseinander mit … / befasst sich mit den Gefühlen … / evoziert die Stimmung … / gestaltet das Erlebnis …</div>
+  <div class="say">Der Autor / Die Autorin spricht mit seinem/ihrem Gedicht die Erfahrung eines Menschen an, der …</div>
+  <h3>Wer spricht?</h3>
+  <div class="say">Im Gedicht wendet sich ein lyrisches Ich an ein geliebtes Du …</div>
+  <div class="say">Als Sprecher des Gedichts tritt ein lyrisches Ich auf, dessen Haltung von Melancholie / schwärmerischer Zuversicht / leidenschaftlicher Hingabe an … geprägt ist.</div>
+  <div class="say">Der Adressat des Gedichts ist … | Das Gedicht richtet einen Appell an …</div>
+  <h3>Strophe für Strophe</h3>
+  <div class="say">Die erste Strophe handelt von … Die zweite Strophe beschreibt …</div>
+  <div class="say">Das Gedicht lässt sich in drei Sinnabschnitte einteilen: Der erste Sinnabschnitt umfasst die Verse … bis … und schildert …</div>
+  <div class="say">Zu Beginn beschreibt das lyrische Ich … | In Strophe … zeigt sich … / wird deutlich, …</div>
+  <div class="say">Seinen Höhe- und Wendepunkt erreicht das Gedicht in Vers …</div>
+  <div class="say">Das Gedicht findet sein prägnantes Ende mit …</div>
+  <div class="bsp"><span class="lbl">Aus der Musterlösung</span>
+    <p><mark>In der ersten Strophe</mark> steht das lyrische Ich einsam in einer Sommernacht am Fenster und hört ein Posthorn. Dieses Geräusch erweckt eine tiefe Sehnsucht in dem lyrischen Ich, und es wünscht sich mitzureisen.</p>
+    <p><mark>In der zweiten Strophe</mark> erkennt das lyrische Ich zwei junge Wanderer, die während des Wanderns von einer beeindruckenden Berglandschaft singen.</p>
+    <p><mark>In der letzten Strophe</mark> wechselt der Gesang der Wanderer zu einer Landschaft mit Palästen und Mädchen, die in der Sommernacht am Fenster sitzen und der Musik lauschen. <mark>Insgesamt</mark> wird in dieser Strophe eine idyllische Landschaft beschrieben.</p>
+  </div>
+  <div class="bridge"><b>Überleitung zur Form</b>
+    <div class="say">Nach dem Inhalt wird nun die formale Gestaltung des Gedichts betrachtet.</div>
+    <div class="say">Diese inhaltliche Entwicklung spiegelt sich auch im formalen Aufbau wider.</div>
+  </div>
+</section>
+
+<section class="block" id="form">
+  <h2><span class="num">4</span>Hauptteil: Form untersuchen</h2>
+  <div class="inhalt"><b>Das gehört hinein</b><ul>
+    <li><b>Strophen</b> und Verse, eine bestimmte <b>Gedichtform</b> (Sonett, Ballade)?</li>
+    <li><b>Reimschema</b>, <b>Metrum</b>, besondere <b>Versform</b></li>
+    <li>Immer mit <b>Wirkung</b>: Wie passt die Form zum Inhalt?</li>
+  </ul></div>
+  <h3>Strophen und Gedichtform</h3>
+  <div class="say">Das Gedicht besteht aus … Strophen mit jeweils … Versen.</div>
+  <div class="say">Das Gedicht gliedert sich in … Strophen unterschiedlicher Länge.</div>
+  <div class="say">Wie für die Form des Sonetts kennzeichnend, umfasst das Gedicht zwei Quartette und zwei Terzette.</div>
+  <div class="say">Bei dem Gedicht handelt es sich um eine Ballade, die sich über … Strophen mit jeweils … Versen erstreckt.</div>
+  <h3>Reimschema</h3>
+  <div class="say">Das Gedicht folgt dem Reimschema aabb (Paarreim) / abab (Kreuzreim) / weist einen umarmenden Reim (abba) auf.</div>
+  <div class="say">Das Gedicht ist in keinem bestimmten Reimschema verfasst. | Das Gedicht weist keine Reime auf.</div>
+  <h3>Metrum und Versform</h3>
+  <div class="say">Das Metrum des Gedichts ist durchgängig ein Jambus (xx́) / ein Trochäus (x́x) / ein Anapäst (xxx́) / ein Daktylus (x́xx).</div>
+  <div class="say">Die Verse bestehen jeweils aus … Silben, wobei jeweils eine unbetonte Silbe auf eine betonte folgt.</div>
+  <div class="say">In Vers … gibt es eine Abweichung vom sonstigen Versmaß. | Das regelmäßige Metrum wird in Vers … plötzlich durchbrochen.</div>
+  <div class="say">Das Gedicht ist in Blankversen / Alexandrinern / Hexametern / Pentametern verfasst. | Das Gedicht weist keine regelmäßige Versform auf.</div>
+  <h3>Wirkung der Form</h3>
+  <div class="say">Der Jambus verleiht den Versen etwas Dynamisch-Vorwärtsdrängendes …</div>
+  <div class="say">Der Trochäus vermittelt den Eindruck einer feierlichen Schwere …</div>
+  <div class="say">Die Regelmäßigkeit des Strophenbaus / des Reimschemas / des Metrums unterstützt die Wirkung … / kontrastiert zu … / balanciert … aus.</div>
+  <div class="say">Die plötzliche Abweichung im Strophenbau / Reimschema / Metrum unterstreicht … / zeigt an … / passt zu …</div>
+  <div class="bsp"><span class="lbl">Aus der Musterlösung</span>
+    <p><mark>Das Gedicht besteht aus</mark> drei Strophen mit jeweils acht Versen. Das Gedicht besitzt ein regelmäßiges <mark>Reimschema</mark> aus Kreuzreimen. <mark>Das Metrum</mark> ist unregelmäßig und wechselt zwischen Jambus und Anapäst.</p>
+  </div>
+  <p class="small muted">Besser noch: einen Satz zur Wirkung anhängen, z.&nbsp;B. „Die gleichmäßigen Strophen und Kreuzreime erzeugen einen liedhaften Klang, der zum Gesang der Wanderer passt.“</p>
+  <div class="bridge"><b>Überleitung zur Sprache</b>
+    <div class="say">Im Folgenden wird das Gedicht sprachlich und stilistisch analysiert.</div>
+    <div class="say">Neben der Form trägt vor allem die Sprache zur Wirkung des Gedichts bei.</div>
+  </div>
+</section>
+
+<section class="block" id="sprache">
+  <h2><span class="num">5</span>Hauptteil: Sprache analysieren</h2>
+  <div class="rule"><b>Immer drei Schritte</b><b>Benennen</b> (Stilmittel) → <b>belegen</b> (Zitat mit Vers) → <b>deuten</b> (Wirkung, Bezug zum Inhalt). Gehe am besten Strophe für Strophe vor.</div>
+  <h3>Verben für die Wirkung (statt immer „zeigt“)</h3>
+  <div class="chips">
+    <span class="chip hot">verdeutlicht</span><span class="chip hot">veranschaulicht</span><span class="chip hot">unterstreicht</span><span class="chip hot">hebt hervor</span><span class="chip">betont</span><span class="chip">verstärkt</span><span class="chip">lässt erkennen</span><span class="chip">macht deutlich</span><span class="chip">ruft … hervor</span><span class="chip">erzeugt</span><span class="chip">vermittelt</span><span class="chip">spiegelt</span><span class="chip">kontrastiert</span><span class="chip">steigert</span><span class="chip">evoziert</span><span class="chip">symbolisiert</span><span class="chip">schwächt ab</span>
+  </div>
+  <h3>Bilder: Metaphern, Vergleiche, Personifikationen</h3>
+  <div class="say">Das Gedicht enthält zahlreiche Metaphern und Vergleiche wie etwa in Vers …, die die Vorstellung von … lebendig werden lassen.</div>
+  <div class="say">Die Metapher / Personifikation in Vers … veranschaulicht … / verstärkt den Eindruck von … / führt dazu, dass …</div>
+  <div class="say">Die eingesetzten Bilder betonen … / unterstützen die lebendige Atmosphäre des Gedichts / lassen … bedrohlich wirken.</div>
+  <div class="say">Durch die eingesetzten Metaphern kann man sich … vorstellen.</div>
+  <div class="say">Mit Hilfe von Vergleichen (V. …) und Metaphern (V. …) gelingt es dem Autor / der Autorin, die Wirkung des Gedichts ausdrucksvoll zu steigern. Man bekommt das Gefühl …</div>
+  <h3>Stilfiguren</h3>
+  <div class="say">Der Autor / Die Autorin verwendet Stilfiguren wie …, um zu betonen / um den Leser darauf aufmerksam zu machen, dass …</div>
+  <div class="say">Die Aussage wird durch das Stilmittel … in Vers … unterstützt / veranschaulicht / verstärkt / abgeschwächt.</div>
+  <div class="say">Der Gebrauch des Stilmittels … führt dazu, dass … / passt zur Stimmung des lyrischen Ichs, die geprägt ist von …</div>
+  <div class="say">Die mehrmalige Wiederholung des Schlüsselbegriffs „…“ ist besonders auffällig und lenkt die Aufmerksamkeit des Lesers auf …</div>
+  <h3>Wortwahl</h3>
+  <div class="say">Das Gedicht enthält viele Ausdrücke aus dem Wortfeld … / setzt Neologismen wie … ein, die zum Ausdruck bringen, dass …</div>
+  <div class="say">Ausdrucksstarke Verben / Adjektive wie … lassen das lyrische Ich fröhlich / verliebt / traurig erscheinen.</div>
+  <h3>Satzbau</h3>
+  <div class="say">Auffällig am Satzbau ist die Häufung von Parataxen / Hypotaxen / Ellipsen wie in den Versen …</div>
+  <div class="say">Das Gedicht zeigt eine Vorliebe für Fragesätze / Ausrufesätze, die die innere Verfassung des lyrischen Ichs spiegeln / veranschaulichen.</div>
+  <div class="say">In Vers … werden die grammatischen Strukturen aufgebrochen, womit die Orientierungslosigkeit des lyrischen Ichs auch sprachlich zum Ausdruck gebracht wird.</div>
+  <div class="bsp"><span class="lbl">Aus der Musterlösung</span>
+    <p><mark>In der ersten Strophe</mark> stellt Eichendorff mithilfe visueller (die Sterne) und akustischer (das Posthorn) Wahrnehmungen das romantische Motiv der Nacht her, das die Einsamkeit des lyrischen Ichs <mark>betont</mark> und die Sehnsucht nach einer idealen Welt <mark>unterstreicht</mark>. Die <mark>Metapher</mark> des brennenden Herzens <mark>in Vers 5</mark> unterstreicht die glühende Sehnsucht des lyrischen Ichs nach Aufbruch und sein Fernweh. Die <mark>Inversion in Vers 2</mark> betont einerseits die Einsamkeit und andererseits den Blick durch das Fenster als Verbindung zwischen Innen- und Außenwelt.</p>
+  </div>
+  <p class="small muted">So geht es mit Strophe 2 und 3 weiter. Tipp: Setze das Zitat in Anführungszeichen, z.&nbsp;B. „Das Herz mir im Leib entbrennte“ (V. 5).</p>
+  <div class="bridge"><b>Überleitung zur Deutung</b>
+    <div class="say">Die sprachlichen und formalen Mittel stützen damit die Deutung, dass …</div>
+    <div class="say">Inhalt, Form und Sprache wirken also zusammen: …</div>
+  </div>
+</section>
+
+<section class="block" id="deutung">
+  <h2><span class="num">6</span>Hauptteil: Deutungs&shy;thesen belegen</h2>
+  <p class="kurz">Hier verbindest du deine Ergebnisse zu einer Aussage. Das Muster: <b>These</b> → <b>Belege</b> aus dem Text → <b>Rückbindung an die These</b>.</p>
+  <div class="say">Kennzeichnend für das Gedicht ist die fröhliche / schwermütige / ironische Grundhaltung des lyrischen Ichs. <small>(= These)</small></div>
+  <div class="say">Dies wird deutlich an … / auf der Ebene der sprachlichen Gestaltung unterstrichen / veranschaulicht durch … <small>(= Belege)</small></div>
+  <div class="say">All diese inhaltlichen und gestalterischen Aspekte bilden die von … geprägte Grundhaltung des lyrischen Ichs ab. <small>(= Rückbindung)</small></div>
   <div class="say">Hier wird deutlich, dass …</div>
+  <div class="bridge"><b>Überleitung zur Epoche</b>
+    <div class="say">Diese Haltung ist typisch für die Zeit, in der das Gedicht entstanden ist.</div>
+    <div class="say">Die Deutung lässt sich durch einen Blick auf die Epoche noch erweitern.</div>
+  </div>
+</section>
+
+<section class="block" id="epoche">
+  <h2><span class="num">7</span>Hauptteil: Epoche und Entstehungs&shy;hintergrund</h2>
+  <p class="kurz">Wenn die Aufgabe es verlangt, beziehst du das Gedicht auf seine Zeit: die Epoche oder ein historisches bzw. biografisches Ereignis. Das steht im <b>letzten Abschnitt des Hauptteils</b>.</p>
+  <h3>Epoche</h3>
+  <div class="say">Das Gedicht „…“ lässt sich eindeutig der Epoche des/der … zuordnen, denn …</div>
+  <div class="say">Sowohl in seinem Inhalt als auch in seiner Form ist das Gedicht typisch für die Epoche des/der …</div>
   <div class="say">Darin zeigt sich die für den Barock typische Vanitas-Vorstellung.</div>
   <div class="say">Das Gedicht ist ein typisches Beispiel für den Geniekult des Sturm und Drang.</div>
   <div class="say">Damit entspricht das Gedicht dem Humanitätsideal der Weimarer Klassik.</div>
+  <h3>Zeit und Biografie</h3>
+  <div class="say">Die in dem Gedicht zum Ausdruck kommenden Erfahrungen sind typisch für die Zeit seiner Entstehung, die gekennzeichnet war von …</div>
+  <div class="say">In dem Gedicht hat der Autor / die Autorin seine/ihre persönliche Erfahrung von … verarbeitet / gestaltet / künstlerisch bewältigt.</div>
+  <div class="say">Das Gedicht reflektiert ein Erlebnis, das der Autor / die Autorin im Zusammenhang mit … hatte.</div>
+  <div class="say">Der Autor / Die Autorin sah sich zur Entstehungszeit des Gedichts mit … konfrontiert. Diese Erfahrung hat sich in dem Gedicht offensichtlich niedergeschlagen, denn …</div>
+  <div class="bridge"><b>Überleitung zum Vergleich (wenn gefragt)</b>
+    <div class="say">Die im Gedicht deutlich werdende Haltung lässt sich mit der Haltung … vergleichen.</div>
+    <div class="say">Ein Blick auf … zeigt eine ganz andere Antwort auf die Frage nach …</div>
+  </div>
 </section>
 
+<section class="block" id="vergleich">
+  <h2><span class="num">8</span>Hauptteil: Vergleich (Gedicht oder Nathan)</h2>
+  <p class="kurz">Wenn die Aufgabe einen Vergleich verlangt, bildet er den <b>letzten Abschnitt des Hauptteils</b>. Du musst das zweite Werk nicht komplett analysieren, nur die Aspekte, die die Aufgabe nennt.</p>
+  <div class="inhalt"><b>Aufbau wie in der Musterlösung (Prometheus vs. Nathan)</b><ul>
+    <li><b>Haltung A</b> beschreiben (lyrisches Ich), mit Merkmalen und Zitat</li>
+    <li><b>Haltung B</b> beschreiben (z.&nbsp;B. Nathan), mit Merkmalen</li>
+    <li><b>Vergleich</b>: Unterschiede und Gemeinsamkeiten, Punkt für Punkt</li>
+    <li><b>Fazit</b>: beide Haltungen in einem Satz gegenüberstellen</li>
+  </ul></div>
+  <h3>Haltungen beschreiben</h3>
+  <div class="say">Das lyrische Ich zeigt eine … Haltung, was besonders in Vers … deutlich wird.</div>
+  <div class="say">Das lyrische Ich in Goethes „Prometheus“ verkörpert den Geist des Sturm und Drang: Es ist rebellisch, selbstbewusst, trotzig und stellt sich offen gegen die göttliche Autorität.</div>
+  <div class="say">Nathan dagegen verkörpert die aufklärerische Vernunfthaltung, wie die Ringparabel (III,7) zeigt.</div>
+  <h3>Vergleichen</h3>
+  <div class="say">Wenn man beide Gedichte in Bezug auf … miteinander vergleicht, lässt sich feststellen, dass … / treten sowohl Gemeinsamkeiten als auch Unterschiede hervor.</div>
+  <div class="say">Parallelen / Ähnlichkeiten bestehen darin, dass … | Beide Gedichte stimmen jedoch überein in …</div>
+  <div class="say">Beide Gedichte weisen aber auch deutliche Unterschiede auf … | Ein wesentlicher Unterschied ist auch im Hinblick auf die Sprache / die formale Gestaltung erkennbar, denn …</div>
+  <div class="say">Während im ersten Gedicht …, ist im zweiten Gedicht … | Allerdings enthalten beide Gedichte gleichermaßen …</div>
+  <div class="say">Während das lyrische Ich …, setzt Nathan auf …</div>
+  <div class="say">Ähnlich wie das lyrische Ich lehnt auch Nathan blinden Gehorsam gegenüber … ab.</div>
+  <div class="say">Im Gegensatz zum lyrischen Ich, das sich von seinen Gefühlen leiten lässt, handelt Nathan besonnen und vernünftig.</div>
+  <h3>Mit der Epoche erklären</h3>
+  <div class="say">Dieser Unterschied lässt sich durch die Epochen erklären: Das Gedicht gehört zum …, Nathan zur Aufklärung.</div>
+  <div class="say">Beide Gedichte sind insoweit typisch für die Epoche des/der …, als sie …</div>
+  <div class="say">Obwohl beide Gedichte der Epoche des/der … zugeordnet werden können, finden sich in Bezug auf … große Unterschiede.</div>
+  <div class="say">Die Unterschiede lassen sich auch mit Blick auf die jeweilige Epochenzugehörigkeit erklären, denn …</div>
+  <div class="bsp"><span class="lbl">Aus der Musterlösung: Prometheus vs. Nathan</span>
+    <p><mark>Während</mark> Prometheus sich emotional und kämpferisch gegen Götterherrschaft wendet, setzt Nathan auf vernünftige Vermittlung und Dialog. Prometheus fordert absolute Selbstbestimmung, Nathan <mark>hingegen</mark> freie Entscheidung auf Basis moralischer Vernunft. Prometheus lehnt Religion ab, Nathan relativiert sie und macht sie menschlich. <mark>Beide Figuren sind</mark> kritisch gegenüber Autorität, <mark>aber</mark> mit vollkommen unterschiedlicher Haltung: Prometheus als Rebell, Nathan als weiser Vermittler.</p>
+    <p><mark>Fazit:</mark> Prometheus steht für emotionalen Widerstand, Nathan für vernunftgeleitete Menschlichkeit. Der Sturm-und-Drang-Held will sprengen, der Aufklärer will verbinden.</p>
+  </div>
+  <div class="bridge"><b>Überleitung zum Schluss</b>
+    <div class="say">Abschließend lassen sich die Ergebnisse wie folgt zusammenfassen: …</div>
+    <div class="say">Als Fazit meiner Auseinandersetzung mit dem Gedicht ist festzuhalten, …</div>
+  </div>
+</section>
+
+<!-- ============ SCHLUSS ============ -->
 <section class="block" id="schluss">
-  <h2><span class="num">4</span>Formulierungshilfen: Schluss</h2>
-  <div class="say">Zusammenfassend lässt sich festhalten, dass …</div>
+  <h2><span class="num">9</span>Schluss: das Fazit</h2>
+  <div class="inhalt"><b>Das gehört hinein</b><ul>
+    <li>Ein <b>zusammenfassendes Fazit</b> deiner Interpretation</li>
+    <li>Der <b>Rückbezug auf die Deutungshypothese</b>: bestätigt, verändert oder erweitert?</li>
+    <li>Bei einem Vergleich: dessen <b>wichtigste Ergebnisse</b> kurz zusammenfassen</li>
+    <li>Nur wenn die Aufgabe es verlangt: <b>persönliche Bewertung</b> oder Aktualität</li>
+  </ul></div>
+  <h3>Fazit und Hypothese</h3>
+  <div class="say">Als Fazit meiner Auseinandersetzung mit dem Gedicht ist festzuhalten, …</div>
+  <div class="say">Zusammenfassend lässt sich feststellen, dass …</div>
   <div class="say">Die eingangs formulierte Deutungshypothese hat sich bestätigt / lässt sich erweitern: …</div>
+  <div class="say">In Bezug auf den untersuchten Aspekt / das Motiv … bleibt abschließend anzumerken, …</div>
   <div class="say">Inhalt, Form und Sprache wirken zusammen, um … zu verdeutlichen.</div>
-  <div class="say">Die zentrale Aussage des Gedichts lautet somit: …</div>
-  <div class="say">Auch heute ist das Gedicht noch aktuell, weil …</div>
+  <h3>Vergleich zusammenfassen</h3>
+  <div class="say">Als Resümee des Gedichtvergleichs ist festzuhalten, dass …</div>
+  <div class="say">Wenn man beide Gedichte miteinander vergleicht, wird abschließend deutlich, …</div>
+  <div class="say">Insgesamt zeigen beide Texte zwei unterschiedliche Antworten auf …</div>
+  <h3>Eigene Meinung (nur wenn gefragt)</h3>
+  <div class="say">Mir persönlich gefällt das Gedicht sehr gut / gar nicht, da ich die Darstellung der/des … sehr … finde.</div>
+  <div class="say">Ich finde das Thema des Gedichts auch heute noch aktuell, denn …</div>
+  <div class="bsp"><span class="lbl">Aus der Musterlösung</span>
+    <p><mark>Als Fazit meiner Auseinandersetzung mit dem Gedicht bestätigt sich die Hypothese</mark>, dass das Gedicht eine starke Sehnsucht nach einer besseren Welt darstellt. Dabei werden charakteristische Merkmale der Romantik verwendet, wie die idyllisch-beeindruckenden Naturbeschreibungen, die Inszenierung der Nacht (mit Sternenhimmel und Stille) und die Einsamkeit des lyrischen Ichs (durch die soziale Isolation und das Fenster). <mark>Zudem</mark> spielen Musik und Gesang in diesem Gedicht eine tragende Rolle: Sie verbinden das lyrische Ich, die Wanderer und die Sehnsuchtsmenschen in Italien.</p>
+  </div>
+  <p class="small muted">Gut daran: Hypothese aufgegriffen, Ergebnisse gebündelt, Epoche genannt.</p>
 </section>
 
-<section class="block" id="ueber">
-  <h2><span class="num">5</span>Überleitungen und Satzverknüpfungen</h2>
-  <div class="scroll-x"><table class="table">
-    <tr><th>Funktion</th><th>Wörter</th></tr>
-    <tr><td>Reihenfolge</td><td>zunächst, anschließend, daraufhin, im weiteren Verlauf, schließlich</td></tr>
-    <tr><td>Ergänzung</td><td>zudem, außerdem, darüber hinaus, ferner, ebenso</td></tr>
-    <tr><td>Gegensatz</td><td>jedoch, dagegen, im Gegensatz dazu, während, wohingegen</td></tr>
-    <tr><td>Begründung</td><td>denn, da, weil, deshalb, somit, folglich, daher</td></tr>
-    <tr><td>Beispiel</td><td>beispielsweise, so etwa, wie … zeigt</td></tr>
-    <tr><td>Zusammenfassung</td><td>insgesamt, zusammenfassend, alles in allem, somit</td></tr>
-  </table></div>
+<section class="block" id="extra">
+  <h2><span class="num">+</span>Verknüpfungswörter und Vermeiden</h2>
+  <p>Diese Wörter verbinden Sätze und Absätze innerhalb eines Teils:</p>
+  <ul class="steps">
+    <li><b>Reihenfolge</b>zunächst, anschließend, daraufhin, im weiteren Verlauf, schließlich</li>
+    <li><b>Ergänzung</b>zudem, außerdem, darüber hinaus, ferner, ebenso</li>
+    <li><b>Gegensatz</b>jedoch, dagegen, im Gegensatz dazu, während, wohingegen</li>
+    <li><b>Begründung</b>denn, da, weil, deshalb, somit, folglich, daher</li>
+    <li><b>Beispiel</b>beispielsweise, so etwa, wie … zeigt</li>
+    <li><b>Zusammenfassung</b>insgesamt, zusammenfassend, alles in allem, somit</li>
+  </ul>
   <div class="warn"><b>Vermeiden</b>Umgangssprache („voll“, „krass“, „halt“), Ich-Meinung ohne Beleg („Ich finde …“), Vergangenheit für den Inhalt („Das lyrische Ich sagte …“ ✗ → „sagt“ ✓), „Zeile“ statt „Vers“, Autor = lyrisches Ich („Goethe sagt …“ ✗).</div>
 </section>
 
-<section class="block" id="nathan">
-  <h2><span class="num">6</span>Formulierungshilfen: Bezug zu Nathan</h2>
-  <h3>Überleitung</h3>
-  <div class="say">Die im Gedicht deutlich werdende Haltung lässt sich mit der Haltung Nathans aus Lessings Drama „Nathan der Weise“ (1779) vergleichen.</div>
-  <div class="say">Ein Blick auf Lessings „Nathan der Weise“ zeigt eine ganz andere Antwort auf die Frage nach …</div>
-  <h3>Haltungen beschreiben</h3>
-  <div class="say">Das lyrische Ich zeigt eine … Haltung, was besonders in Vers … deutlich wird.</div>
-  <div class="say">Nathan dagegen verkörpert die aufklärerische Vernunfthaltung, wie die Ringparabel (III,7) zeigt.</div>
-  <div class="say">Nathans Toleranz wird besonders deutlich, als er den Tempelherrn fragt: „Sind Christ und Jude eher Christ und Jude / Als Mensch?“ (II,5)</div>
-  <h3>Gemeinsamkeiten</h3>
-  <div class="say">Beide verbindet, dass sie …</div>
-  <div class="say">Ähnlich wie das lyrische Ich lehnt auch Nathan blinden Gehorsam gegenüber … ab.</div>
-  <div class="say">In beiden Texten zeigt sich der Wunsch nach …</div>
-  <h3>Unterschiede</h3>
-  <div class="say">Während das lyrische Ich …, setzt Nathan auf …</div>
-  <div class="say">Im Gegensatz zum lyrischen Ich, das sich von seinen Gefühlen leiten lässt, handelt Nathan besonnen und vernünftig.</div>
-  <div class="say">Der entscheidende Unterschied liegt in den Mitteln: Auflehnung auf der einen, Dialog und Vernunft auf der anderen Seite.</div>
-  <div class="say">Anders als im Gedicht wird der Mensch bei Nathan zuerst als Mensch gesehen, nicht als Angehöriger einer Religion.</div>
-  <h3>Erklären mit der Epoche</h3>
-  <div class="say">Dieser Unterschied lässt sich durch die Epochen erklären: Das Gedicht gehört zum …, Nathan zur Aufklärung.</div>
-  <div class="say">Damit ist das lyrische Ich ein typischer Vertreter des …, Nathan dagegen eine Idealfigur der Aufklärung.</div>
-  <h3>Fazit und Urteil</h3>
-  <div class="say">Insgesamt zeigen beide Texte zwei unterschiedliche Antworten auf …</div>
-  <div class="say">Meiner Ansicht nach überzeugt Nathans Haltung mehr, weil …</div>
-  <div class="say">Beide Haltungen haben ihre Berechtigung: Das lyrische Ich zeigt …, Nathan dagegen …</div>
-</section>
-
-<p class="foot">Study Hub · Deutsch 11.1 · Lyrik · Formulierungshilfen</p>
+<p class="foot">Study Hub · Deutsch 11.1 · Lyrik · Formulierungshilfen · Satzbausteine nach „Lyrische Texte untersuchen – Eine Gedichtinterpretation schreiben“ (S. 92–105)</p>
 </div>
 </body>
 </html>
