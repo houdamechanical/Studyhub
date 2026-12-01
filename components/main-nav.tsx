@@ -1,6 +1,6 @@
 "use client";
 
-import { BookOpen, CalendarCheck, HeartHandshake, House, Plus, Settings, Sparkles, Trophy, Users, X, type LucideIcon } from "lucide-react";
+import { BookOpen, CalendarCheck, Clock, HeartHandshake, House, Plus, Settings, Sparkles, Trophy, Users, X, type LucideIcon } from "lucide-react";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -32,6 +32,7 @@ export const NAV_ITEMS: NavItem[] = [
   { href: "/communities", label: "communities", icon: Users, match: ["/communities"] },
   { href: "/friends", label: "friends", icon: HeartHandshake, match: ["/friends", "/profile"] },
   { href: "/grades", label: "exams", icon: CalendarCheck, match: ["/grades", "/exams"] },
+  { href: "/stundenplan", label: "timetable", icon: Clock, match: ["/stundenplan"] },
   { href: "/settings", label: "settings", icon: Settings, match: ["/settings", "/admin"] },
 ];
 
@@ -200,7 +201,7 @@ function MoreSheet({ onClose }: { onClose: () => void }) {
           </Link>
         </div>
         <Eyebrow className="mt-6">{t.goTo}</Eyebrow>
-        <GoToGrid only={["league", "groups", "grades"]} onPick={onClose} />
+        <GoToGrid only={["timetable", "league", "groups", "grades"]} onPick={onClose} className="grid-cols-2" />
       </div>
     </div>
   );
@@ -227,7 +228,7 @@ export function TopNav() {
       >
         <Link href="/home" className="press flex items-center gap-2.5 pe-2 font-display text-lg font-semibold">
           <LogoMark />
-          <span className="hidden lg:inline">Study Hub</span>
+          <span className="hidden whitespace-nowrap xl:inline">Study Hub</span>
         </Link>
         <ul className="mx-auto flex items-center gap-0.5">
           {links.map((item) => {
@@ -238,13 +239,15 @@ export function TopNav() {
                 <Link
                   href={item.href}
                   aria-current={active ? "page" : undefined}
+                  aria-label={dict.nav[item.label]}
+                  title={dict.nav[item.label]}
                   className={cn(
                     "press flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-semibold transition-colors",
                     active ? "bg-primary text-primary-foreground shadow-card" : "text-muted-foreground hover:bg-secondary hover:text-foreground",
                   )}
                 >
                   <Icon size={17} strokeWidth={2.1} className="shrink-0" />
-                  <span className="hidden min-[900px]:inline">{dict.nav[item.label]}</span>
+                  <span className={cn("hidden whitespace-nowrap xl:inline", active && "min-[900px]:inline")}>{dict.nav[item.label]}</span>
                 </Link>
               </li>
             );
