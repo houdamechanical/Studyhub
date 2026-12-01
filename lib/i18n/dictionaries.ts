@@ -6,6 +6,7 @@ const en = {
     tagline: "Your study pages, exams and grades in one place.",
   },
   nav: {
+    timetable: "Timetable",
     myClass: "Class",
     communities: "Groups",
     friends: "Friends",
@@ -424,6 +425,13 @@ const en = {
       friend: ["Team player", "Add a friend"],
     },
   },
+  timetable: {
+    title: "Timetable",
+    subtitle: "Class {c} · only your courses",
+    noClass: "Pick your class first (Settings → Profile) to see your timetable.",
+    room: "Room",
+    days: ["Sun", "Mon", "Tue", "Wed", "Thu"],
+  },
   news: {
     title: "What's new",
     subtitle: "New pages, tests and features in Study Hub.",
@@ -651,6 +659,7 @@ const de: Dictionary = {
     tagline: "Deine Lernseiten, Klausuren und Noten an einem Ort.",
   },
   nav: {
+    timetable: "Stundenplan",
     myClass: "Klasse",
     communities: "Gruppen",
     friends: "Freunde",
@@ -1069,6 +1078,13 @@ const de: Dictionary = {
       friend: ["Teamplayer", "Einen Freund hinzufügen"],
     },
   },
+  timetable: {
+    title: "Stundenplan",
+    subtitle: "Klasse {c} · nur deine Kurse",
+    noClass: "Wähle zuerst deine Klasse, um deinen Stundenplan zu sehen.",
+    room: "Raum",
+    days: ["So", "Mo", "Di", "Mi", "Do"],
+  },
   news: {
     title: "Neu",
     subtitle: "Neue Seiten, Tests und Funktionen in Study Hub.",
@@ -1294,6 +1310,7 @@ const ar: Dictionary = {
     tagline: "صفحات الدراسة والامتحانات والدرجات في مكان واحد.",
   },
   nav: {
+    timetable: "الجدول",
     myClass: "صفي",
     communities: "المجموعات",
     friends: "الأصدقاء",
@@ -1711,6 +1728,13 @@ const ar: Dictionary = {
       xp500: ["500 نقطة", "اجمع 500 نقطة"],
       friend: ["روح الفريق", "أضف صديقًا"],
     },
+  },
+  timetable: {
+    title: "الجدول الدراسي",
+    subtitle: "صف {c} · موادك فقط",
+    noClass: "اختر صفك أولاً لترى جدولك.",
+    room: "غرفة",
+    days: ["الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس"],
   },
   news: {
     title: "الجديد",

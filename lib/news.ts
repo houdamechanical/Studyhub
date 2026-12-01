@@ -20,6 +20,18 @@ export type NewsItem = {
 
 export const NEWS: NewsItem[] = [
   {
+    id: "2026-12-stundenplan",
+    date: "2026-12-09",
+    art: "home",
+    href: "/stundenplan",
+    title: { de: "Dein Stundenplan", en: "Your timetable", ar: "جدولك الدراسي" },
+    text: {
+      de: "Der Stundenplan deiner Klasse – mit nur deinen Kursen. Am Handy unter „Mehr“, am iPad oben in der Leiste.",
+      en: "Your class's timetable, showing only your courses. On the phone under “More”, on iPad in the top bar.",
+      ar: "جدول صفك، مع موادك فقط. على الهاتف في «المزيد»، وعلى الآيباد في الشريط العلوي.",
+    },
+  },
+  {
     id: "2026-12-formulierungshilfen-teil-fuer-teil",
     date: "2026-12-11",
     art: "deutsch",
