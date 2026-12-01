@@ -19,8 +19,13 @@ export default function TimetablePage() {
   useEffect(() => setDay(todayIndex()), []);
 
   return (
-    <div className="mx-auto w-full max-w-5xl px-4 pb-12 pt-6 sm:pt-8">
-      <PageHero title={t.title} subtitle={schoolClass ? fill(t.subtitle, { c: schoolClass }) : undefined} />
+    <div className="mx-auto w-full max-w-5xl px-4 pb-6 pt-3 sm:pt-8 md:pb-12">
+      <PageHero className="hidden md:block" title={t.title} subtitle={schoolClass ? fill(t.subtitle, { c: schoolClass }) : undefined} />
+      {/* Phones: a one-line header so the whole day fits on screen. */}
+      <div className="flex items-baseline justify-between gap-3 md:hidden">
+        <h1 className="font-display text-2xl font-semibold">{t.title}</h1>
+        {schoolClass && <span className="label-mono shrink-0 rounded-full border px-2.5 py-1">{schoolClass}</span>}
+      </div>
       {!lessons ? (
         <p className="mt-8 rounded-xl border border-dashed px-4 py-10 text-center text-muted-foreground">{t.noClass}</p>
       ) : (
@@ -47,8 +52,8 @@ function DayView({ lessons, day, setDay }: { lessons: Lesson[]; day: number; set
   const today = todayIndex();
   const list = lessons.filter((l) => l.day === DAYS[day]).sort((a, b) => a.from - b.from);
   return (
-    <div className="mt-6 md:hidden">
-      <div className="grid grid-cols-5 gap-1.5 rounded-2xl border bg-card p-1.5" role="tablist" aria-label={t.title}>
+    <div className="mt-3 md:hidden">
+      <div className="grid grid-cols-5 gap-1 rounded-2xl border bg-card p-1" role="tablist" aria-label={t.title}>
         {DAYS.map((d, i) => (
           <button
             key={d}
@@ -57,7 +62,7 @@ function DayView({ lessons, day, setDay }: { lessons: Lesson[]; day: number; set
             aria-selected={day === i}
             onClick={() => setDay(i)}
             className={cn(
-              "press relative h-11 rounded-xl text-sm font-semibold transition-colors",
+              "press relative h-9 rounded-xl text-sm font-semibold transition-colors",
               day === i ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground",
             )}
           >
@@ -66,22 +71,19 @@ function DayView({ lessons, day, setDay }: { lessons: Lesson[]; day: number; set
           </button>
         ))}
       </div>
-      <ol className="mt-4 flex flex-col gap-2.5">
+      <ol className="mt-3 flex flex-col gap-1.5">
         {list.map((l) => (
-          <li key={`${l.day}-${l.from}`} className="tile flex gap-3 rounded-2xl p-3.5">
-            <div className="w-14 shrink-0 text-sm tabular-nums">
+          <li key={`${l.day}-${l.from}`} className="tile flex items-center gap-3 rounded-xl px-3 py-2">
+            <div className="w-[3.25rem] shrink-0 text-xs leading-tight tabular-nums">
               <p className="font-semibold">{PERIODS[l.from - 1][0]}</p>
               <p className="text-muted-foreground">{PERIODS[l.to - 1][1]}</p>
-              <p className="label-mono mt-1 text-[0.7rem]">{l.from === l.to ? `${l.from}.` : `${l.from}.–${l.to}.`}</p>
             </div>
-            <ul className="flex min-w-0 flex-1 flex-col gap-2">
+            <ul className="flex min-w-0 flex-1 flex-col gap-1">
               {l.courses.map((c) => (
-                <li key={c.code + c.teacher} className="flex items-center gap-2.5 border-s-[3px] ps-2.5" style={{ borderColor: tint(c) }}>
-                  <span className="min-w-0 flex-1">
-                    <span className="block truncate font-semibold">{label(c)}</span>
-                    <span className="block text-sm text-muted-foreground">
-                      {c.teacher} · {t.room} {c.room}
-                    </span>
+                <li key={c.code + c.teacher} className="flex min-w-0 items-baseline gap-2 border-s-[3px] ps-2 leading-tight" style={{ borderColor: tint(c) }}>
+                  <span className="truncate font-semibold">{label(c)}</span>
+                  <span className="ms-auto shrink-0 text-xs text-muted-foreground">
+                    {c.teacher} · {c.room}
                   </span>
                 </li>
               ))}
