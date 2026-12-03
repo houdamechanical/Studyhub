@@ -23,11 +23,11 @@ export const NEWS: NewsItem[] = [
     id: "2026-12-desmos-notebooks",
     date: "2026-12-13",
     art: "math",
-    title: { de: "Desmos-Notebooks zur Wiederholung", en: "Desmos review notebooks", ar: "دفاتر Desmos للمراجعة" },
+    title: { de: "Wiederholung: Extremwert- und Steckbriefaufgaben", en: "Review: optimisation and Steckbrief tasks", ar: "مراجعة: مسائل القيم القصوى وإيجاد الدالة" },
     text: {
-      de: "Neu in Mathe: zwei Desmos-Notebooks zur Wiederholung – Extremwertaufgaben und Steckbriefaufgaben. Ein Tipp öffnet sie direkt in Desmos.",
-      en: "New in Maths: two Desmos notebooks for review – optimisation problems and Steckbrief tasks. One tap opens them in Desmos.",
-      ar: "جديد في الرياضيات: دفتران من Desmos للمراجعة – مسائل القيم القصوى ومسائل إيجاد الدالة. بضغطة واحدة يفتحان في Desmos.",
+      de: "Neu in Mathe: zwei Wiederholungsseiten – Extremwertaufgaben und Steckbriefaufgaben – mit Schreibweise, Beispiel aus dem Unterricht und Schiebereglern zum Ausprobieren.",
+      en: "New in Maths: two review pages – optimisation problems and Steckbrief tasks – with notation, a worked example from class and sliders to try things out.",
+      ar: "جديد في الرياضيات: صفحتا مراجعة – مسائل القيم القصوى ومسائل إيجاد الدالة – مع طريقة الكتابة ومثال من الحصة وأشرطة تمرير للتجربة.",
     },
   },
   {
