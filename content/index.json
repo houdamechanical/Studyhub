@@ -438,5 +438,33 @@
       "Abitur"
     ],
     "file": "englisch/11.1/mediation-mission.html"
+  },
+  {
+    "id": "mathe-desmos-extremwertaufgaben",
+    "title": "Extremwertaufgaben – Wiederholung (Desmos)",
+    "subject": "math",
+    "semester": "11.1",
+    "topic": "Extremalprobleme",
+    "kind": "interactive",
+    "tags": [
+      "Desmos",
+      "Wiederholung",
+      "Notebook"
+    ],
+    "file": "math/11.1/desmos-extremwertaufgaben.html"
+  },
+  {
+    "id": "mathe-desmos-steckbriefaufgaben",
+    "title": "Steckbriefaufgaben – Wiederholung (Desmos)",
+    "subject": "math",
+    "semester": "11.1",
+    "topic": "Funktionsgleichungen gesucht (Rekonstruktion)",
+    "kind": "interactive",
+    "tags": [
+      "Desmos",
+      "Wiederholung",
+      "Notebook"
+    ],
+    "file": "math/11.1/desmos-steckbriefaufgaben.html"
   }
 ]

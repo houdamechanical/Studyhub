@@ -20,6 +20,17 @@ export type NewsItem = {
 
 export const NEWS: NewsItem[] = [
   {
+    id: "2026-12-desmos-notebooks",
+    date: "2026-12-13",
+    art: "math",
+    title: { de: "Desmos-Notebooks zur Wiederholung", en: "Desmos review notebooks", ar: "دفاتر Desmos للمراجعة" },
+    text: {
+      de: "Neu in Mathe: zwei Desmos-Notebooks zur Wiederholung – Extremwertaufgaben und Steckbriefaufgaben. Ein Tipp öffnet sie direkt in Desmos.",
+      en: "New in Maths: two Desmos notebooks for review – optimisation problems and Steckbrief tasks. One tap opens them in Desmos.",
+      ar: "جديد في الرياضيات: دفتران من Desmos للمراجعة – مسائل القيم القصوى ومسائل إيجاد الدالة. بضغطة واحدة يفتحان في Desmos.",
+    },
+  },
+  {
     id: "2026-12-stundenplan",
     date: "2026-12-09",
     art: "home",
