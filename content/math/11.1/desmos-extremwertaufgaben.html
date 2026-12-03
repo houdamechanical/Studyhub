@@ -3,28 +3,209 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Extremwertaufgaben – Wiederholung (Desmos)</title>
+<title>Extremwertaufgaben – Wiederholung</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../_shared/katex/katex.min.css">
 <link rel="stylesheet" href="../../_shared/math.css">
+<script defer src="../../_shared/katex/katex.min.js"></script>
+<script defer src="../../_shared/katex/contrib/auto-render.min.js"></script>
 <script defer src="../../_shared/math.js"></script>
 <style>
-  .open { display: inline-flex; align-items: center; gap: 10px; margin: 6px 0 4px; padding: 14px 22px; font-size: 1.02rem; text-decoration: none; }
+  .abk { display: grid; grid-template-columns: auto 1fr; gap: 8px 14px; margin: 10px 0; }
+  .abk > b { color: var(--math); white-space: nowrap; }
+  .lab .tri { fill: color-mix(in srgb, var(--blue) 22%, transparent); stroke: var(--blue); stroke-width: 2; }
+  .lab .curve2 { fill: none; stroke: var(--green); stroke-width: 3; }
+  .lab .ptb { fill: var(--blue); }
+  .lab .lblb { fill: var(--text); font: 600 13px Inter, sans-serif; }
+  .lab label { display: flex; justify-content: space-between; font-weight: 600; margin-top: 8px; }
+  .lab label output { font-variant-numeric: tabular-nums; color: var(--math); }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .pair figure { margin: 0; }
+  .pair figcaption { font-size: .85rem; color: var(--text2); font-style: italic; margin-bottom: 4px; }
+  @media (max-width: 680px) { .pair { grid-template-columns: 1fr; } }
+  .live { display: grid; grid-template-columns: 1fr auto; gap: 6px 14px; align-items: center; margin-top: 12px; }
+  .live b { font-variant-numeric: tabular-nums; text-align: end; }
+  .live .ok { color: var(--green); }
+  .gbox .eqs > span { white-space: nowrap; }
 </style>
 </head>
-<body class="math" data-kompakt="off">
+<body class="math">
 <div class="wrap">
+
 <header class="hero">
   <span class="eyebrow"><span class="dot"></span>Mathe · 11.1 · Extremalprobleme</span>
-  <h1>Extremwert&shy;aufgaben: Wiederholung in <em>Desmos</em></h1>
-  <p class="lead">Ein Desmos-Notebook zur Wiederholung der Extremwertaufgaben.</p>
+  <h1>Extremwert&shy;aufgaben <em>Wiederholung</em></h1>
+  <p class="lead"><b>Ziel:</b> Eine Größe (z.&nbsp;B. Fläche oder Volumen) soll möglichst groß (Maximum) oder möglichst klein (Minimum) werden.</p>
+  <nav class="toc" aria-label="Inhalt">
+    <a href="#schreibweise"><b>1</b> Schreibweise</a>
+    <a href="#vorgehen"><b>2</b> Vorgehen</a>
+    <a href="#beispiel"><b>3</b> Beispiel</a>
+    <a href="#ausprobieren"><b>4</b> Selbst ausprobieren</a>
+  </nav>
 </header>
-<section class="block">
-  <a class="btn primary open" href="https://www.desmos.com/notebook/f7yuedhlfv/view" target="_blank" rel="noopener">In Desmos öffnen ↗</a>
-  <p class="small muted">Öffnet sich in einem neuen Tab.</p>
-  <div class="tip"><b>Passend dazu</b>Die Erklärung „Extremalprobleme“ und die Schulaufgabe zum selben Thema.</div>
+
+<section class="block" id="schreibweise">
+  <h2><span class="num">1</span>Schreibweise</h2>
+  <p><i>So wird die Lösung aufgeschrieben:</i></p>
+  <div class="abk">
+    <b>HB</b><span>Hauptbedingung: Formel für die Größe, die extremal werden soll. Meist mit 2 Variablen, z.&nbsp;B. \(A(g,h)\).</span>
+    <b>NB</b><span>Nebenbedingung: Zusammenhang zwischen den Variablen (aus Skizze oder Funktion).</span>
+    <b>⇝ HB</b><span>NB in die HB einsetzen.</span>
+    <b>ZF</b><span>Zielfunktion: hat nur noch eine Variable, z.&nbsp;B. \(A(x)\).</span>
+    <b>𝔻</b><span>Definitionsbereich: sinnvolle x-Werte, z.&nbsp;B. \(\mathbb{D} = [0;\,2]\).</span>
+    <b>notw. Bed.</b><span>notwendige Bedingung: \(A'(x)=0\)</span>
+    <b>hinr. Bed.</b><span>hinreichende Bedingung: \(A''(x)\ne 0\)</span>
+    <b>HP / TP</b><span>\(A''(x)&lt;0 \Rightarrow\) HP (Maximum); \(A''(x)&gt;0 \Rightarrow\) TP (Minimum)</span>
+    <b>↯</b><span>Widerspruch, z.&nbsp;B. \(A''(0)=0\) ↯ kein EP</span>
+    <b>| …</b><span>Rechenschritt rechts hinter einen Strich schreiben, z.&nbsp;B. | ausklammern, | pq</span>
+    <b>LE, FE, VE</b><span>Einheiten: Längen-, Flächen-, Volumeneinheiten</span>
+  </div>
 </section>
-<p class="foot">Study Hub · Mathe 11.1 · Extremalprobleme · Desmos-Notebook</p>
+
+<section class="block" id="vorgehen">
+  <h2><span class="num">2</span>Vorgehen</h2>
+  <ul class="steps">
+    <li><b>Skizze</b>Skizze zeichnen, Variablen benennen.</li>
+    <li><b>HB</b>Hauptbedingung aufstellen.</li>
+    <li><b>NB</b>Nebenbedingung aufstellen.</li>
+    <li><b>NB ⇝ HB</b>Zielfunktion (ZF) aufstellen und vereinfachen. 𝔻 angeben.</li>
+    <li><b>Ableiten</b>1. und 2. Ableitung der ZF bilden.</li>
+    <li><b>notw. Bed.</b>\(A'(x)=0\) lösen.</li>
+    <li><b>hinr. Bed.</b>Lösungen in \(A''(x)\) einsetzen ⇒ HP oder TP.</li>
+    <li><b>Ergebnis</b>Gesuchte Werte berechnen. Antwortsatz mit Einheit.</li>
+  </ul>
+</section>
+
+<section class="block" id="beispiel">
+  <h2><span class="num">3</span>Beispiel aus dem Unterricht</h2>
+  <div class="beispiel"><span class="tag">Aufgabe</span>Gegeben ist \(p(x)=-x^4+2x^3\). Ein rechtwinkliges Dreieck hat die Ecken \((x\,|\,0)\), \((2\,|\,0)\) und \((x\,|\,p(x))\) auf dem Graphen. Für welches \(x\) ist der Flächeninhalt maximal?</div>
+  <div class="lab"><svg id="g0" viewBox="0 0 640 300" role="img" aria-label="Graph von p mit dem Dreieck"></svg></div>
+
+  <p class="loesung-head">Lösung</p>
+  <div class="gbox"><div class="eqs">
+    <span class="l"><b>HB</b></span><span>\(A_{max}(g,h)=\dfrac{g\cdot h}{2}\)</span><span class="t"></span>
+    <span class="l"><b>NB</b></span><span>\(g=2-x\)</span><span class="t"></span>
+    <span class="l"></span><span>\(h=-x^4+2x^3\)</span><span class="t">| ⇝ HB</span>
+    <span class="l"><b>ZF</b></span><span>\(A(x)=\tfrac{1}{2}(2-x)(-x^4+2x^3)\)</span><span class="t">| ausmultiplizieren</span>
+    <span class="l"></span><span>\(=\tfrac{1}{2}x^5-2x^4+2x^3\)</span><span class="t"></span>
+    <span class="l"><b>𝔻</b></span><span>\(\mathbb{D}=[0;\,2]\)</span><span class="t"></span>
+    <span class="l"></span><span>\(A'(x)=\tfrac{5}{2}x^4-8x^3+6x^2\)</span><span class="t"></span>
+    <span class="l"></span><span>\(A''(x)=10x^3-24x^2+12x\)</span><span class="t"></span>
+  </div></div>
+  <div class="gbox"><div class="eqs">
+    <span class="l"><b>notw. Bed.</b></span><span>\(A'(x)=0\)</span><span class="t"></span>
+    <span class="l"></span><span>\(0=\tfrac{5}{2}x^4-8x^3+6x^2\)</span><span class="t">| ausklammern</span>
+    <span class="l"></span><span>\(0=x^2\left(\tfrac{5}{2}x^2-8x+6\right)\)</span><span class="t"></span>
+    <span class="l"></span><span>\(\Rightarrow x_{1,2}=0\)</span><span class="t"></span>
+    <span class="l"></span><span>\(0=\tfrac{5}{2}x^2-8x+6\)</span><span class="t">| : 2,5</span>
+    <span class="l"></span><span>\(0=x^2-\tfrac{16}{5}x+\tfrac{12}{5}\)</span><span class="t">| pq-Formel</span>
+    <span class="l"></span><span>\(x_{3,4}=\tfrac{8}{5}\pm\sqrt{\left(\tfrac{8}{5}\right)^2-\tfrac{12}{5}}=\tfrac{8}{5}\pm\tfrac{2}{5}\)</span><span class="t"></span>
+    <span class="l"></span><span>\(\Rightarrow x_3=2 \quad x_4=1{,}2\)</span><span class="t"></span>
+  </div></div>
+  <div class="gbox"><div class="eqs">
+    <span class="l"><b>hinr. Bed.</b></span><span>\(A''(x)\ne 0\)</span><span class="t"></span>
+    <span class="l"></span><span>\(A''(0)=0\) ↯ kein EP</span><span class="t"></span>
+    <span class="l"></span><span>\(A''(1{,}2)=-2{,}88&lt;0 \Rightarrow\) <b>HP</b></span><span class="t"><b>← Maximum! (einrahmen)</b></span>
+    <span class="l"></span><span>\(A''(2)=8&gt;0 \Rightarrow\) TP</span><span class="t"></span>
+  </div></div>
+  <div class="gbox"><div class="eqs">
+    <span class="l"><b>Ergebnis</b></span><span>\(g=2-1{,}2=0{,}8\) LE</span><span class="t"></span>
+    <span class="l"></span><span>\(h=p(1{,}2)\approx 1{,}38\) LE</span><span class="t"></span>
+    <span class="l"></span><span>\(A(1{,}2)\approx 0{,}55\) FE</span><span class="t"></span>
+  </div></div>
+  <div class="result"><b>Antwort:</b> Für \(x = 1{,}2\) ist der Flächeninhalt maximal. Er beträgt ca. 0,55 FE.</div>
+</section>
+
+<section class="block" id="ausprobieren">
+  <h2><span class="num">4</span>Selbst ausprobieren</h2>
+  <p>\(k\) ist die Nullstelle von \(p\) (im Beispiel \(k = 2\)). \(u\) ist die x-Stelle der Dreiecksecke. Bewege die Schieberegler!</p>
+  <div class="lab">
+    <label for="sk">\(k\) <output id="ok"></output></label>
+    <input id="sk" type="range" min="1" max="2.2" step="0.1" value="2">
+    <label for="su">\(u\) <output id="ou"></output></label>
+    <input id="su" type="range" min="0" max="2.2" step="0.05" value="0.6">
+    <p class="small"><b>Funktion:</b> \(p(x)=-x^4+kx^3\) · <b>ZF</b> (NB schon in HB eingesetzt): \(A(x)=\tfrac{1}{2}(k-x)\,p(x)\)</p>
+    <div class="pair">
+      <figure><figcaption>Graph von p mit Dreieck</figcaption><svg id="g7" viewBox="0 0 320 300" role="img" aria-label="Graph von p mit Dreieck"></svg></figure>
+      <figure><figcaption>Graph der Zielfunktion A</figcaption><svg id="g8" viewBox="0 0 320 300" role="img" aria-label="Graph der Zielfunktion A"></svg></figure>
+    </div>
+    <p style="margin-top:12px"><b>Die Schritte live</b> – bei welchem \(u\) ist \(A'(u)=0\)?</p>
+    <div class="live">
+      <span>Fläche: \(A(u)\)</span><b id="vA"></b>
+      <span>notw. Bed.: \(A'(u)=0\)?</span><b id="vA1"></b>
+      <span>hinr. Bed.: \(A''(u)&lt;0 \Rightarrow\) HP</span><b id="vA2"></b>
+      <span>Kontrolle: Hier liegt das Maximum \(x_{HP}=\tfrac{3}{5}k\)</span><b id="vX"></b>
+    </div>
+  </div>
+  <div class="tip"><b>Tipp</b>Ändere \(k\) und finde das neue Maximum mit dem Schieberegler \(u\).</div>
+</section>
+
+<p class="foot">Study Hub · Mathe 11.1 · Extremalprobleme · nach dem Desmos-Notebook „Extremwertaufgaben – Wiederholung“</p>
 </div>
+
+<script>
+(function () {
+  function plot(svg, v) {
+    var W = +svg.viewBox.baseVal.width, H = +svg.viewBox.baseVal.height, P = 26;
+    var X = function (x) { return P + (x - v.xmin) / (v.xmax - v.xmin) * (W - 2 * P); };
+    var Y = function (y) { return P + (1 - (y - v.ymin) / (v.ymax - v.ymin)) * (H - 2 * P); };
+    var s = "";
+    s += '<line class="axis" x1="' + X(v.xmin) + '" x2="' + X(v.xmax) + '" y1="' + Y(0) + '" y2="' + Y(0) + '"/>';
+    s += '<line class="axis" x1="' + X(0) + '" x2="' + X(0) + '" y1="' + Y(v.ymin) + '" y2="' + Y(v.ymax) + '"/>';
+    for (var t = Math.ceil(v.xmin / v.dx) * v.dx; t <= v.xmax; t += v.dx) if (Math.abs(t) > 1e-9) s += '<text class="lbl" x="' + (X(t) - 6) + '" y="' + (Y(0) + 15) + '">' + String(+t.toFixed(2)).replace(".", ",") + '</text>';
+    for (t = Math.ceil(v.ymin / v.dy) * v.dy; t <= v.ymax; t += v.dy) if (Math.abs(t) > 1e-9) s += '<text class="lbl" x="' + (X(0) + 5) + '" y="' + (Y(t) + 4) + '">' + String(+t.toFixed(2)).replace(".", ",") + '</text>';
+    return {
+      fn: function (f, cls, a, b) {
+        a = a === undefined ? v.xmin : a; b = b === undefined ? v.xmax : b;
+        var d = "", n = 240, pen = false;
+        for (var i = 0; i <= n; i++) {
+          var x = a + (b - a) * i / n, y = f(x);
+          if (!isFinite(y) || y < v.ymin - 5 * (v.ymax - v.ymin) || y > v.ymax + 5 * (v.ymax - v.ymin)) { pen = false; continue; }
+          d += (pen ? "L" : "M") + X(x).toFixed(1) + " " + Y(y).toFixed(1); pen = true;
+        }
+        s += '<path class="' + cls + '" d="' + d + '"/>';
+      },
+      poly: function (pts, cls) { s += '<polygon class="' + cls + '" points="' + pts.map(function (p) { return X(p[0]).toFixed(1) + "," + Y(p[1]).toFixed(1); }).join(" ") + '"/>'; },
+      pt: function (x, y, cls, label) { s += '<circle class="' + cls + '" r="5" cx="' + X(x) + '" cy="' + Y(y) + '"/>'; if (label) s += '<text class="lblb" x="' + (X(x) + 8) + '" y="' + (Y(y) - 8) + '">' + label + '</text>'; },
+      text: function (x, y, label) { s += '<text class="lblb" x="' + X(x) + '" y="' + Y(y) + '">' + label + '</text>'; },
+      draw: function () { svg.innerHTML = s; }
+    };
+  }
+  var fmt = function (v, n) { return (Math.abs(v) < 5e-10 ? 0 : v).toFixed(n).replace(".", ",").replace("-", "−"); };
+
+  // Beispiel
+  var g = plot(document.getElementById("g0"), { xmin: -1.2, xmax: 3.2, ymin: -0.2, ymax: 1.7, dx: 1, dy: 0.5 });
+  var p0 = function (x) { return -Math.pow(x, 4) + 2 * Math.pow(x, 3); };
+  g.poly([[1.2, 0], [2, 0], [1.2, p0(1.2)]], "tri");
+  g.fn(p0, "curve");
+  g.text(1.55, 0.06, "g"); g.text(1.05, 0.69, "h");
+  g.pt(1.2, p0(1.2), "ptb", "(x | p(x))");
+  g.draw();
+
+  // Selbst ausprobieren
+  var sk = document.getElementById("sk"), su = document.getElementById("su");
+  function update() {
+    var k = +sk.value, u = +su.value;
+    var p = function (x) { return -Math.pow(x, 4) + k * Math.pow(x, 3); };
+    var A = function (x) { return 0.5 * (k - x) * p(x); };
+    var A1 = function (x) { return 0.5 * x * x * (k - x) * (3 * k - 5 * x); };
+    var A2 = function (x) { return 10 * x * x * x - 12 * k * x * x + 3 * k * k * x; };
+    document.getElementById("ok").textContent = fmt(k, 1);
+    document.getElementById("ou").textContent = fmt(u, 2);
+    var a = plot(document.getElementById("g7"), { xmin: -0.3, xmax: 2.7, ymin: -0.4, ymax: 2.6, dx: 1, dy: 1 });
+    a.poly([[u, 0], [k, 0], [u, p(u)]], "tri"); a.fn(p, "curve"); a.pt(u, p(u), "ptb"); a.draw();
+    var b = plot(document.getElementById("g8"), { xmin: -0.2, xmax: 2.4, ymin: -0.3, ymax: 2.3, dx: 1, dy: 1 });
+    b.fn(A, "curve2", 0, k); if (u <= k) b.pt(u, A(u), "ptb", "A(u)"); b.draw();
+    var a1 = A1(u), a2 = A2(u);
+    document.getElementById("vA").textContent = fmt(A(u), 4);
+    var e1 = document.getElementById("vA1"); e1.textContent = fmt(a1, 4) + (Math.abs(a1) < 0.005 ? " ✓" : ""); e1.className = Math.abs(a1) < 0.005 ? "ok" : "";
+    var e2 = document.getElementById("vA2"); e2.textContent = fmt(a2, 4) + (a2 < 0 ? " ⇒ HP" : ""); e2.className = a2 < 0 && Math.abs(a1) < 0.005 ? "ok" : "";
+    document.getElementById("vX").textContent = "x = " + fmt(0.6 * k, 2);
+  }
+  sk.addEventListener("input", update); su.addEventListener("input", update);
+  update();
+})();
+</script>
 </body>
 </html>
