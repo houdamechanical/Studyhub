@@ -3,28 +3,277 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Steckbriefaufgaben – Wiederholung (Desmos)</title>
+<title>Steckbriefaufgaben – Wiederholung</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../_shared/katex/katex.min.css">
 <link rel="stylesheet" href="../../_shared/math.css">
+<script defer src="../../_shared/katex/katex.min.js"></script>
+<script defer src="../../_shared/katex/contrib/auto-render.min.js"></script>
 <script defer src="../../_shared/math.js"></script>
 <style>
-  .open { display: inline-flex; align-items: center; gap: 10px; margin: 6px 0 4px; padding: 14px 22px; font-size: 1.02rem; text-decoration: none; }
+  .abk { display: grid; grid-template-columns: auto 1fr; gap: 8px 14px; margin: 10px 0; }
+  .abk > b { color: var(--math); white-space: nowrap; }
+  .uebers { display: grid; grid-template-columns: 1fr auto; gap: 0; margin: 12px 0; border: 1px solid var(--border); border-radius: 14px; overflow: hidden; background: var(--card); }
+  .uebers > * { padding: 9px 14px; border-top: 1px solid var(--border); }
+  .uebers > .h { font: 700 .72rem/1.4 Inter, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--text2); background: var(--raised); border-top: 0; }
+  .uebers > .m { white-space: nowrap; }
+  .boxed { display: inline-block; border: 2px solid var(--green); border-radius: 4px; padding: 0 6px; font-weight: 700; }
+  .lab .dash { fill: none; stroke: var(--blue); stroke-width: 2; stroke-dasharray: 6 5; }
+  .lab .ptb { fill: var(--blue); }
+  .lab .ptg { fill: var(--green); }
+  .lab .lblb { fill: var(--text); font: 600 13px Inter, sans-serif; }
+  .lab label { display: flex; justify-content: space-between; font-weight: 600; margin-top: 8px; }
+  .lab label output { font-variant-numeric: tabular-nums; color: var(--math); }
+  .sl { display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; }
+  @media (max-width: 560px) { .sl { grid-template-columns: 1fr; } }
+  .live { display: grid; grid-template-columns: 1fr auto; gap: 6px 14px; align-items: center; margin-top: 12px; }
+  .live b { font-variant-numeric: tabular-nums; text-align: end; }
+  .live .ok { color: var(--green); }
+  .coef { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 12px; }
+  .coef div { background: var(--raised); border-radius: 12px; padding: 8px 10px; text-align: center; }
+  .coef small { display: block; color: var(--text2); }
+  .coef b { font-variant-numeric: tabular-nums; }
+  .done { display: none; margin-top: 10px; }
+  .done.on { display: block; }
+  .gbox .eqs > span { white-space: nowrap; }
 </style>
 </head>
-<body class="math" data-kompakt="off">
+<body class="math">
 <div class="wrap">
+
 <header class="hero">
-  <span class="eyebrow"><span class="dot"></span>Mathe · 11.1 · Funktionsgleichungen gesucht (Rekonstruktion)</span>
-  <h1>Steckbrief&shy;aufgaben: Wiederholung in <em>Desmos</em></h1>
-  <p class="lead">Ein Desmos-Notebook zur Wiederholung der Steckbriefaufgaben (Funktionsgleichungen gesucht).</p>
+  <span class="eyebrow"><span class="dot"></span>Mathe · 11.1 · Funktionsgleichungen gesucht</span>
+  <h1>Steckbrief&shy;aufgaben <em>Wiederholung</em></h1>
+  <p class="lead"><b>Ziel:</b> Aus Eigenschaften eines Graphen (dem „Steckbrief“) die Funktionsgleichung bestimmen.</p>
+  <nav class="toc" aria-label="Inhalt">
+    <a href="#schreibweise"><b>1</b> Schreibweise</a>
+    <a href="#uebersetzung"><b>2</b> Eigenschaft → Bedingung</a>
+    <a href="#vorgehen"><b>3</b> Vorgehen</a>
+    <a href="#beispiel"><b>4</b> Beispiel</a>
+    <a href="#ausprobieren"><b>5</b> Selbst ausprobieren</a>
+  </nav>
 </header>
-<section class="block">
-  <a class="btn primary open" href="https://www.desmos.com/notebook/oqlvlk7pgt/view" target="_blank" rel="noopener">In Desmos öffnen ↗</a>
-  <p class="small muted">Öffnet sich in einem neuen Tab.</p>
-  <div class="tip"><b>Passend dazu</b>Die Erklärung „Funktionsgleichungen gesucht“, die Schulaufgabe und Klapptest 32.</div>
+
+<section class="block" id="schreibweise">
+  <h2><span class="num">1</span>Schreibweise</h2>
+  <p><i>So wird die Lösung aufgeschrieben:</i></p>
+  <div class="abk">
+    <b>Ansatz</b><span>Allgemeine Funktion und ihre Ableitungen aufschreiben.</span>
+    <b>Bedingungen</b><span>Links die Eigenschaft, rechts die Gleichung mit \(f\), \(f'\) oder \(f''\).</span>
+    <b>I, II, III, IV</b><span>Gleichungen mit römischen Zahlen nummerieren.</span>
+    <b>IIIa, IIIb, …</b><span>Entsteht durch Addieren oder Subtrahieren eine neue Gleichung, bekommt sie einen neuen Namen. Z.&nbsp;B.: III − IV ergibt IIIa.</span>
+    <b>| III − IV</b><span>Rechenschritt rechts hinter den Strich schreiben. So sieht man, woher die neue Gleichung kommt.</span>
+    <b>a ⇝ II</b><span>\(a\) in Gleichung II einsetzen.</span>
+    <b>Ergebnisse</b><span>Jedes Ergebnis (z.&nbsp;B. <span class="boxed">a = 1</span>) einrahmen.</span>
+    <b>Lösung</b><span>Am Ende die fertige Funktionsgleichung angeben.</span>
+  </div>
 </section>
-<p class="foot">Study Hub · Mathe 11.1 · Funktionsgleichungen gesucht (Rekonstruktion) · Desmos-Notebook</p>
+
+<section class="block" id="uebersetzung">
+  <h2><span class="num">2</span>Übersetzung: Eigenschaft → Bedingung</h2>
+  <div class="uebers">
+    <span class="h">Eigenschaft</span><span class="h">Bedingung</span>
+    <span>Punkt \(P(x_0\,|\,y_0)\) liegt auf dem Graphen</span><span class="m">\(f(x_0)=y_0\)</span>
+    <span>Schnittpunkt mit der y-Achse bei \(y_0\)</span><span class="m">\(f(0)=y_0\)</span>
+    <span>Extrempunkt (Max / Min) bei \(x_0\)</span><span class="m">\(f'(x_0)=0\)</span>
+    <span>Wendepunkt bei \(x_0\) (notw. Bed. WP)</span><span class="m">\(f''(x_0)=0\)</span>
+    <span>Steigung \(m\) bei \(x_0\) (z.&nbsp;B. Wendetangente)</span><span class="m">\(f'(x_0)=m\)</span>
+    <span>Sattelpunkt bei \(x_0\)</span><span class="m">\(f'(x_0)=0\) und \(f''(x_0)=0\)</span>
+    <span>Graph berührt die x-Achse bei \(x_0\)</span><span class="m">\(f(x_0)=0\) und \(f'(x_0)=0\)</span>
+  </div>
+  <div class="rule"><b>Merke</b>Grad \(n\) ⇒ \(n+1\) Unbekannte \((a, b, c, d, e, \dots)\) ⇒ \(n+1\) Bedingungen nötig. Z.&nbsp;B. Grad 3 ⇒ 4 Unbekannte \((a, b, c, d)\) ⇒ 4 Bedingungen nötig.</div>
+  <div class="warn"><b>Achtung</b>Ein Punkt wie WP\((-2\,|\,6)\) liefert zwei Bedingungen: \(f(-2)=6\) und \(f''(-2)=0\).</div>
+</section>
+
+<section class="block" id="vorgehen">
+  <h2><span class="num">3</span>Vorgehen</h2>
+  <ul class="steps">
+    <li><b>Ansatz</b>\(f(x)\), \(f'(x)\) und \(f''(x)\) aufschreiben.</li>
+    <li><b>Bedingungen</b>Bedingungen aus dem Text aufstellen.</li>
+    <li><b>Einsetzen</b>Werte einsetzen ⇒ Gleichungen I bis IV, V, VI …</li>
+    <li><b>LGS lösen</b>Gleichungen addieren / subtrahieren, bis nur noch eine Unbekannte übrig ist. Neue Gleichungen benennen (IIIa, IIIb, …).</li>
+    <li><b>Rückwärts</b>Ergebnisse rückwärts einsetzen (⇝).</li>
+    <li><b>Lösung</b>Funktionsgleichung angeben. Probe machen.</li>
+  </ul>
+</section>
+
+<section class="block" id="beispiel">
+  <h2><span class="num">4</span>Beispiel aus dem Unterricht</h2>
+  <div class="beispiel"><span class="tag">Aufgabe</span>Gesucht ist eine ganzrationale Funktion 3. Grades. Ihr Graph hat den Wendepunkt WP\((-2\,|\,6)\) und bei \(x = -4\) ein Maximum. Die Wendetangente hat die Steigung \(-12\).</div>
+
+  <p class="loesung-head">Ansatz</p>
+  <div class="gbox">
+    <p>\(f(x)=ax^3+bx^2+cx+d\)</p>
+    <p>\(f'(x)=3ax^2+2bx+c\)</p>
+    <p>\(f''(x)=6ax+2b\)</p>
+  </div>
+
+  <p class="loesung-head">Bedingungen</p>
+  <div class="gbox"><div class="eqs">
+    <span class="l">WP\((-2\,|\,6)\)</span><span>\(f(-2)=6\)</span><span class="t"></span>
+    <span class="l">notw. Bed. WP</span><span>\(f''(-2)=0\)</span><span class="t"></span>
+    <span class="l">\(x=-4\) Max</span><span>\(f'(-4)=0\)</span><span class="t"></span>
+    <span class="l">Steig. Wendetangente \(=-12\)</span><span>\(f'(-2)=-12\)</span><span class="t"></span>
+  </div></div>
+
+  <p class="loesung-head">Gleichungssystem lösen</p>
+  <div class="gbox"><div class="eqs">
+    <span class="l"><b>I</b></span><span>\(6=-8a+4b-2c+d\)</span><span class="t"></span>
+    <span class="l"><b>II</b></span><span>\(0=-12a+2b\)</span><span class="t"></span>
+    <span class="l"><b>III</b></span><span>\(0=48a-8b+c\)</span><span class="t">| III − IV</span>
+    <span class="l"><b>IV</b></span><span>\(-12=12a-4b+c\)</span><span class="t"></span>
+    <span class="l"><b>IIIa</b></span><span>\(12=36a-4b\)</span><span class="t">| ½ · IIIa + II</span>
+    <span class="l"><b>IIIb</b></span><span>\(6=6a\)</span><span class="t">| : 6</span>
+    <span class="l"></span><span><span class="boxed">a = 1</span></span><span class="t">| a ⇝ II</span>
+    <span class="l"><b>II</b></span><span>\(0=-12+2b\)</span><span class="t">| + 12 ; : 2</span>
+    <span class="l"></span><span><span class="boxed">b = 6</span></span><span class="t">| a, b ⇝ III</span>
+    <span class="l"><b>III</b></span><span>\(0=48-48+c\)</span><span class="t"></span>
+    <span class="l"></span><span><span class="boxed">c = 0</span></span><span class="t">| a, b, c ⇝ I</span>
+    <span class="l"><b>I</b></span><span>\(6=-8+24+d\)</span><span class="t">| − 16</span>
+    <span class="l"></span><span><span class="boxed">d = −10</span></span><span class="t"></span>
+  </div></div>
+  <div class="result"><b>⇒</b> \(f(x)=x^3+6x^2-10\)</div>
+
+  <p class="loesung-head">Probe am Graphen</p>
+  <div class="lab"><svg id="g0" viewBox="0 0 640 340" role="img" aria-label="Graph von f mit Wendepunkt, Maximum und Wendetangente"></svg></div>
+  <p class="small muted"><i>Gestrichelt: Wendetangente mit Steigung −12.</i></p>
+</section>
+
+<section class="block" id="ausprobieren">
+  <h2><span class="num">5</span>Selbst ausprobieren</h2>
+
+  <h3>A) Koeffizienten selbst finden</h3>
+  <p>Stelle \(a\), \(b\), \(c\) und \(d\) so ein, dass alle vier Bedingungen aus dem Beispiel erfüllt sind. <b>Tipp:</b> Wie im LGS – zuerst \(a\) und \(b\) (Gleichung II), dann \(c\), dann \(d\).</p>
+  <div class="lab">
+    <div class="sl">
+      <div><label for="sa">\(a\) <output id="oa"></output></label><input id="sa" type="range" min="-3" max="3" step="0.5" value="0.5"></div>
+      <div><label for="sb">\(b\) <output id="ob"></output></label><input id="sb" type="range" min="-10" max="10" step="1" value="2"></div>
+      <div><label for="sc">\(c\) <output id="oc"></output></label><input id="sc" type="range" min="-10" max="10" step="1" value="4"></div>
+      <div><label for="sd">\(d\) <output id="od"></output></label><input id="sd" type="range" min="-20" max="20" step="1" value="0"></div>
+    </div>
+    <p class="small" style="margin-top:10px">\(f(x)=ax^3+bx^2+cx+d\)</p>
+    <div class="live">
+      <span>I: Ziel \(f(-2)=6\)</span><b id="c1"></b>
+      <span>II: Ziel \(f''(-2)=0\)</span><b id="c2"></b>
+      <span>III: Ziel \(f'(-4)=0\)</span><b id="c3"></b>
+      <span>IV: Ziel \(f'(-2)=-12\)</span><b id="c4"></b>
+    </div>
+    <svg id="g14" viewBox="0 0 640 340" role="img" aria-label="Graph deiner Funktion f" style="margin-top:12px"></svg>
+    <div class="result done" id="doneA"><b>Geschafft!</b> Alle vier Bedingungen sind erfüllt.</div>
+  </div>
+  <details class="sol"><summary>Lösung zum Vergleich</summary><div class="inner"><p>\(a = 1\), \(b = 6\), \(c = 0\), \(d = -10\)</p></div></details>
+
+  <h3>B) Eigenen Steckbrief bauen</h3>
+  <p>Wähle Wendestelle \(x_W\), y-Wert \(y_W\), Extremstelle \(x_E\) und Steigung \(m\) der Wendetangente. Die Koeffizienten werden live berechnet. (\(x_E\ne x_W\) und \(m\ne 0\))</p>
+  <div class="lab">
+    <div class="sl">
+      <div><label for="sxw">\(x_W\) <output id="oxw"></output></label><input id="sxw" type="range" min="-4" max="4" step="0.5" value="-2"></div>
+      <div><label for="syw">\(y_W\) <output id="oyw"></output></label><input id="syw" type="range" min="-10" max="10" step="1" value="6"></div>
+      <div><label for="sxe">\(x_E\) <output id="oxe"></output></label><input id="sxe" type="range" min="-6" max="6" step="0.5" value="-4"></div>
+      <div><label for="sm">\(m\) <output id="om"></output></label><input id="sm" type="range" min="-20" max="20" step="1" value="-12"></div>
+    </div>
+    <div class="gbox" style="margin-top:12px">
+      <p>\(a_1=\dfrac{-m}{3(x_E-x_W)^2}\qquad b_1=-3a_1x_W\)</p>
+      <p>\(c_1=m+3a_1x_W^2\qquad d_1=y_W-a_1x_W^3-b_1x_W^2-c_1x_W\)</p>
+      <p>\(g(x)=a_1x^3+b_1x^2+c_1x+d_1\)</p>
+    </div>
+    <div class="coef">
+      <div><small>a₁</small><b id="va"></b></div><div><small>b₁</small><b id="vb"></b></div>
+      <div><small>c₁</small><b id="vc"></b></div><div><small>d₁</small><b id="vd"></b></div>
+    </div>
+    <div class="live">
+      <span>hinr. Bed. an der Extremstelle: \(g''(x_E)\) &lt; 0 ⇒ HP, &gt; 0 ⇒ TP</span><b id="vg2"></b>
+    </div>
+    <p class="small warn" id="badB" style="display:none">Für \(x_E = x_W\) oder \(m = 0\) gibt es keine Lösung. Wähle andere Werte.</p>
+    <svg id="g33" viewBox="0 0 640 340" role="img" aria-label="Graph deines Steckbriefs g" style="margin-top:12px"></svg>
+  </div>
+  <div class="tip"><b>Tipp</b>Stelle das Beispiel ein (−2, 6, −4, −12) – dann kommt wieder \(a = 1\), \(b = 6\), \(c = 0\), \(d = -10\) heraus.</div>
+</section>
+
+<p class="foot">Study Hub · Mathe 11.1 · Funktionsgleichungen gesucht · nach dem Desmos-Notebook „Steckbriefaufgaben – Wiederholung“</p>
 </div>
+
+<script>
+(function () {
+  function plot(svg, v) {
+    var W = +svg.viewBox.baseVal.width, H = +svg.viewBox.baseVal.height, P = 26;
+    var X = function (x) { return P + (x - v.xmin) / (v.xmax - v.xmin) * (W - 2 * P); };
+    var Y = function (y) { return P + (1 - (y - v.ymin) / (v.ymax - v.ymin)) * (H - 2 * P); };
+    var s = '<defs><clipPath id="clip' + svg.id + '"><rect x="' + P + '" y="' + P + '" width="' + (W - 2 * P) + '" height="' + (H - 2 * P) + '"/></clipPath></defs>';
+    var t;
+    for (t = Math.ceil(v.xmin / v.dx) * v.dx; t <= v.xmax; t += v.dx) s += '<line class="grid" x1="' + X(t) + '" x2="' + X(t) + '" y1="' + Y(v.ymin) + '" y2="' + Y(v.ymax) + '"/>';
+    for (t = Math.ceil(v.ymin / v.dy) * v.dy; t <= v.ymax; t += v.dy) s += '<line class="grid" x1="' + X(v.xmin) + '" x2="' + X(v.xmax) + '" y1="' + Y(t) + '" y2="' + Y(t) + '"/>';
+    s += '<line class="axis" x1="' + X(v.xmin) + '" x2="' + X(v.xmax) + '" y1="' + Y(0) + '" y2="' + Y(0) + '"/>';
+    s += '<line class="axis" x1="' + X(0) + '" x2="' + X(0) + '" y1="' + Y(v.ymin) + '" y2="' + Y(v.ymax) + '"/>';
+    for (t = Math.ceil(v.xmin / v.dx) * v.dx; t <= v.xmax; t += v.dx) if (t) s += '<text class="lbl" x="' + (X(t) - 6) + '" y="' + (Y(0) + 15) + '">' + String(t).replace("-", "−") + '</text>';
+    for (t = Math.ceil(v.ymin / v.dy) * v.dy; t <= v.ymax; t += v.dy) if (t) s += '<text class="lbl" x="' + (X(0) + 5) + '" y="' + (Y(t) + 4) + '">' + String(t).replace("-", "−") + '</text>';
+    var g = '<g clip-path="url(#clip' + svg.id + ')">';
+    return {
+      fn: function (f, cls) {
+        var d = "", n = 300, pen = false;
+        for (var i = 0; i <= n; i++) {
+          var x = v.xmin + (v.xmax - v.xmin) * i / n, y = f(x);
+          if (!isFinite(y) || Math.abs(y) > 1e5) { pen = false; continue; }
+          d += (pen ? "L" : "M") + X(x).toFixed(1) + " " + Y(y).toFixed(1); pen = true;
+        }
+        g += '<path class="' + cls + '" d="' + d + '"/>';
+      },
+      pt: function (x, y, cls, label) { g += '<circle class="' + cls + '" r="5" cx="' + X(x) + '" cy="' + Y(y) + '"/>'; if (label) g += '<text class="lblb" x="' + (X(x) + 8) + '" y="' + (Y(y) - 8) + '">' + label + '</text>'; },
+      draw: function () { svg.innerHTML = s + g + '</g>'; }
+    };
+  }
+  var fmt = function (v, n) { var r = +v.toFixed(n); return String(Math.abs(r) < 1e-9 ? 0 : r).replace(".", ",").replace("-", "−"); };
+  var view = { xmin: -8, xmax: 4, ymin: -14, ymax: 28, dx: 2, dy: 4 };
+
+  // Probe am Graphen
+  var p = plot(document.getElementById("g0"), view);
+  p.fn(function (x) { return -12 * (x + 2) + 6; }, "dash");
+  p.fn(function (x) { return x * x * x + 6 * x * x - 10; }, "curve");
+  p.pt(-2, 6, "ptb", "WP(−2 | 6)"); p.pt(-4, 22, "ptg", "Max (−4 | 22)");
+  p.draw();
+
+  // A) Koeffizienten selbst finden
+  var ids = ["a", "b", "c", "d"];
+  function upA() {
+    var v = {}; ids.forEach(function (k) { v[k] = +document.getElementById("s" + k).value; document.getElementById("o" + k).textContent = fmt(v[k], 1); });
+    var f = function (x) { return v.a * x * x * x + v.b * x * x + v.c * x + v.d; };
+    var f1 = function (x) { return 3 * v.a * x * x + 2 * v.b * x + v.c; };
+    var f2 = function (x) { return 6 * v.a * x + 2 * v.b; };
+    var checks = [[f(-2), 6], [f2(-2), 0], [f1(-4), 0], [f1(-2), -12]], all = true;
+    checks.forEach(function (c, i) {
+      var ok = Math.abs(c[0] - c[1]) < 1e-9; all = all && ok;
+      var el = document.getElementById("c" + (i + 1)); el.textContent = fmt(c[0], 2) + (ok ? " ✓" : ""); el.className = ok ? "ok" : "";
+    });
+    document.getElementById("doneA").classList.toggle("on", all);
+    var q = plot(document.getElementById("g14"), view);
+    q.fn(function (x) { return -12 * (x + 2) + 6; }, "dash");
+    q.fn(f, "curve"); q.pt(-2, 6, "ptb", "Ziel: WP(−2 | 6)"); q.draw();
+  }
+  ids.forEach(function (k) { document.getElementById("s" + k).addEventListener("input", upA); });
+  upA();
+
+  // B) Eigenen Steckbrief bauen
+  function upB() {
+    var xw = +document.getElementById("sxw").value, yw = +document.getElementById("syw").value, xe = +document.getElementById("sxe").value, m = +document.getElementById("sm").value;
+    document.getElementById("oxw").textContent = fmt(xw, 1); document.getElementById("oyw").textContent = fmt(yw, 1);
+    document.getElementById("oxe").textContent = fmt(xe, 1); document.getElementById("om").textContent = fmt(m, 1);
+    var bad = xe === xw || m === 0;
+    document.getElementById("badB").style.display = bad ? "block" : "none";
+    var r = plot(document.getElementById("g33"), { xmin: -10, xmax: 6, ymin: -20, ymax: 30, dx: 2, dy: 5 });
+    if (bad) { ["va", "vb", "vc", "vd", "vg2"].forEach(function (id) { document.getElementById(id).textContent = "–"; }); r.draw(); return; }
+    var a = -m / (3 * (xe - xw) * (xe - xw)), b = -3 * a * xw, c = m + 3 * a * xw * xw, d = yw - a * xw * xw * xw - b * xw * xw - c * xw;
+    var g = function (x) { return a * x * x * x + b * x * x + c * x + d; };
+    document.getElementById("va").textContent = fmt(a, 3); document.getElementById("vb").textContent = fmt(b, 3);
+    document.getElementById("vc").textContent = fmt(c, 3); document.getElementById("vd").textContent = fmt(d, 3);
+    var g2 = 6 * a * xe + 2 * b;
+    document.getElementById("vg2").textContent = fmt(g2, 3) + (g2 < 0 ? " ⇒ HP" : g2 > 0 ? " ⇒ TP" : "");
+    r.fn(function (x) { return m * (x - xw) + yw; }, "dash");
+    r.fn(g, "curve"); r.pt(xw, yw, "ptb", "WP"); r.pt(xe, g(xe), "ptg", "EP"); r.draw();
+  }
+  ["sxw", "syw", "sxe", "sm"].forEach(function (id) { document.getElementById(id).addEventListener("input", upB); });
+  upB();
+})();
+</script>
 </body>
 </html>

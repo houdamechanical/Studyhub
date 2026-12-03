@@ -1,26 +1,5 @@
 [
   {
-    "id": "mathe-extremalprobleme",
-    "title": "Extremalprobleme – Erklärung",
-    "subject": "math",
-    "semester": "11.1",
-    "topic": "Extremalprobleme",
-    "kind": "notes",
-    "tags": [
-      "Extremwertaufgaben",
-      "Hauptbedingung",
-      "Nebenbedingung",
-      "Zielfunktion",
-      "Dido",
-      "Dose",
-      "Optimierung",
-      "Maximum",
-      "Minimum",
-      "Flächen unter Funktionen"
-    ],
-    "file": "math/11.1/extremalprobleme.html"
-  },
-  {
     "id": "mathe-schulaufgabe-extremalprobleme",
     "title": "Schulaufgabe – Extremalprobleme",
     "subject": "math",
@@ -39,27 +18,6 @@
       "Dreieck"
     ],
     "file": "math/11.1/schulaufgabe-extremalprobleme.html"
-  },
-  {
-    "id": "mathe-funktionsgleichungen-gesucht",
-    "title": "Funktionsgleichungen gesucht – Erklärung",
-    "subject": "math",
-    "semester": "11.1",
-    "topic": "Funktionsgleichungen gesucht (Rekonstruktion)",
-    "kind": "notes",
-    "tags": [
-      "Rekonstruktion",
-      "Steckbriefaufgaben",
-      "Wendepunkt",
-      "Extrempunkt",
-      "Symmetrie",
-      "LGS",
-      "Gleichungssystem",
-      "Skateboard",
-      "Basketball",
-      "Tangente"
-    ],
-    "file": "math/11.1/funktionsgleichungen-gesucht.html"
   },
   {
     "id": "mathe-schulaufgabe-funktionsgleichungen",
@@ -441,29 +399,33 @@
   },
   {
     "id": "mathe-desmos-extremwertaufgaben",
-    "title": "Extremwertaufgaben – Wiederholung (Desmos)",
+    "title": "Extremwertaufgaben – Wiederholung",
     "subject": "math",
     "semester": "11.1",
     "topic": "Extremalprobleme",
     "kind": "interactive",
     "tags": [
-      "Desmos",
       "Wiederholung",
-      "Notebook"
+      "HB",
+      "NB",
+      "Zielfunktion",
+      "Schieberegler"
     ],
     "file": "math/11.1/desmos-extremwertaufgaben.html"
   },
   {
     "id": "mathe-desmos-steckbriefaufgaben",
-    "title": "Steckbriefaufgaben – Wiederholung (Desmos)",
+    "title": "Steckbriefaufgaben – Wiederholung",
     "subject": "math",
     "semester": "11.1",
     "topic": "Funktionsgleichungen gesucht (Rekonstruktion)",
     "kind": "interactive",
     "tags": [
-      "Desmos",
       "Wiederholung",
-      "Notebook"
+      "Bedingungen",
+      "LGS",
+      "Wendepunkt",
+      "Schieberegler"
     ],
     "file": "math/11.1/desmos-steckbriefaufgaben.html"
   }
