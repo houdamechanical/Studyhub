@@ -428,5 +428,22 @@
       "Schieberegler"
     ],
     "file": "math/11.1/desmos-steckbriefaufgaben.html"
+  },
+  {
+    "id": "mathe-klausur-teil1-ohne-hilfsmittel",
+    "title": "Klausur Teil 1 – ohne Hilfsmittel",
+    "subject": "math",
+    "semester": "11.1",
+    "topic": "Klausur",
+    "kind": "notes",
+    "tags": [
+      "Ableitungsgraphen",
+      "Punktprobe",
+      "Monotonie",
+      "Intervalle",
+      "Steckbriefaufgabe",
+      "ohne Taschenrechner"
+    ],
+    "file": "math/11.1/klausur-teil1-ohne-hilfsmittel.html"
   }
 ]
