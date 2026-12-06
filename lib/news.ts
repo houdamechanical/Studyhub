@@ -26,9 +26,9 @@ export const NEWS: NewsItem[] = [
     href: "/library/math/mathe-klausur-teil1-ohne-hilfsmittel",
     title: { de: "Klausur Teil 1 – ohne Hilfsmittel", en: "Exam part 1 – no calculator", ar: "الامتحان الجزء 1 – بدون آلة حاسبة" },
     text: {
-      de: "Neu in Mathe: alles für den ersten Klausurteil – Ableitungsgraphen, Punktprobe, Monotonie-Intervalle und leichte Steckbriefaufgaben, mit Beispielen.",
-      en: "New in Maths: everything for the first part of the exam – derivative graphs, point test, monotonicity intervals and easy Steckbrief tasks, with examples.",
-      ar: "جديد في الرياضيات: كل ما يلزم للجزء الأول من الامتحان – رسوم المشتقة، اختبار النقطة، فترات التزايد والتناقص، ومسائل إيجاد الدالة السهلة، مع أمثلة.",
+      de: "Neu in Mathe: alles für den ersten Klausurteil – Ableitungsgraphen, Punktprobe, Monotonie-Intervalle und leichte Steckbriefaufgaben, mit Beispielen, einer Zeichenanleitung für Ableitungsgraphen und dem Klausur-Teil-1-Quiz.",
+      en: "New in Maths: everything for the first part of the exam – derivative graphs, point test, monotonicity intervals and easy Steckbrief tasks, with examples, a guide to drawing derivative graphs and the Klausur-Teil-1-Quiz.",
+      ar: "جديد في الرياضيات: كل ما يلزم للجزء الأول من الامتحان – رسوم المشتقة، اختبار النقطة، فترات التزايد والتناقص، ومسائل إيجاد الدالة السهلة، مع أمثلة، وشرح لرسم رسوم المشتقة، واختبار الجزء الأول.",
     },
   },
   {

@@ -35,6 +35,13 @@
   .vz > .k { text-align: start; padding-inline-start: 12px; font-weight: 600; }
   .vz .up { color: var(--green); font-weight: 700; }
   .vz .dn { color: var(--accent); font-weight: 700; }
+  .steppr { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
+  .steppr button { font: 600 .85rem/1 Inter, sans-serif; padding: 9px 12px; border-radius: 999px; border: 1px solid var(--border); background: var(--raised); color: var(--text); cursor: pointer; }
+  .steppr button[aria-pressed="true"] { background: var(--math); border-color: var(--math); color: #fff; }
+  .lab .plus { fill: var(--green); font: 800 22px Inter, sans-serif; }
+  .lab .minus { fill: var(--accent); font: 800 22px Inter, sans-serif; }
+  .lab .band { fill: color-mix(in srgb, var(--green) 10%, transparent); }
+  .lab .bandn { fill: color-mix(in srgb, var(--accent) 10%, transparent); }
 </style>
 </head>
 <body class="math">
@@ -93,6 +100,36 @@
     </ul>
   </div></details>
   <div class="warn"><b>Achtung</b>Am Graphen von \(f'\) liest du nur <b>x-Stellen</b> ab. Die y-Werte von HP, TP oder WP von \(f\) kannst du dort nicht ablesen.</div>
+
+  <h3>So zeichnest du den Graphen von \(f'\)</h3>
+  <p>Du brauchst keine Gleichung. Du liest alles am Graphen von \(f\) ab:</p>
+  <ul class="steps">
+    <li><b>Extrempunkte von \(f\)</b>Unter jedem HP und TP von \(f\) hat \(f'\) eine <b>Nullstelle</b>. Punkt auf die x-Achse setzen.</li>
+    <li><b>Wendepunkt von \(f\)</b>Dort ist \(f\) am steilsten. Unter dem WP hat \(f'\) einen <b>HP oder TP</b>. Fällt \(f\) dort am stärksten, ist es ein TP von \(f'\).</li>
+    <li><b>Vorzeichen</b>Wo \(f\) steigt, liegt \(f'\) <b>oberhalb</b> der x-Achse. Wo \(f\) fällt, liegt \(f'\) <b>unterhalb</b>.</li>
+    <li><b>Verbinden</b>Punkte glatt verbinden. Grad eins kleiner: Aus Grad 3 wird eine Parabel.</li>
+  </ul>
+  <p>Schritt für Schritt am Beispiel \(f(x)=x^3-3x\):</p>
+  <div class="lab" data-kompakt="off">
+    <div class="steppr" role="group" aria-label="Schritte">
+      <button type="button" data-s="1" aria-pressed="true">1 Nullstellen</button>
+      <button type="button" data-s="2" aria-pressed="false">2 Extrempunkt</button>
+      <button type="button" data-s="3" aria-pressed="false">3 Vorzeichen</button>
+      <button type="button" data-s="4" aria-pressed="false">4 Verbinden</button>
+    </div>
+    <p class="small" id="stepTxt"></p>
+    <figure><figcaption>Graph von \(f\) (gegeben)</figcaption><svg id="d1" viewBox="0 0 640 230" role="img" aria-label="Graph von f"></svg></figure>
+    <figure><figcaption>Graph von \(f'\) (wird gezeichnet)</figcaption><svg id="d2" viewBox="0 0 640 230" role="img" aria-label="Graph von f Strich, Schritt für Schritt"></svg></figure>
+  </div>
+
+  <h3>Rückwärts: von \(f'\) zu \(f\) zeichnen</h3>
+  <ul class="steps">
+    <li><b>Nullstellen von \(f'\)</b>Mit VZW: + nach − ⇒ HP von \(f\), − nach + ⇒ TP von \(f\). Ohne VZW ⇒ Sattelpunkt.</li>
+    <li><b>HP / TP von \(f'\)</b>Dort hat \(f\) einen Wendepunkt.</li>
+    <li><b>Vorzeichen</b>\(f'\) oberhalb der x-Achse ⇒ \(f\) steigt. Unterhalb ⇒ \(f\) fällt.</li>
+    <li><b>Höhe</b>Die y-Werte von \(f\) kennst du nicht. Du darfst an einer beliebigen Höhe starten, wenn nichts anderes gegeben ist.</li>
+  </ul>
+  <div class="tip"><b>Merkhilfe</b>Grad eins größer: Aus einer Parabel \(f'\) wird eine Funktion 3. Grades \(f\).</div>
 </section>
 
 <!-- ============ 2 ============ -->
@@ -201,6 +238,8 @@
   </div></details>
 </section>
 
+<div class="tip"><b>Teste dich</b>Auf der Mathe-Seite findest du das <b>Klausur-Teil-1-Quiz</b>: 10 Fragen zu allen vier Themen, bei jedem Versuch neu gemischt.</div>
+
 <p class="foot">Study Hub · Mathe 11.1 · Klausur Teil 1 (ohne Hilfsmittel)</p>
 </div>
 
@@ -227,6 +266,8 @@
       },
       vline: function (x) { g += '<line class="vline" x1="' + X(x) + '" x2="' + X(x) + '" y1="' + Y(v.ymin) + '" y2="' + Y(v.ymax) + '"/>'; },
       pt: function (x, y, cls, label, dx, dy) { g += '<circle class="' + cls + '" r="5" cx="' + X(x) + '" cy="' + Y(y) + '"/>'; if (label) g += '<text class="lblb" x="' + (X(x) + (dx || 8)) + '" y="' + (Y(y) + (dy || -8)) + '">' + label + '</text>'; },
+      band: function (a, b, pos) { g += '<rect class="' + (pos ? "band" : "bandn") + '" x="' + X(a) + '" y="' + (pos ? Y(v.ymax) : Y(0)) + '" width="' + (X(b) - X(a)) + '" height="' + (pos ? Y(0) - Y(v.ymax) : Y(v.ymin) - Y(0)) + '"/>'; },
+      sign: function (x, y, t, cls) { g += '<text class="' + cls + '" x="' + X(x) + '" y="' + Y(y) + '">' + t + '</text>'; },
       draw: function () { svg.innerHTML = s + g + '</g>'; }
     };
   }
@@ -243,6 +284,34 @@
   p.fn(function (x) { return 3 * x * x - 3; }, "curve2");
   p.pt(-1, 0, "ptg", "NST", -38, -8); p.pt(1, 0, "ptg", "NST"); p.pt(0, -3, "ptr", "TP", 8, 20);
   p.draw();
+
+
+  // 1 – So zeichnest du f'
+  var texts = {
+    1: "HP von f bei x = −1, TP bei x = 1 ⇒ dort hat f' Nullstellen.",
+    2: "WP von f bei x = 0: Dort fällt f am stärksten ⇒ f' hat dort einen TP (Wert nur ungefähr).",
+    3: "f steigt links von −1 und rechts von 1 ⇒ f' oberhalb (+). Dazwischen fällt f ⇒ f' unterhalb (−).",
+    4: "Punkte glatt verbinden: f' ist eine Parabel nach oben (Grad 3 − 1 = 2)."
+  };
+  function drawStep(n) {
+    var a = plot(el("d1"), { xmin: -2.5, xmax: 2.5, ymin: -3, ymax: 3, dy: 1 });
+    [-1, 0, 1].forEach(a.vline);
+    a.fn(function (x) { return x * x * x - 3 * x; }, "curve");
+    a.pt(-1, 2, "ptg", "HP"); a.pt(1, -2, "ptg", "TP", 8, 20);
+    if (n >= 2) a.pt(0, 0, "ptr", "WP", 8, 20);
+    a.draw();
+    var b = plot(el("d2"), { xmin: -2.5, xmax: 2.5, ymin: -4, ymax: 4, dy: 2 });
+    [-1, 0, 1].forEach(b.vline);
+    if (n >= 3) { b.band(-2.5, -1, true); b.band(-1, 1, false); b.band(1, 2.5, true); b.sign(-1.9, 2.4, "+", "plus"); b.sign(0.45, -1.4, "−", "minus"); b.sign(1.7, 2.4, "+", "plus"); }
+    if (n >= 4) b.fn(function (x) { return 3 * x * x - 3; }, "curve2");
+    b.pt(-1, 0, "ptg", "NST", -40, -8); b.pt(1, 0, "ptg", "NST");
+    if (n >= 2) b.pt(0, -3, "ptr", "TP", 8, 20);
+    b.draw();
+    el("stepTxt").textContent = texts[n];
+    document.querySelectorAll(".steppr button").forEach(function (x) { x.setAttribute("aria-pressed", String(+x.dataset.s === n)); });
+  }
+  document.querySelectorAll(".steppr button").forEach(function (x) { x.addEventListener("click", function () { drawStep(+x.dataset.s); }); });
+  drawStep(1);
 
   // 1 – Beispiel 2
   p = plot(el("a3"), { xmin: -3, xmax: 5, ymin: -6, ymax: 6, dy: 2 });
