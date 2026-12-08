@@ -25,9 +25,9 @@ const ANNOUNCEMENT = {
     ar: "انتهت الامتحانات. تهانينا للجميع – لقد درستم كثيرًا واجتهدتم. خذوا نفسًا الآن، فأنتم تستحقون هذه الاستراحة!",
   },
   sign: {
-    de: "Von euren Creators Mahmoud, Shafei & Yasmine",
-    en: "From your creators Mahmoud, Shafei & Yasmine",
-    ar: "من صنّاع Study Hub: محمود وشافعي وياسمين",
+    de: "Von Mahmoud (eurem Creator), Shafei & Yasmine",
+    en: "From Mahmoud (your creator), Shafei & Yasmine",
+    ar: "من محمود (صانع Study Hub) وشافعي وياسمين",
   },
   button: {
     de: "Danke!",
