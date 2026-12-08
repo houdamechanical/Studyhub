@@ -25,9 +25,9 @@ const ANNOUNCEMENT = {
     ar: "انتهت الامتحانات. تهانينا للجميع – لقد درستم كثيرًا واجتهدتم. خذوا نفسًا الآن، فأنتم تستحقون هذه الاستراحة!",
   },
   sign: {
-    de: "Euer Study Hub",
-    en: "Your Study Hub",
-    ar: "Study Hub",
+    de: "– Mahmoud & Shafei",
+    en: "– Mahmoud & Shafei",
+    ar: "– محمود وشافعي",
   },
   button: {
     de: "Danke!",
