@@ -45,7 +45,15 @@ const ANNOUNCEMENT = {
 };
 
 const KEY = "studyhub:announcement-seen";
-const CONFETTI = ["#f97316", "#facc15", "#22c55e", "#3b82f6", "#a855f7", "#ec4899", "#14b8a6"];
+const CONFETTI = [
+  "#f97316",
+  "#facc15",
+  "#22c55e",
+  "#3b82f6",
+  "#a855f7",
+  "#ec4899",
+  "#14b8a6",
+];
 // Pseudo-random but stable per piece, so the server and client render the same.
 const rnd = (i: number, salt: number) => {
   const x = Math.sin(i * 12.9898 + salt * 78.233) * 43758.5453;
@@ -59,7 +67,11 @@ export function Announcement() {
   useEffect(() => {
     try {
       const today = new Date().toISOString().slice(0, 10);
-      if (today <= ANNOUNCEMENT.until && localStorage.getItem(KEY) !== ANNOUNCEMENT.id) setOpen(true);
+      if (
+        today <= ANNOUNCEMENT.until &&
+        localStorage.getItem(KEY) !== ANNOUNCEMENT.id
+      )
+        setOpen(true);
     } catch {
       // No storage (private mode): don't show it on every visit.
     }
@@ -87,9 +99,22 @@ export function Announcement() {
   if (!open) return null;
 
   return (
-    <div className="fixed inset-0 z-[60] flex items-end justify-center sm:items-center sm:p-4" role="dialog" aria-modal="true" aria-labelledby="announcement-title">
-      <button type="button" aria-label={ANNOUNCEMENT.button[locale]} onClick={close} className="dialog-backdrop absolute inset-0 bg-black/70 backdrop-blur-sm" />
-      <div className="celebrate pointer-events-none fixed inset-0 overflow-hidden" aria-hidden>
+    <div
+      className="fixed inset-0 z-[60] flex items-end justify-center sm:items-center sm:p-4"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="announcement-title"
+    >
+      <button
+        type="button"
+        aria-label={ANNOUNCEMENT.button[locale]}
+        onClick={close}
+        className="dialog-backdrop absolute inset-0 bg-black/70 backdrop-blur-sm"
+      />
+      <div
+        className="celebrate pointer-events-none fixed inset-0 overflow-hidden"
+        aria-hidden
+      >
         {[
           { x: 22, y: 26, d: 200 },
           { x: 78, y: 20, d: 700 },
@@ -97,7 +122,11 @@ export function Announcement() {
           { x: 30, y: 40, d: 1700 },
           { x: 70, y: 38, d: 2200 },
         ].map((f, k) => (
-          <div key={`f${k}`} className="burst" style={{ left: `${f.x}%`, top: `${f.y}%` }}>
+          <div
+            key={`f${k}`}
+            className="burst"
+            style={{ left: `${f.x}%`, top: `${f.y}%` }}
+          >
             {Array.from({ length: 14 }, (_, i) => (
               <span
                 key={i}
@@ -111,6 +140,37 @@ export function Announcement() {
               />
             ))}
           </div>
+        ))}
+        {[0, 1].map((side) =>
+          Array.from({ length: 40 }, (_, i) => (
+            <span
+              key={`c${side}-${i}`}
+              className={`cannon ${side ? "right" : "left"} ${i % 3 === 0 ? "round" : ""}`}
+              style={
+                {
+                  background: CONFETTI[(i + side * 3) % CONFETTI.length],
+                  animationDelay: `${150 + Math.floor(rnd(i + side * 50, 6) * 350)}ms`,
+                  "--dx": `${(side ? -1 : 1) * Math.floor(20 + rnd(i + side * 50, 7) * 55)}vw`,
+                  "--dy": `${-Math.floor(45 + rnd(i + side * 50, 8) * 45)}vh`,
+                  "--spin": `${Math.floor(rnd(i + side * 50, 9) * 1080 + 360)}deg`,
+                } as React.CSSProperties
+              }
+            />
+          )),
+        )}
+        {Array.from({ length: 14 }, (_, i) => (
+          <span
+            key={`e${i}`}
+            className="float-emoji"
+            style={{
+              left: `${4 + rnd(i, 10) * 92}%`,
+              animationDelay: `${600 + Math.floor(rnd(i, 11) * 3500)}ms`,
+              animationDuration: `${4200 + Math.floor(rnd(i, 12) * 2500)}ms`,
+              fontSize: `${22 + Math.floor(rnd(i, 13) * 22)}px`,
+            }}
+          >
+            {["🎓", "📚", "✨", "🥳", "⭐", "🎉", "💯"][i % 7]}
+          </span>
         ))}
         {Array.from({ length: 90 }, (_, i) => (
           <span
@@ -129,27 +189,43 @@ export function Announcement() {
           />
         ))}
       </div>
-      <div className="dialog-panel celebrate-panel relative w-full max-w-md overflow-hidden rounded-t-2xl border bg-card px-6 pb-[calc(1.5rem+env(safe-area-inset-bottom))] pt-8 text-center shadow-2xl sm:rounded-2xl sm:pb-6">
-        <button
-          type="button"
-          onClick={close}
-          aria-label={ANNOUNCEMENT.button[locale]}
-          className="press absolute end-3 top-3 flex size-9 items-center justify-center rounded-full text-muted-foreground hover:bg-accent hover:text-foreground"
-        >
-          <X size={18} />
-        </button>
-        <div className="relative">
-          <div className="celebrate-emoji mx-auto mb-3 text-7xl leading-none" aria-hidden>
-            {ANNOUNCEMENT.emoji}
-          </div>
-          <h2 id="announcement-title" className="celebrate-title font-display text-3xl font-semibold">
-            {ANNOUNCEMENT.title[locale]}
-          </h2>
-          <p className="mt-3 text-[15px] leading-relaxed text-muted-foreground">{ANNOUNCEMENT.text[locale]}</p>
-          <p className="mt-3 text-sm font-semibold">{ANNOUNCEMENT.sign[locale]}</p>
-          <button type="button" onClick={close} className="press mt-6 h-11 w-full rounded-full bg-primary px-6 font-semibold text-primary-foreground">
-            {ANNOUNCEMENT.button[locale]}
+      <div className="celebrate-panel celebrate-glow relative w-full max-w-md rounded-t-2xl p-[3px] sm:rounded-2xl">
+        <div className="relative overflow-hidden rounded-t-[14px] bg-card px-6 pb-[calc(1.5rem+env(safe-area-inset-bottom))] pt-8 text-center shadow-2xl sm:rounded-[14px] sm:pb-6">
+          <button
+            type="button"
+            onClick={close}
+            aria-label={ANNOUNCEMENT.button[locale]}
+            className="press absolute end-3 top-3 flex size-9 items-center justify-center rounded-full text-muted-foreground hover:bg-accent hover:text-foreground"
+          >
+            <X size={18} />
           </button>
+          <div className="relative">
+            <div
+              className="celebrate-emoji mx-auto mb-3 text-7xl leading-none"
+              aria-hidden
+            >
+              {ANNOUNCEMENT.emoji}
+            </div>
+            <h2
+              id="announcement-title"
+              className="celebrate-title font-display text-4xl font-bold"
+            >
+              {ANNOUNCEMENT.title[locale]}
+            </h2>
+            <p className="mt-3 text-[15px] leading-relaxed text-muted-foreground">
+              {ANNOUNCEMENT.text[locale]}
+            </p>
+            <p className="mt-3 text-sm font-semibold">
+              {ANNOUNCEMENT.sign[locale]}
+            </p>
+            <button
+              type="button"
+              onClick={close}
+              className="press mt-6 h-11 w-full rounded-full bg-primary px-6 font-semibold text-primary-foreground"
+            >
+              {ANNOUNCEMENT.button[locale]}
+            </button>
+          </div>
         </div>
       </div>
     </div>
