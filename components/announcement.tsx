@@ -68,6 +68,9 @@ const KEY = "studyhub:announcement-seen";
  * Arabic exam in the Klausurplan. Classes with a fixed end are listed here
  * (school time, UTC+2). 11d: Art, then English on Tue 15 Dec, period 3 (ends 9:50).
  */
+/** The Arabic exam (Sun 13 Dec, periods 6–8 like the other Arabic exams). */
+const ARABIC_EXAM = { date: "2026-12-13", periods: "6-8" };
+
 const CLASS_RELEASE: Record<string, string> = {
   "11d": "2026-12-15T09:50:00+02:00",
 };
@@ -129,6 +132,8 @@ export function Announcement() {
           : undefined;
         let releaseAt: Date | null = fixed ? new Date(fixed) : null;
         if (subjects.includes("arabisch")) {
+          const fixedArabic = examEnd(ARABIC_EXAM.date, ARABIC_EXAM.periods);
+          if (!releaseAt || fixedArabic > releaseAt) releaseAt = fixedArabic;
           const arabic = await loadSchoolExams(subjects, {
             subject: "arabisch",
           }).catch(() => []);
