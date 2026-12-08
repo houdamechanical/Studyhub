@@ -1,7 +1,8 @@
 "use client";
 
 import { X } from "lucide-react";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { useAuth } from "@/components/auth-gate";
 import { useI18n } from "@/lib/i18n/client";
 import type { Locale } from "@/lib/i18n/config";
 
@@ -18,6 +19,17 @@ const ANNOUNCEMENT = {
     de: "Geschafft!",
     en: "You did it!",
     ar: "أحسنتم!",
+  },
+  // With the student's name; {name} is replaced.
+  titleName: {
+    de: "Geschafft, {name}!",
+    en: "You did it, {name}!",
+    ar: "أحسنت يا {name}!",
+  },
+  tapHint: {
+    de: "Tippe irgendwo für mehr Konfetti",
+    en: "Tap anywhere for more confetti",
+    ar: "اضغط في أي مكان لمزيد من القصاصات",
   },
   text: {
     de: "Die Klausuren sind vorbei. Herzlichen Glückwunsch an alle – ihr habt richtig viel gelernt und hart gearbeitet. Jetzt erst mal durchatmen, ihr habt euch die Pause verdient!",
@@ -39,6 +51,8 @@ const ANNOUNCEMENT = {
   until: string;
   emoji: string;
   title: Record<Locale, string>;
+  titleName: Record<Locale, string>;
+  tapHint: Record<Locale, string>;
   text: Record<Locale, string>;
   sign: Record<Locale, string>;
   button: Record<Locale, string>;
@@ -62,7 +76,21 @@ const rnd = (i: number, salt: number) => {
 
 export function Announcement() {
   const { locale } = useI18n();
+  const { nickname } = useAuth();
   const [open, setOpen] = useState(false);
+  const [bursts, setBursts] = useState<{ id: number; x: number; y: number }[]>(
+    [],
+  );
+  const burstId = useRef(0);
+
+  const fire = useCallback((x: number, y: number) => {
+    const id = ++burstId.current;
+    setBursts((b) => [...b.slice(-7), { id, x, y }]);
+    window.setTimeout(
+      () => setBursts((b) => b.filter((p) => p.id !== id)),
+      1400,
+    );
+  }, []);
 
   useEffect(() => {
     try {
@@ -105,12 +133,34 @@ export function Announcement() {
       aria-modal="true"
       aria-labelledby="announcement-title"
     >
-      <button
-        type="button"
-        aria-label={ANNOUNCEMENT.button[locale]}
-        onClick={close}
+      <div
+        aria-hidden
+        onPointerDown={(e) => fire(e.clientX, e.clientY)}
         className="dialog-backdrop absolute inset-0 bg-black/70 backdrop-blur-sm"
       />
+      <div
+        className="pointer-events-none fixed inset-0 z-[2] overflow-hidden"
+        aria-hidden
+      >
+        {bursts.map((b) => (
+          <div key={b.id} className="tap-burst" style={{ left: b.x, top: b.y }}>
+            {Array.from({ length: 26 }, (_, i) => (
+              <span
+                key={i}
+                className={i % 3 === 0 ? "round" : ""}
+                style={
+                  {
+                    "--a": `${(360 / 26) * i + rnd(b.id * 31 + i, 14) * 12}deg`,
+                    "--r": `${70 + Math.floor(rnd(b.id * 31 + i, 15) * 110)}px`,
+                    "--spin": `${Math.floor(rnd(b.id * 31 + i, 16) * 720 + 180)}deg`,
+                    background: CONFETTI[(i + b.id) % CONFETTI.length],
+                  } as React.CSSProperties
+                }
+              />
+            ))}
+          </div>
+        ))}
+      </div>
       <div
         className="celebrate pointer-events-none fixed inset-0 overflow-hidden"
         aria-hidden
@@ -190,7 +240,13 @@ export function Announcement() {
         ))}
       </div>
       <div className="celebrate-panel celebrate-glow relative w-full max-w-md rounded-t-2xl p-[3px] sm:rounded-2xl">
-        <div className="relative overflow-hidden rounded-t-[14px] bg-card px-6 pb-[calc(1.5rem+env(safe-area-inset-bottom))] pt-8 text-center shadow-2xl sm:rounded-[14px] sm:pb-6">
+        <div
+          onPointerDown={(e) => {
+            if (!(e.target as HTMLElement).closest("button"))
+              fire(e.clientX, e.clientY);
+          }}
+          className="relative overflow-hidden rounded-t-[14px] bg-card px-6 pb-[calc(1.5rem+env(safe-area-inset-bottom))] pt-8 text-center shadow-2xl sm:rounded-[14px] sm:pb-6"
+        >
           <button
             type="button"
             onClick={close}
@@ -210,7 +266,9 @@ export function Announcement() {
               id="announcement-title"
               className="celebrate-title font-display text-4xl font-bold"
             >
-              {ANNOUNCEMENT.title[locale]}
+              {nickname
+                ? ANNOUNCEMENT.titleName[locale].replace("{name}", nickname)
+                : ANNOUNCEMENT.title[locale]}
             </h2>
             <p className="mt-3 text-[15px] leading-relaxed text-muted-foreground">
               {ANNOUNCEMENT.text[locale]}
@@ -225,6 +283,9 @@ export function Announcement() {
             >
               {ANNOUNCEMENT.button[locale]}
             </button>
+            <p className="tap-hint mt-3 text-xs text-muted-foreground">
+              👆 {ANNOUNCEMENT.tapHint[locale]}
+            </p>
           </div>
         </div>
       </div>
