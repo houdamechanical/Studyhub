@@ -257,6 +257,29 @@
   }
 }
 
+/* One-time announcement popup: a short burst of confetti */
+.confetti span {
+  position: absolute;
+  top: -12px;
+  width: 8px;
+  height: 14px;
+  border-radius: 2px;
+  opacity: 0;
+  animation: confetti-fall ease-in both;
+}
+.confetti span:nth-child(odd) {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+}
+@keyframes confetti-fall {
+  0% { opacity: 1; transform: translateY(0) rotate(0deg); }
+  100% { opacity: 0; transform: translateY(150px) rotate(320deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .confetti { display: none; }
+}
+
 /* Focus mode: the room slowly dims */
 .focus-mode {
   animation: fade-only 400ms ease both;

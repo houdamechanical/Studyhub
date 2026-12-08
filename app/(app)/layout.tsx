@@ -1,4 +1,5 @@
 import { SearchButton, SkipLink } from "@/components/app-chrome";
+import { Announcement } from "@/components/announcement";
 import { AuthGate } from "@/components/auth-gate";
 import { BackToTop } from "@/components/back-to-top";
 import { CommandMenu } from "@/components/command-menu";
@@ -27,6 +28,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
       </div>
       <BackToTop />
       <CommandMenu />
+      <Announcement />
     </AuthGate>
   );
 }
