@@ -64,9 +64,9 @@ const ANNOUNCEMENT = {
 const KEY = "studyhub:announcement-seen";
 
 /**
- * Wait until the student's exams are over. Classes with a fixed end that
- * isn't in the exam plan are listed here (local school time, UTC+2).
- * 11d: last exam is English on Tue 15 Dec, period 3 (ends 9:50).
+ * Wait until the student's exams are over. Arabic students wait for the
+ * Arabic exam in the Klausurplan. Classes with a fixed end are listed here
+ * (school time, UTC+2). 11d: Art, then English on Tue 15 Dec, period 3 (ends 9:50).
  */
 const CLASS_RELEASE: Record<string, string> = {
   "11d": "2026-12-15T09:50:00+02:00",
@@ -122,20 +122,22 @@ export function Announcement() {
           localStorage.getItem(KEY) === ANNOUNCEMENT.id
         )
           return;
-        // Only once the student's own exams are over (e.g. Arabic, Art).
+        // Only 3 exams are left: Arabic (everyone who takes it) and Art + English
+        // for 11d. Everyone else is done and sees it right away.
         const fixed = schoolClass
           ? CLASS_RELEASE[schoolClass.toLowerCase()]
           : undefined;
         let releaseAt: Date | null = fixed ? new Date(fixed) : null;
-        if (!releaseAt) {
-          const upcoming = await loadSchoolExams(subjects).catch(() => []);
-          const mine = upcoming.filter((e) =>
-            isMyExam(e, artTeacher, schoolClass),
-          );
-          releaseAt = mine.reduce<Date | null>((latest, e) => {
+        if (subjects.includes("arabisch")) {
+          const arabic = await loadSchoolExams(subjects, {
+            subject: "arabisch",
+          }).catch(() => []);
+          for (const e of arabic.filter((x) =>
+            isMyExam(x, artTeacher, schoolClass),
+          )) {
             const end = examEnd(e.exam_date, e.periods);
-            return !latest || end > latest ? end : latest;
-          }, null);
+            if (!releaseAt || end > releaseAt) releaseAt = end;
+          }
         }
         if (!cancelled && (!releaseAt || Date.now() >= releaseAt.getTime()))
           setOpen(true);
