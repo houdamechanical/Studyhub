@@ -3,7 +3,10 @@
 import { X } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useAuth } from "@/components/auth-gate";
+import { isMyExam } from "@/lib/exams";
 import { useI18n } from "@/lib/i18n/client";
+import { loadSchoolExams } from "@/lib/loaders";
+import { PERIODS } from "@/lib/timetable";
 import type { Locale } from "@/lib/i18n/config";
 
 /**
@@ -59,6 +62,23 @@ const ANNOUNCEMENT = {
 };
 
 const KEY = "studyhub:announcement-seen";
+
+/**
+ * Wait until the student's exams are over. Classes with a fixed end that
+ * isn't in the exam plan are listed here (local school time, UTC+2).
+ * 11d: last exam is English on Tue 15 Dec, period 3 (ends 9:50).
+ */
+const CLASS_RELEASE: Record<string, string> = {
+  "11d": "2026-12-15T09:50:00+02:00",
+};
+
+/** When the exam ends: its date + the end of its last period ("6-8" → end of period 8), school time. */
+function examEnd(date: string, periods: string): Date {
+  const last = Number(periods.match(/(\d+)\s*$/)?.[1] ?? PERIODS.length);
+  const end = PERIODS[Math.min(Math.max(last, 1), PERIODS.length) - 1][1];
+  const [h, m] = end.split(":");
+  return new Date(`${date}T${h.padStart(2, "0")}:${m}:00+02:00`);
+}
 const CONFETTI = [
   "#f97316",
   "#facc15",
@@ -76,7 +96,7 @@ const rnd = (i: number, salt: number) => {
 
 export function Announcement() {
   const { locale } = useI18n();
-  const { nickname } = useAuth();
+  const { nickname, subjects, artTeacher, schoolClass } = useAuth();
   const [open, setOpen] = useState(false);
   const [bursts, setBursts] = useState<{ id: number; x: number; y: number }[]>(
     [],
@@ -93,17 +113,42 @@ export function Announcement() {
   }, []);
 
   useEffect(() => {
-    try {
-      const today = new Date().toISOString().slice(0, 10);
-      if (
-        today <= ANNOUNCEMENT.until &&
-        localStorage.getItem(KEY) !== ANNOUNCEMENT.id
-      )
-        setOpen(true);
-    } catch {
-      // No storage (private mode): don't show it on every visit.
-    }
-  }, []);
+    let cancelled = false;
+    (async () => {
+      try {
+        const today = new Date().toISOString().slice(0, 10);
+        if (
+          today > ANNOUNCEMENT.until ||
+          localStorage.getItem(KEY) === ANNOUNCEMENT.id
+        )
+          return;
+        // Only once the student's own exams are over (e.g. Arabic, Art).
+        const fixed = schoolClass
+          ? CLASS_RELEASE[schoolClass.toLowerCase()]
+          : undefined;
+        let releaseAt: Date | null = fixed ? new Date(fixed) : null;
+        if (!releaseAt) {
+          const upcoming = await loadSchoolExams(subjects).catch(() => []);
+          const mine = upcoming.filter((e) =>
+            isMyExam(e, artTeacher, schoolClass),
+          );
+          releaseAt = mine.reduce<Date | null>((latest, e) => {
+            const end = examEnd(e.exam_date, e.periods);
+            return !latest || end > latest ? end : latest;
+          }, null);
+        }
+        if (!cancelled && (!releaseAt || Date.now() >= releaseAt.getTime()))
+          setOpen(true);
+      } catch {
+        // No storage (private mode): don't show it on every visit.
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+    // subjects is a new array each render: compare by content.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [subjects.join(","), artTeacher, schoolClass]);
 
   const close = useCallback(() => {
     try {
