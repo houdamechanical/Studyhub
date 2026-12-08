@@ -25,9 +25,9 @@ const ANNOUNCEMENT = {
     ar: "انتهت الامتحانات. تهانينا للجميع – لقد درستم كثيرًا واجتهدتم. خذوا نفسًا الآن، فأنتم تستحقون هذه الاستراحة!",
   },
   sign: {
-    de: "– Mahmoud & Shafei",
-    en: "– Mahmoud & Shafei",
-    ar: "– محمود وشافعي",
+    de: "Von euren Creators Mahmoud, Shafei & Yasmine",
+    en: "From your creators Mahmoud, Shafei & Yasmine",
+    ar: "من صنّاع Study Hub: محمود وشافعي وياسمين",
   },
   button: {
     de: "Danke!",
@@ -45,7 +45,12 @@ const ANNOUNCEMENT = {
 };
 
 const KEY = "studyhub:announcement-seen";
-const CONFETTI = ["#f97316", "#facc15", "#22c55e", "#3b82f6", "#a855f7", "#ec4899"];
+const CONFETTI = ["#f97316", "#facc15", "#22c55e", "#3b82f6", "#a855f7", "#ec4899", "#14b8a6"];
+// Pseudo-random but stable per piece, so the server and client render the same.
+const rnd = (i: number, salt: number) => {
+  const x = Math.sin(i * 12.9898 + salt * 78.233) * 43758.5453;
+  return x - Math.floor(x);
+};
 
 export function Announcement() {
   const { locale } = useI18n();
@@ -84,20 +89,47 @@ export function Announcement() {
   return (
     <div className="fixed inset-0 z-[60] flex items-end justify-center sm:items-center sm:p-4" role="dialog" aria-modal="true" aria-labelledby="announcement-title">
       <button type="button" aria-label={ANNOUNCEMENT.button[locale]} onClick={close} className="dialog-backdrop absolute inset-0 bg-black/70 backdrop-blur-sm" />
-      <div className="dialog-panel relative w-full max-w-md overflow-hidden rounded-t-2xl border bg-card px-6 pb-[calc(1.5rem+env(safe-area-inset-bottom))] pt-8 text-center shadow-2xl sm:rounded-2xl sm:pb-6">
-        <div className="confetti pointer-events-none absolute inset-x-0 top-0 h-40" aria-hidden>
-          {Array.from({ length: 24 }, (_, i) => (
-            <span
-              key={i}
-              style={{
-                insetInlineStart: `${(i * 41) % 100}%`,
+      <div className="celebrate pointer-events-none fixed inset-0 overflow-hidden" aria-hidden>
+        {[
+          { x: 22, y: 26, d: 200 },
+          { x: 78, y: 20, d: 700 },
+          { x: 50, y: 14, d: 1200 },
+          { x: 30, y: 40, d: 1700 },
+          { x: 70, y: 38, d: 2200 },
+        ].map((f, k) => (
+          <div key={`f${k}`} className="burst" style={{ left: `${f.x}%`, top: `${f.y}%` }}>
+            {Array.from({ length: 14 }, (_, i) => (
+              <span
+                key={i}
+                style={
+                  {
+                    "--a": `${(360 / 14) * i}deg`,
+                    background: CONFETTI[(i + k) % CONFETTI.length],
+                    animationDelay: `${f.d}ms`,
+                  } as React.CSSProperties
+                }
+              />
+            ))}
+          </div>
+        ))}
+        {Array.from({ length: 90 }, (_, i) => (
+          <span
+            key={i}
+            className={`piece ${i % 3 === 0 ? "round" : i % 3 === 1 ? "strip" : ""}`}
+            style={
+              {
+                left: `${rnd(i, 1) * 100}%`,
                 background: CONFETTI[i % CONFETTI.length],
-                animationDelay: `${(i % 8) * 90}ms`,
-                animationDuration: `${1300 + (i % 5) * 180}ms`,
-              }}
-            />
-          ))}
-        </div>
+                animationDelay: `${Math.floor(rnd(i, 2) * 2600)}ms`,
+                animationDuration: `${2600 + Math.floor(rnd(i, 3) * 2200)}ms`,
+                "--drift": `${Math.floor(rnd(i, 4) * 160 - 80)}px`,
+                "--spin": `${Math.floor(rnd(i, 5) * 900 + 360)}deg`,
+              } as React.CSSProperties
+            }
+          />
+        ))}
+      </div>
+      <div className="dialog-panel celebrate-panel relative w-full max-w-md overflow-hidden rounded-t-2xl border bg-card px-6 pb-[calc(1.5rem+env(safe-area-inset-bottom))] pt-8 text-center shadow-2xl sm:rounded-2xl sm:pb-6">
         <button
           type="button"
           onClick={close}
@@ -107,10 +139,10 @@ export function Announcement() {
           <X size={18} />
         </button>
         <div className="relative">
-          <div className="mx-auto mb-3 text-6xl leading-none" aria-hidden>
+          <div className="celebrate-emoji mx-auto mb-3 text-7xl leading-none" aria-hidden>
             {ANNOUNCEMENT.emoji}
           </div>
-          <h2 id="announcement-title" className="font-display text-2xl font-semibold">
+          <h2 id="announcement-title" className="celebrate-title font-display text-3xl font-semibold">
             {ANNOUNCEMENT.title[locale]}
           </h2>
           <p className="mt-3 text-[15px] leading-relaxed text-muted-foreground">{ANNOUNCEMENT.text[locale]}</p>
