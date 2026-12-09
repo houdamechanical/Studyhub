@@ -55,6 +55,9 @@ const AuthContext = createContext<Auth>({
   schoolClass: null,
 });
 
+/** Set before reloading after a reset, so onboarding skips picture and friends. */
+export const RESET_KEY = "studyhub:choices-reset";
+
 /** Signed-in user (inside <AuthGate>). */
 export const useAuth = () => useContext(AuthContext);
 
@@ -70,7 +73,16 @@ export function AuthGate({ children }: { children: React.ReactNode }) {
   );
 
   // First run (no subjects chosen yet): picture → friends → subjects.
-  const [firstRun, setFirstRun] = useState<"picture" | "friends" | "subjects">("picture");
+  // After "Auswahl zurücksetzen" in Settings, skip picture and friends: only class and subjects.
+  const [firstRun, setFirstRun] = useState<"picture" | "friends" | "subjects">(() => {
+    try {
+      if (typeof window !== "undefined" && sessionStorage.getItem(RESET_KEY)) {
+        sessionStorage.removeItem(RESET_KEY);
+        return "subjects";
+      }
+    } catch {}
+    return "picture";
+  });
 
   useEffect(() => {
     if (!hasEnvVars) return;

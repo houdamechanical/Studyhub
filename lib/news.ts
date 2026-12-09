@@ -20,6 +20,18 @@ export type NewsItem = {
 
 export const NEWS: NewsItem[] = [
   {
+    id: "2026-12-reset-choices",
+    date: "2026-12-16",
+    art: "profile",
+    href: "/settings",
+    title: { de: "Auswahl zurücksetzen", en: "Reset your choices", ar: "إعادة ضبط اختياراتك" },
+    text: {
+      de: "In den Einstellungen kannst du jetzt Klasse, Fächer und Kunstlehrer neu wählen – deine Noten, Quizze und XP bleiben erhalten.",
+      en: "In Settings you can now pick your class, subjects and Art teacher again – your grades, quizzes and XP stay.",
+      ar: "يمكنك الآن من الإعدادات اختيار صفك وموادك ومعلم الفن من جديد – تبقى درجاتك واختباراتك ونقاط الخبرة.",
+    },
+  },
+  {
     id: "2026-12-mathe-klausur-teil1",
     date: "2026-12-14",
     art: "math",
