@@ -1,11 +1,11 @@
 "use client";
 
-import { Laptop, LogOut, Moon, Sun, Wrench, type LucideIcon } from "lucide-react";
+import { Laptop, LogOut, Moon, RotateCcw, Sun, Wrench, type LucideIcon } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useTheme } from "next-themes";
 import { useEffect, useState } from "react";
-import { useAuth } from "@/components/auth-gate";
+import { RESET_KEY, useAuth } from "@/components/auth-gate";
 import { CommunityAvatar } from "@/components/communities/avatar";
 import { ProfileCard } from "@/components/compare/profile-card";
 import { fixedArtTeacher, type ArtTeacher } from "@/lib/exams";
@@ -13,6 +13,7 @@ import { ElectivesPicker, useSaveElectives } from "@/components/electives";
 import { PageHero } from "@/components/page-hero";
 import { toast } from "@/components/toast";
 import { Button } from "@/components/ui/button";
+import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { useI18n, useTitle } from "@/lib/i18n/client";
 import { isLocale, LOCALE_NAMES, LOCALES } from "@/lib/i18n/config";
 import { loadMyCommunities, type Community } from "@/lib/communities";
@@ -85,6 +86,10 @@ export default function SettingsPage() {
           />
         </Section>
 
+        <Section title={t.reset}>
+          <ResetChoices />
+        </Section>
+
         <Section title={t.account}>
           <div className="flex flex-wrap gap-2">
             {isAdmin && (
@@ -125,6 +130,51 @@ function SubjectsChoice() {
       <Button onClick={() => save(value, teacher)} disabled={!changed || !valid || saving} className="self-start">
         {dict.common.save}
       </Button>
+    </div>
+  );
+}
+
+/** Red "Auswahl zurücksetzen": clears class, subjects and Art teacher (not grades, quizzes or XP). */
+function ResetChoices() {
+  const { dict } = useI18n();
+  const t = dict.settings;
+  const [open, setOpen] = useState(false);
+  const [busy, setBusy] = useState(false);
+
+  async function reset() {
+    setBusy(true);
+    const { error } = await createClient().rpc("reset_my_choices");
+    if (error) {
+      setBusy(false);
+      setOpen(false);
+      toast(dict.common.error.failed, "error");
+      return;
+    }
+    try {
+      sessionStorage.setItem(RESET_KEY, "1");
+    } catch {}
+    window.location.reload();
+  }
+
+  return (
+    <div className="flex flex-col gap-3">
+      <p className="text-sm text-muted-foreground">{t.resetHint}</p>
+      <Button variant="destructive" className="self-start" onClick={() => setOpen(true)}>
+        <RotateCcw />
+        {t.reset}
+      </Button>
+      {open && (
+        <ConfirmDialog
+          title={t.resetTitle}
+          body={t.resetBody}
+          confirmLabel={t.resetConfirm}
+          cancelLabel={t.cancel}
+          destructive
+          pending={busy}
+          onConfirm={reset}
+          onCancel={() => !busy && setOpen(false)}
+        />
+      )}
     </div>
   );
 }
