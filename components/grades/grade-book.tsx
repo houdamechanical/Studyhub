@@ -106,9 +106,12 @@ export function GradeBook({
                 <h2 className="flex-1 truncate text-lg font-semibold">{SUBJECTS[r.subject].label[locale]}</h2>
                 <span className="text-end">
                   <span className="block font-display text-2xl font-bold tabular-nums leading-none">
-                    {r.points === null ? "–" : formatPoints(r.points, nf)}
+                    {r.rounded === null ? "–" : r.rounded}
                   </span>
-                  <span className="text-xs text-muted-foreground">{t.result}</span>
+                  <span className="text-xs text-muted-foreground">
+                    {t.result}
+                    {r.points !== null && r.points !== r.rounded && ` (Ø ${formatPoints(r.points, nf)})`}
+                  </span>
                 </span>
               </header>
 
