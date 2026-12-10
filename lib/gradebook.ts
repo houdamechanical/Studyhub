@@ -21,7 +21,12 @@ export type SubjectResult = {
   oral: number | null;
   /** half written + half oral (or whichever part exists) */
   points: number | null;
+  /** the subject's grade as it goes into the NC: points rounded to whole points (12,5 → 13) */
+  rounded: number | null;
 };
+
+/** School rounding to whole points: .5 goes up. Small epsilon against float noise. */
+export const roundPoints = (p: number) => Math.round(p + 1e-9);
 
 const avg = (xs: number[]) => (xs.length ? xs.reduce((s, x) => s + x, 0) / xs.length : null);
 
@@ -37,13 +42,13 @@ export function subjectResults(
     const written = avg(exams.filter((e) => e.subject === subject && byExam.has(e.id)).map((e) => byExam.get(e.id)!));
     const o = avg(oral.filter((g) => g.subject === subject).map((g) => g.points));
     const points = written === null ? o : o === null ? written : (written + o) / 2;
-    return { subject, written, oral: o, points };
+    return { subject, written, oral: o, points, rounded: points === null ? null : roundPoints(points) };
   });
 }
 
-/** NC of the half-year from subject results (school sheet: (17 − Ø points) ÷ 3). */
+/** NC of the half-year from the rounded subject grades (school sheet: (17 − Ø points) ÷ 3). */
 export function ncFromResults(results: SubjectResult[]) {
-  const graded = results.filter((r) => r.points !== null).map((r) => r.points!);
+  const graded = results.filter((r) => r.rounded !== null).map((r) => r.rounded!);
   if (graded.length === 0) return null;
   const points = graded.reduce((s, x) => s + x, 0) / graded.length;
   return { nc: ncFromPoints(points), points, subjects: graded.length };
