@@ -10,7 +10,7 @@ const compat = new FlatCompat({
 });
 
 const eslintConfig = [
-  { ignores: [".next/**", "node_modules/**", "next-env.d.ts", "content/**"] },
+  { ignores: [".next/**", "node_modules/**", "next-env.d.ts", "content/**", "supabase/functions/**", "public/sw.js"] },
   ...compat.extends("next/core-web-vitals", "next/typescript"),
 ];
 
