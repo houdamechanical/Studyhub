@@ -444,3 +444,7 @@ grant insert on public.notification_queue to service_role;
 grant select on public.admins to service_role;
 grant select, insert, update, delete on public.notification_settings to authenticated;
 grant select, delete on public.push_subscriptions to authenticated;
+
+alter function public.push_takes(text[], text) set search_path = '';
+alter function public.push_exam_classes(text) set search_path = '';
+alter function public.push_exam_is_mine(text, text, text, text, text[], text) set search_path = '';
