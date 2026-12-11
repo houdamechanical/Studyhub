@@ -3,6 +3,8 @@ import { Announcement } from "@/components/announcement";
 import { AuthGate } from "@/components/auth-gate";
 import { BackToTop } from "@/components/back-to-top";
 import { CommandMenu } from "@/components/command-menu";
+import { NotifySheet } from "@/components/notify-sheet";
+import { ServiceWorker } from "@/components/service-worker";
 import { BottomNav, Logo, PhoneNewsButton, PhoneProfileButton, TopNav } from "@/components/main-nav";
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {
@@ -29,6 +31,8 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
       <BackToTop />
       <CommandMenu />
       <Announcement />
+      <ServiceWorker />
+      <NotifySheet />
     </AuthGate>
   );
 }

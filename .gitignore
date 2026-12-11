@@ -48,3 +48,4 @@ next-env.d.ts
 
 # Claude Code local settings (machine-specific hooks)
 .claude/settings.local.json
+/public/lernseiten.json

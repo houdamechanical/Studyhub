@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { useAuth } from "@/components/auth-gate";
 import { BookRow } from "@/components/auth/book-row";
 import { CalendarDialog } from "@/components/exams/exam-calendar";
+import { InstallTip } from "@/components/install-tip";
 import { NewsArt } from "@/components/news";
 import { usePortalArrival } from "@/components/portal";
 import { SubjectIcon } from "@/components/subject-icon";
@@ -52,6 +53,7 @@ export default function HomePage() {
         {!data ? <HomeSkeleton /> : <Hero friends={data.friends} next={data.next} nc={data.nc} onCalendar={() => setCalendar(true)} />}
       </div>
       {calendar && data && <CalendarDialog exams={data.exams} onClose={() => setCalendar(false)} />}
+      <InstallTip />
     </div>
   );
 }

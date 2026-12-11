@@ -20,6 +20,18 @@ export type NewsItem = {
 
 export const NEWS: NewsItem[] = [
   {
+    id: "2026-12-push-notifications",
+    date: "2026-12-12",
+    art: "home",
+    href: "/settings",
+    title: { de: "Benachrichtigungen", en: "Notifications", ar: "الإشعارات" },
+    text: {
+      de: "Klausur-Erinnerungen, neue Quizze, Karteikarten und Lernseiten, Freundschaftsanfragen und wer gerade ein Quiz gemacht hat – direkt aufs Handy. Einstellbar in den Einstellungen.",
+      en: "Exam reminders, new quizzes, flashcards and study pages, friend requests and who just did a quiz – straight to your phone. Choose what you get in Settings.",
+      ar: "تذكير بالامتحانات، واختبارات وبطاقات وصفحات دراسة جديدة، وطلبات الصداقة ومن أنهى اختباراً للتو – مباشرة على هاتفك. اختر ما تريده من الإعدادات.",
+    },
+  },
+  {
     id: "2026-12-reset-choices",
     date: "2026-12-16",
     art: "profile",

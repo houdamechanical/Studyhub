@@ -10,6 +10,7 @@ import { CommunityAvatar } from "@/components/communities/avatar";
 import { ProfileCard } from "@/components/compare/profile-card";
 import { fixedArtTeacher, type ArtTeacher } from "@/lib/exams";
 import { ElectivesPicker, useSaveElectives } from "@/components/electives";
+import { NotifySettings } from "@/components/notify-settings";
 import { PageHero } from "@/components/page-hero";
 import { toast } from "@/components/toast";
 import { Button } from "@/components/ui/button";
@@ -84,6 +85,10 @@ export default function SettingsPage() {
             onChange={(v) => isLocale(v) && setLocale(v)}
             options={LOCALES.map((l) => ({ value: l, label: <span lang={l}>{LOCALE_NAMES[l]}</span> }))}
           />
+        </Section>
+
+        <Section title={dict.notify.section}>
+          <NotifySettings />
         </Section>
 
         <Section title={t.reset}>
