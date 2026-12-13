@@ -32,7 +32,7 @@ async function loadHome(subjects: SubjectId[]) {
     loadFriendRows(CURRENT_SEMESTER).then((r) => r.list, () => [] as FriendRow[]),
   ]);
   const exams = book.exams;
-  const nc = ncFromResults(subjectResults(subjects, exams, book.examGrades, book.oral));
+  const nc = ncFromResults(subjectResults(subjects, exams, book.examGrades, book.oral, book.tests));
   const today = todayISO();
   return { exams, next: exams.find((e) => e.exam_date >= today) ?? null, nc, friends };
 }

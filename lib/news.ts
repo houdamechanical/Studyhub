@@ -20,6 +20,18 @@ export type NewsItem = {
 
 export const NEWS: NewsItem[] = [
   {
+    id: "2026-12-oral-tests-sport",
+    date: "2026-12-13",
+    art: "home",
+    href: "/grades",
+    title: { de: "Tests & Sport-Noten", en: "Tests & PE grades", ar: "الاختبارات ودرجات الرياضة" },
+    text: {
+      de: "Trag Tests ein, die zur mündlichen Note zählen – mit dem Gewicht, das dein Lehrer sagt. In Sport kannst du jetzt so viele Noten eintragen, wie du willst.",
+      en: "Add tests that count toward your oral grade – with the weight your teacher tells you. In PE you can now add as many grades as you like.",
+      ar: "أضف الاختبارات التي تُحتسب من الدرجة الشفهية – بالوزن الذي يحدده معلمك. وفي الرياضة يمكنك الآن إضافة أي عدد من الدرجات.",
+    },
+  },
+  {
     id: "2026-12-push-notifications",
     date: "2026-12-12",
     art: "home",
